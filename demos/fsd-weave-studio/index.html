@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FSD Weave Studio</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<style>
+@font-face {
+  font-family: 'Hind Siliguri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/hind-siliguri-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hind Siliguri';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/hind-siliguri-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hind Siliguri';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/hind-siliguri-3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hind Siliguri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/hind-siliguri-4.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+#pf-back{display:flex;align-items:center;height:36px;padding:0 16px;font:500 14px/1 system-ui,sans-serif;background:#18234f}
+#pf-back a{color:#f4f2eb;padding:11px 0;text-decoration:underline;text-underline-offset:3px}
+#pf-back a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+<style>
+/* VOICE everyday lab tool for textile engineering students
+   IDEA a weaver's point-paper sheet lying beside the woven swatch and a pick glass
+   PICTURE the swatch itself, rendered from the plans: true scale and magnified
+   COLOUR indigo dye band, white sheet, madder red for lifts
+   TYPE Hind Siliguri for Bangla and Latin alike
+   LAYOUT laptop: plans left, swatches right and sticky; phone: swatches, then plans */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#141a33,#e7eaf6);--mut:light-dark(#545c7d,#a3abcd);--pan:light-dark(#f2f4fb,#131b37);--line:light-dark(#d6daea,#29325c);--ind:light-dark(#1d2b6e,#111a48);--acc:light-dark(#1d2b6e,#9aa9f0);--mad:#c8341f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Hind Siliguri',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.01em}
+.band{padding-block:clamp(20px,3vw,36px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.top{background:var(--ind);color:#fff}
+.hwrap{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(32px,4vw,46px);font-weight:700}
+.top p{margin:8px 0 0;max-width:62ch;color:#d9def5}
+.pre{display:grid;gap:4px;font-weight:600;color:#fff}
+.pre select{min-width:min(330px,80vw)}
+select,input,button{font:inherit;font-size:16px;color:var(--ink)}
+select,input[type=number],input[type=text]{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
+.top select{border-color:#5c6aa8}
+button{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--pan);cursor:pointer;font-weight:500}
+button:hover{border-color:var(--acc)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--mad);outline-offset:2px}
+.main{max-width:1500px;margin:0 auto;display:grid;gap:28px;padding:24px max(4vw,16px) 48px}
+@media(min-width:1000px){.main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"ed sim"}.sim{grid-area:sim;position:sticky;top:12px;align-self:start}.ed{grid-area:ed}}
+.vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:0 0 8px}
+.vhead h2{font-size:22px;font-weight:700}
+.vhead span,.note{color:var(--mut);font-size:14px}
+.view{position:relative;border-radius:10px;overflow:hidden;background:#1a1820;box-shadow:0 1px 0 var(--line)}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v1{aspect-ratio:16/9}
+.v2{aspect-ratio:5/2}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:10px 0 20px;font-size:15px}
+.ctl label{display:flex;align-items:center;gap:10px}
+input[type=range]{accent-color:var(--mad);width:min(220px,50vw);height:44px}
+output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5ch}
+.chk input{width:20px;height:20px;accent-color:var(--mad)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.2em,1fr));gap:10px 12px;margin-bottom:16px}
+.fields label{display:grid;gap:2px;font-size:14px;font-weight:600;color:var(--mut)}
+.fields input{width:100%}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:6px 0 10px}
+.sw{height:auto;padding:6px 4px 4px;display:grid;justify-items:center;gap:2px;font-size:13px;line-height:1.2;background:var(--bg)}
+.sw i{display:block;width:100%;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.sw[aria-pressed=true]{border-color:var(--mad);box-shadow:0 0 0 2px var(--mad)}
+.prow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:14px;font-size:14px}
+.prow label{display:flex;gap:6px;align-items:center;font-weight:600;color:var(--mut)}
+.prow input[type=number]{width:5.2em}
+input[type=color]{width:44px;height:44px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px}
+.scroll{overflow-x:auto}
+.board{display:grid;grid-template-columns:auto auto auto;column-gap:8px;row-gap:3px;align-items:end;justify-content:start;width:max-content;padding:2px}
+.board canvas{display:block;touch-action:none;cursor:crosshair;border-radius:2px}
+.cap{font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap;padding-top:6px}
+.cap b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0 24px;margin-top:18px}
+.stats div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.stats dt{color:var(--mut)}
+.stats dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.warn{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--mad) 12%,transparent);color:var(--ink);font-size:15px}
+.warn:empty{display:none}
+.gen{margin-bottom:16px}
+.gen summary{cursor:pointer;font-weight:700;font-size:17px;min-height:32px}
+.grow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;padding:10px 0;border-top:1px solid var(--line)}
+.grow label{display:grid;gap:2px;font-size:14px;font-weight:600;color:var(--mut)}
+.grow input{width:7.5em}
+.grow b{flex-basis:100%;font-size:15px}
+.cw{margin-top:16px}
+.ratio{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px 24px}
+.ratio b{display:block;margin-bottom:6px}
+.ratio .chk{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:15px}
+.rrow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.rrow .rn{width:4.6em;flex:none}
+.rrow select{flex:1}
+.dot{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.rx{width:44px;padding:0;flex:none}
+.rinfo{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:15px;line-height:1.6}
+.rinfo .big{font-size:18px;font-weight:700}
+.b2{grid-template-columns:auto auto}
+.b2 canvas{touch-action:auto;cursor:default}
+h3{font-size:18px;font-weight:700;margin:22px 0 8px}
+@media(max-width:600px){.vhead h2{font-size:19px}.v1{aspect-ratio:4/3}.v2{aspect-ratio:3/2}}
+</style>
+</head>
+<body>
+<div id="pf-back"><a href="../../work/fsd-weave-studio/">Back to portfolio</a></div>
+<header class="top band">
+  <div class="hwrap">
+    <div>
+      <h1>FSD Weave Studio</h1>
+      <p>Enter the weave plan, drafting plan and lifting plan, then assign warp and weft colours. See how the fabric looks in real life at your EPI and PPI, and how the yarns interlace when zoomed in, both updating as you edit.</p>
+    </div>
+    <label class="pre" for="preset">Choose a design<select id="preset"></select></label>
+  </div>
+</header>
+
+<main class="main">
+  <section class="sim" aria-label="Fabric simulation">
+    <div class="vhead"><h2>Real fabric</h2><span id="realInfo"></span></div>
+    <div class="view v1"><canvas id="cvReal" aria-label="Fabric at real scale"></canvas></div>
+    <div class="ctl">
+      <label for="inch">Width shown <input type="range" id="inch" min="0.3" max="4" step="0.1"><output id="inchO"></output></label>
+      <label class="chk"><input type="checkbox" id="back"> Fabric back side</label>
+    </div>
+    <div class="vhead"><h2>Zoom: yarn interlacement</h2><span id="zoomInfo"></span></div>
+    <div class="view v2"><canvas id="cvZoom" aria-label="Zoomed interlacement"></canvas></div>
+    <div class="ctl">
+      <label for="zEnds">Ends across <input type="range" id="zEnds" min="4" max="40" step="1"><output id="zO"></output></label>
+      <span class="note">To keep a picture, right-click the fabric and choose Save image.</span>
+    </div>
+  </section>
+
+  <section class="ed" aria-label="Design editor">
+    <div class="fields">
+      <label for="fE">Ends per repeat<input type="number" id="fE" min="2" max="48"></label>
+      <label for="fP">Picks per repeat<input type="number" id="fP" min="2" max="48"></label>
+      <label for="fN">Shafts<input type="number" id="fN" min="1" max="24"></label>
+      <label for="fEpi">EPI<input type="number" id="fEpi" min="10" max="300"></label>
+      <label for="fPpi">PPI<input type="number" id="fPpi" min="10" max="300"></label>
+      <label for="fNe1">Warp count (Ne)<input type="number" id="fNe1" min="2" max="150"></label>
+      <label for="fNe2">Weft count (Ne)<input type="number" id="fNe2" min="2" max="150"></label>
+      <label for="fDent">Denting (ends/dent)<input type="text" id="fDent" inputmode="numeric" placeholder="e.g. 3 or 3,2"></label>
+    </div>
+    <div class="tools">
+      <button id="undo" title="Ctrl+Z">Undo</button>
+      <button id="clear">Clear lifts</button>
+      <button id="inv">Invert (warp↔weft face)</button>
+      <button id="straight">Straight draft</button>
+      <label class="chk ctl" style="margin:0"><input type="checkbox" id="cplan"> Show colours on weave plan</label>
+    </div>
+
+
+    <div class="panel">
+      <div class="prow" style="margin:0"><b style="color:var(--ink);font-size:16px">Pick a colour</b><span>then click warp cells (top row) or weft cells (left column) below</span></div>
+      <div class="pal" id="pal" role="group" aria-label="Colours"></div>
+      <div class="prow">
+        <label for="fLw">Warp colour repeat<input type="number" id="fLw" min="1" max="64"></label>
+        <label for="fLf">Weft colour repeat<input type="number" id="fLf" min="1" max="64"></label>
+        <button id="allW">All warp this colour</button>
+        <button id="allF">All weft this colour</button>
+        <button id="cpy">Weft = warp</button>
+        <input type="color" id="cpick" value="#2a9d8f" aria-label="Custom colour"><button id="addC">Add colour</button>
+      </div>
+      <div class="scroll" id="bw">
+        <div class="board">
+          <span></span><div class="cap"><b>Warp colour</b> (end 1 at left)</div><span></span>
+          <span></span><canvas id="cvWarp"></canvas><span></span>
+          <span></span><div class="cap"><b>Drafting plan</b> (shaft 1 at bottom)</div><span></span>
+          <span></span><canvas id="cvDraft"></canvas><span></span>
+          <span></span><div class="cap"><b>Weave plan</b> (pick 1 at bottom, weft colour at left)</div><div class="cap"><b>Lifting plan</b></div>
+          <canvas id="cvWeft"></canvas><canvas id="cvWeave"></canvas><canvas id="cvLift"></canvas>
+        </div>
+      </div>
+      <p class="note" id="hover" style="margin:8px 0 0">Click or drag across cells to draw. Changing the weave plan works out the draft and lifting plan for you; changing the draft or lifts redraws the weave plan.</p>
+    </div>
+
+    <div class="panel cw" id="cw">
+      <h3 style="margin:0 0 4px">Colour and weave</h3>
+      <p class="note" style="margin:0 0 12px">Keep the basic weave repeat above (plain, twill and so on). Enter the order of colouring here: the full pattern repeat is worked out with the LCM rule and drawn below, and the fabric views follow it.</p>
+      <div class="ratio">
+        <div><b>Warp colour ratio</b><div class="rlist" id="rW"></div><button id="rWadd">Add another colour</button></div>
+        <div><b>Weft colour ratio</b><label class="chk"><input type="checkbox" id="rSame"> Same as warp</label><div class="rlist" id="rF"></div><button id="rFadd">Add another colour</button></div>
+      </div>
+      <div class="rinfo" id="rInfo"></div>
+      <div class="tools" style="margin:12px 0"><span class="note">Shift weave start (same weave, different pattern):</span><button id="shL">Left</button><button id="shR">Right</button><button id="shU">Up</button><button id="shD">Down</button></div>
+      <div class="scroll" id="cwb">
+        <div class="board b2">
+          <span></span><div class="cap"><b>Colour and weave design</b> (one full pattern repeat, bold lines = colour repeat)</div>
+          <span></span><canvas id="cwWarp"></canvas>
+          <canvas id="cwWeft"></canvas><canvas id="cwD"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <details class="panel gen" open style="margin-top:16px">
+      <summary>Build a design from a formula</summary>
+      <div class="grow"><b>Twill</b>
+        <label for="gT">Formula<input type="text" id="gT" value="2/1/1/2"></label>
+        <label for="gTd">Direction<select id="gTd"><option value="1">Z</option><option value="-1">S</option></select></label>
+        <label for="gTm">Move<select id="gTm"><option value="1">1 (regular)</option><option value="2">2 (steep)</option><option value="3">3</option></select></label>
+        <button id="gTb">Make twill</button>
+      </div>
+      <div class="grow"><b>Rib / matt: A/B (C+D)</b>
+        <label for="gR">A/B (warp floats)<input type="text" id="gR" value="3/1"></label>
+        <label for="gRe">C+D (end groups)<input type="text" id="gRe" value="3+1"></label>
+        <button id="gRb">Make rib / matt</button>
+      </div>
+      <div class="grow"><b>Satin</b>
+        <label for="gS">Repeat (ends)<select id="gS"></select></label>
+        <label for="gSm">Move number<select id="gSm"></select></label>
+        <label for="gSt">Type<select id="gSt"><option value="1">Warp satin</option><option value="0">Weft satin (sateen)</option></select></label>
+        <button id="gSb">Make satin</button>
+      </div>
+      <p class="note" style="margin:6px 0 0">Twill 2/1/1/2 means 2 up, 1 down, 1 up, 2 down; move 2 gives a steep (elongated) twill. Rib/matt: warp rib 3/2 (1+1), weft rib 1/1 (2+1), matt 3/1 (3+1). Satin lists only valid move numbers: not 1 or n−1, and sharing no common factor with n.</p>
+      <p class="warn" id="gErr"></p>
+    </details>
+
+    <h3>Design analysis</h3>
+    <dl class="stats" id="stats"></dl>
+    <p class="warn" id="warn"></p>
+  </section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const PAL=[['Violet','#7b3fbf'],['Blue','#1f45c4'],['Sky blue','#4db3ea'],['Green','#2f8f3e'],['Yellow','#f3c51b'],['Orange','#ee7b1d'],['Red','#c9222c'],['Pink','#f27aa9'],['Purple','#7d1f6e'],['Maroon','#6b1525'],['Brown','#7a4b2b'],['Navy','#18245a'],['White','#f3f1ea'],['Cream','#e6d9b8'],['Grey','#8b8e94'],['Black','#1b1b1e']];
+
+/* ---------- structure builders (rules follow the FSD textbook) ---------- */
+const mk=(E,P,f)=>({E,P,wv:[...Array(P)].map((_,p)=>[...Array(E)].map((_,e)=>f(e,p)?1:0))});
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+// twill from formula seq e.g. [2,1,1,2] = 2/1/1/2; dir 1 = Z, -1 = S; move 1 = regular 45°, 2 = steep (elongated) twill
+const twl=(seq,dir=1,mv=1)=>{const row=[];seq.forEach((n,i)=>{for(let k=0;k<n;k++)row.push(i%2?0:1)});const n=row.length;return mk(n,n/gcd(n,mv),(e,p)=>row[((e-dir*mv*p)%n+n)%n])};
+// satin: each end's single interlacing moves up by "move" picks on the next end to the right (book's step value)
+const sat=(n,m,warp)=>mk(n,n,(e,p)=>{const z=p===(e*m)%n;return warp?!z:z});
+const satMoves=n=>[...Array(n)].map((_,m)=>m).filter(m=>m>1&&m<n-1&&gcd(m,n)===1);
+const irrSat=(pos,warp)=>mk(pos.length,pos.length,(e,p)=>{const z=pos[p]===e;return warp?!z:z});
+// rib / matt formula A/B (C+D): warp floats A,B picks; ends bunched in groups C,D
+const grp=a=>{const g=[];a.forEach((n,i)=>{for(let k=0;k<n;k++)g.push(i%2)});return g};
+const ribm=(pk,en)=>{const gp=grp(pk),ge=grp(en);return mk(ge.length,gp.length,(e,p)=>(ge[e]+gp[p])%2===0)};
+const rows=a=>mk(a[0].length,a.length,(e,p)=>a[p][e]==='X');
+const dl=(d,l)=>{const N=Math.max(...d,...l.flat());return{E:d.length,P:l.length,N,draft:d.map(x=>x-1),lift:l.map(r=>[...Array(N)].map((_,s)=>r.includes(s+1)?1:0))}};
+const T22=[[1,2],[2,3],[3,4],[4,1]],T31=[[1,2,3],[2,3,4],[3,4,1],[4,1,2]];
+// stitch matt n/n: centre end goes down in warp-float square, comes up in weft-float square
+const stitch=n=>{const m=n>>1;return mk(2*n,2*n,(e,p)=>{const b=(((e/n)|0)+((p/n)|0))%2===0;return e%n===m&&p%n===m?!b:b})};
+// huckaback: plain in two opposite quarters, "#" motif (plain + extra lifts) in the other two
+const huck=h=>mk(2*h,2*h,(e,p)=>{const q=(e<h)!==(p<h);return (e+p)%2===0||(q&&((e%h)%2===1||(p%h)%2===1))});
+// mock leno: plus motif in two opposite quarters, its reverse in the other two
+const mleno=h=>{const c=h>>1;return mk(2*h,2*h,(e,p)=>{const i=e%h,j=p%h,plus=i===c||j===c;return (e<h)!==(p<h)?!plus:plus})};
+// ordinary honeycomb: two crossing 1/(n-1) twills, one diamond lifted solid leaving one row of stitching points
+const honey=n=>{const a=x=>Math.min(x,n-x);return mk(n,n,(e,p)=>a(e)===a(p)||a(e)-a(p)>=2)};
+const PRE=[
+ ['Plain and derivatives',[
+  ['Plain 1/1',()=>ribm([1,1],[1,1])],
+  ['Regular warp rib 2/2',()=>ribm([2,2],[1,1])],
+  ['Regular warp rib 3/3',()=>ribm([3,3],[1,1])],
+  ['Irregular warp rib 3/2',()=>ribm([3,2],[1,1])],
+  ['Irregular warp rib 4/1',()=>ribm([4,1],[1,1])],
+  ['Regular weft rib 1/1 (2)',()=>ribm([1,1],[2,2])],
+  ['Regular weft rib 1/1 (4)',()=>ribm([1,1],[4,4])],
+  ['Irregular weft rib 1/1 (2+1)',()=>ribm([1,1],[2,1])],
+  ['Irregular weft rib 1/1 (4+2)',()=>ribm([1,1],[4,2])],
+  ['Regular matt / hopsack 2/2',()=>ribm([2,2],[2,2])],
+  ['Regular matt 3/3',()=>ribm([3,3],[3,3])],
+  ['Irregular matt 3/1 (3+1)',()=>ribm([3,1],[3,1])],
+  ['Irregular matt 3/2 (3+2)',()=>ribm([3,2],[3,2])],
+  ['Irregular matt 4/2 (4+2)',()=>ribm([4,2],[4,2])],
+  ['Stitch matt 5/5',()=>stitch(5)],
+  ['Stitch matt 7/7',()=>stitch(7)]]],
+ ['Twill',[
+  ['Twill 1/2 Z',()=>twl([1,2])],
+  ['Twill 2/1 Z',()=>twl([2,1])],
+  ['Twill 2/2 Z',()=>twl([2,2])],
+  ['Twill 2/2 S',()=>twl([2,2],-1)],
+  ['Twill 3/1 Z',()=>twl([3,1])],
+  ['Twill 1/3 S',()=>twl([1,3],-1)],
+  ['Twill 3/3 Z',()=>twl([3,3])],
+  ['Twill 2/1/1/2 Z',()=>twl([2,1,1,2])]]],
+ ['Twill derivatives',[
+  ['Horizontal zig-zag (pointed) 8×4, 2/2 Z',()=>dl([1,2,3,4,3,2,1,4],T22)],
+  ['Horizontal zig-zag 6×4, 2/2 Z',()=>dl([1,2,3,4,3,2],T22)],
+  ['Vertical zig-zag 4×8, 2/2 Z',()=>dl([1,2,3,4],[0,1,2,3,2,1,0,3].map(i=>T22[i]))],
+  ['Horizontal herringbone 8×4, 2/2 Z',()=>dl([1,2,3,4,2,1,4,3],T22)],
+  ['Horizontal herringbone 16×4 (reversed every 8 ends)',()=>dl([1,2,3,4,1,2,3,4,2,1,4,3,2,1,4,3],T22)],
+  ['Vertical herringbone 4×8, 2/2 Z',()=>dl([1,2,3,4],[0,1,2,3,1,0,3,2].map(i=>T22[i]))],
+  ['Diamond 8×8, 2/2 Z',()=>dl([1,2,3,4,3,2,1,4],[0,1,2,3,2,1,0,3].map(i=>T22[i]))],
+  ['Diaper 8×8, 2/2 Z',()=>dl([1,2,3,4,2,1,4,3],[0,1,2,3,1,0,3,2].map(i=>T22[i]))],
+  ['Broken twill 4×4, 2/2 Z',()=>dl([1,2,4,3],T22)],
+  ['Broken twill 4×4, 3/1 Z (rearranged)',()=>dl([1,2,4,3],T31)],
+  ['Elongated (steep) twill 2/2/1/1, move 2',()=>twl([2,2,1,1],1,2)],
+  ['Elongated (steep) twill 3/1/1/3, move 2',()=>twl([3,1,1,3],1,2)]]],
+ ['Satin and sateen',[
+  ['5-end warp satin 4/1 (2)',()=>sat(5,2,1)],
+  ['5-end weft satin (sateen) 1/4 (3)',()=>sat(5,3,0)],
+  ['7-end warp satin 6/1 (3)',()=>sat(7,3,1)],
+  ['8-end warp satin 7/1 (3)',()=>sat(8,3,1)],
+  ['8-end weft satin (sateen) 1/7 (3)',()=>sat(8,3,0)],
+  ['10-end warp satin 9/1 (3)',()=>sat(10,3,1)],
+  ['4-end irregular weft satin',()=>irrSat([0,1,3,2],0)],
+  ['6-end irregular weft satin',()=>irrSat([0,2,4,1,5,3],0)]]],
+ ['Fancy (dobby)',[
+  ['Huckaback 10×10',()=>({...huck(5),dent:'5'})],
+  ['Huckaback 14×14',()=>({...huck(7),dent:'7'})],
+  ['Mock leno 6×6',()=>({...mleno(3),dent:'3'})],
+  ['Mock leno 10×10',()=>({...mleno(5),dent:'5'})],
+  ['Ordinary honeycomb 6×6',()=>honey(6)],
+  ['Ordinary honeycomb 8×8',()=>honey(8)],
+  ['Ordinary honeycomb 10×10',()=>honey(10)],
+  ['Ordinary honeycomb 12×12',()=>honey(12)],
+  ['Brighton honeycomb 12×12',()=>rows(['X.XXX.XXXXX.','.X.X...XXX.X','..X.....X.X.','...X...X.X..','..X.X.X.XXX.','.XXX.X.XXXXX','XXXXX.X.XXX.','.XXX.X.X.X..','..X.X...X...','.X.X.....X..','X.XXX...X.X.','.XXXXX.XXX.X'])],
+  ['Draw your own: blank 8×8, 8 shafts',()=>dl([1,2,3,4,5,6,7,8],[[],[],[],[],[],[],[],[]])]]]
+];
+
+/* ---------- state ---------- */
+const DEF=()=>({E:4,P:4,N:4,draft:[0,1,2,3],lift:[[1,1,0,0],[0,1,1,0],[0,0,1,1],[1,0,0,1]],wc:[11,11,11,11,12,12,12,12],fc:[11,11,11,11,12,12,12,12],epi:72,ppi:68,ne1:24,ne2:24,dent:'',inch:1.5,zEnds:16,back:false,cplan:false,rsame:false,brush:6,custom:[],pre:'Twill 2/2 Z'});
+let S=DEF();
+try{const j=JSON.parse(localStorage.getItem('fsdweave1')||'null');if(j&&j.draft&&j.lift)S=Object.assign(DEF(),j)}catch(e){}
+const hd=window.claude&&window.claude.hot;
+if(hd&&hd.data&&hd.data.draft)S=Object.assign(DEF(),hd.data);
+if(hd&&hd.snapshot)hd.snapshot(()=>S);
+const cols=()=>PAL.map(c=>c[1]).concat(S.custom);
+const hist=[];
+const push=()=>{hist.push(JSON.stringify(S));if(hist.length>120)hist.shift()};
+const weave=()=>{const W=[];for(let p=0;p<S.P;p++){W.push([]);for(let e=0;e<S.E;e++)W[p].push(S.lift[p][S.draft[e]]?1:0)}return W};
+function fromWeave(W,E,P){const keys=[],draft=[];for(let e=0;e<E;e++){let k='';for(let p=0;p<P;p++)k+=W[p][e];let i=keys.indexOf(k);if(i<0){i=keys.length;keys.push(k)}draft.push(i)}
+ return{E,P,N:keys.length,draft,lift:[...Array(P)].map((_,p)=>keys.map(k=>k[p]==='1'?1:0))}}
+function setStruct(o){if(o.wv)o=fromWeave(o.wv,o.E,o.P);Object.assign(S,{E:o.E,P:o.P,N:o.N,draft:o.draft.slice(),lift:o.lift.map(r=>r.slice())})}
+function resize(E,P,N){const d=S.draft,l=S.lift,oE=S.E,oP=S.P;
+ const nd=[...Array(E)].map((_,e)=>{let v=d[e%oE];return v<N?v:e%N});
+ const nl=[...Array(P)].map((_,p)=>[...Array(N)].map((_,s)=>l[p%oP][s]||0));
+ Object.assign(S,{E,P,N,draft:nd,lift:nl})}
+const tile=(a,n)=>[...Array(n)].map((_,i)=>a[i%a.length]);
+
+/* ---------- editor drawing ---------- */
+let C=16;
+function grid(cv,nc,nr,fill,bx=4,by=4,cc=0){const dpr=Math.min(2,devicePixelRatio||1),c=cc||C,w=nc*c+1,h=nr*c+1;
+ cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+ const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#fdfdfb';x.fillRect(0,0,w,h);
+ for(let j=0;j<nr;j++)for(let i=0;i<nc;i++){const f=fill(i,j);if(f){x.fillStyle=f;x.fillRect(i*c+1,(nr-1-j)*c+1,c-1,c-1)}}
+ for(const bold of[0,1]){x.strokeStyle=bold?'#7b84ad':'#cdd2e5';x.lineWidth=1;x.beginPath();
+  for(let i=0;i<=nc;i++)if((i%bx===0)==!!bold){x.moveTo(i*c+.5,0);x.lineTo(i*c+.5,h)}
+  for(let j=0;j<=nr;j++)if((j%by===0)==!!bold){const y=(nr-j)*c+.5;x.moveTo(0,y);x.lineTo(w,y)}
+  x.stroke()}}
+function drawEditor(){const bw=$('#bw').clientWidth;
+ C=Math.max(10,Math.min(26,Math.floor((bw-24)/(S.E+S.N+1.5))));
+ const W=weave(),K=cols(),Lw=S.wc.length,Lf=S.fc.length;
+ grid($('#cvWarp'),Lw,1,i=>K[S.wc[i]]);
+ grid($('#cvWeft'),1,Lf,(i,j)=>K[S.fc[j]]);
+ grid($('#cvDraft'),S.E,S.N,(e,s)=>S.draft[e]===s?'#1d2b6e':null);
+ grid($('#cvWeave'),S.E,S.P,(e,p)=>S.cplan?K[W[p][e]?S.wc[e%Lw]:S.fc[p%Lf]]:(W[p][e]?'#161b36':null));
+ grid($('#cvLift'),S.N,S.P,(s,p)=>S.lift[p][s]?'#c8341f':null)}
+
+/* ---------- analysis ---------- */
+function runMax(get,n,v){let best=0;for(let s=0;s<n;s++){let r=0;while(r<n&&get((s+r)%n)===v)r++;best=Math.max(best,r)}return best}
+function stats(){const W=weave(),E=S.E,P=S.P;let up=0,ix=0,mw=0,mf=0,mwb=0,mfb=0;const bad=[];
+ for(let e=0;e<E;e++){const g=p=>W[p][e];mw=Math.max(mw,runMax(g,P,1));mwb=Math.max(mwb,runMax(g,P,0));let s=0;for(let p=0;p<P;p++){s+=W[p][e];if(W[p][e]!==W[(p+1)%P][e])ix++}up+=s;if(s===0||s===P)bad.push('End '+(e+1))}
+ for(let p=0;p<P;p++){const g=e=>W[p][e];mf=Math.max(mf,runMax(g,E,0));mfb=Math.max(mfb,runMax(g,E,1));let s=W[p].reduce((a,b)=>a+b,0);if(s===0||s===E)bad.push('Pick '+(p+1))}
+ const d=S.draft,used=new Set(d).size;let dt='Skip / grouped / other';
+ const diffs=d.slice(1).map((x,i)=>x-d[i]);
+ const cd=diffs.map(x=>((x%S.N)+S.N)%S.N),has=v=>cd.includes(v);
+ if(S.N<=2)dt='Straight';else if(cd.every(x=>x===1)||cd.every(x=>x===S.N-1))dt='Straight';
+ else if(cd.every(x=>x===1||x===S.N-1))dt='Pointed (V)';
+ else if(d.some((_,i)=>i>0&&!d.slice(0,i).some(x=>d.slice(i).includes(x))))dt='Grouped';
+ else if(cd.every(x=>[1,2,S.N-2,S.N-1].includes(x))&&has(1)&&has(S.N-1))dt='Broken';
+ const k1=S.epi/Math.sqrt(S.ne1),k2=S.ppi/Math.sqrt(S.ne2),kc=k1+k2-k1*k2/28;
+ const loom=used<=2&&P<=2?'Any loom (tappet)':used<=8&&P<=8?'Tappet or dobby':used<=24?'Dobby':'Jacquard';
+ const f=(x,n=1)=>x.toFixed(n);
+ const R=[['Repeat size',E+' ends × '+P+' picks'],['Shafts used',used],['Draft type',dt],['Suitable shedding',loom],
+  ['Longest warp float (face)',mw],['Longest weft float (face)',mf],['Longest float (back)',Math.max(mwb,mfb)],['Warp face',Math.round(up/(E*P)*100)+'%'],
+  ['Interlacements per repeat',ix],['Repeats per inch',f(S.epi/E)+' × '+f(S.ppi/P)],['Warp cover factor K₁',f(k1)],['Weft cover factor K₂',f(k2)],
+  ['Colour repeat',S.wc.length+' ends × '+S.fc.length+' picks'],['Pattern repeat (LCM)',lcm(E,S.wc.length)+' ends × '+lcm(P,S.fc.length)+' picks'],['Fabric cover factor Kc',f(kc)],['Denting',dents().some(x=>x>1)?dents().join(', ')+' ends/dent':'Even spacing'],['Yarn diameter (Peirce)',f(1000/(28*Math.sqrt(S.ne1)),2)+' / '+f(1000/(28*Math.sqrt(S.ne2)),2)+' mil']];
+ $('#stats').innerHTML=R.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+ $('#warn').textContent=bad.length?'Warning: '+bad.slice(0,8).join(', ')+(bad.length>8?' …':'')+(bad.length>1?' do':' does')+' not interlace, so the fabric will not hold together.':''}
+
+/* ---------- fabric renderer ---------- */
+const rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const sm=t=>{const x=Math.min(1,Math.max(0,t/0.42));return x*x*(3-2*x)};
+const dents=()=>String(S.dent||'').split(/[^0-9]+/).map(Number).filter(x=>x>0&&x<=12);
+function render(cv,zoom){const r=cv.getBoundingClientRect();if(r.width<10)return;const dpr=Math.min(2,devicePixelRatio||1);
+ const Wd=Math.round(r.width*dpr),Hd=Math.round(r.height*dpr);if(cv.width!==Wd)cv.width=Wd;if(cv.height!==Hd)cv.height=Hd;
+ const epi=S.epi,ppi=S.ppi,E=S.E,P=S.P,back=S.back?1:0,K=cols(),Lw=S.wc.length,Lf=S.fc.length;
+ const pxIn=zoom?Wd/(S.zEnds/epi):Wd/S.inch;
+ const dW=1.45/(28*Math.sqrt(S.ne1)),dF=1.45/(28*Math.sqrt(S.ne2)); // visible (flattened) yarn width, inch
+ const fw=Math.min(.97,dW*epi)/2,fh=Math.min(.97,dF*ppi)/2;
+ const nE=Math.ceil(Wd/pxIn*epi)+3,nP=Math.ceil(Hd/pxIn*ppi)+3;
+ let sd=97531;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ const ja=zoom?.025:.07,ta=zoom?.05:.14,ba=zoom?.04:.12;
+ const jE=new Float32Array(nE),tE=new Float32Array(nE),bE=new Float32Array(nE),jP=new Float32Array(nP),tP=new Float32Array(nP),bP=new Float32Array(nP);
+ for(let i=0;i<nE;i++){jE[i]=(rnd()-.5)*ja;tE[i]=1+(rnd()-.5)*ta;bE[i]=1+(rnd()-.5)*ba}
+ const dp=dents();if(dp.some(x=>x>1)){let i=0,d=0;while(i<nE){const k=dp[d++%dp.length],u=k>1?Math.min(.16,Math.max(0,.5-fw-ja/2)*.95/((k-1)/2)):0;for(let j=0;j<k&&i<nE;j++,i++)jE[i]-=(j-(k-1)/2)*u}}
+ for(let i=0;i<nP;i++){jP[i]=(rnd()-.5)*ja;tP[i]=1+(rnd()-.5)*ta;bP[i]=1+(rnd()-.5)*ba}
+ const W=weave(),wv=new Uint8Array(E*P);for(let p=0;p<P;p++)for(let e=0;e<E;e++)wv[p*E+e]=W[p][e];
+ const BIG=E*Lw*1000;const ei=e=>back?BIG-e:e;
+ const U=(e,p)=>{const x=((ei(e)%E)+E)%E,y=((p%P)+P)%P;return wv[y*E+x]^back};
+ const cw=[],cf=[];for(let e=0;e<nE;e++)cw.push(rgb(K[S.wc[((ei(e)%Lw)+Lw)%Lw]]));for(let p=0;p<nP;p++)cf.push(rgb(K[S.fc[p%Lf]]));
+ const ctx=cv.getContext('2d'),img=ctx.createImageData(Wd,Hd),D=img.data;
+ const TA=zoom?.13:.07,NA=zoom?.07:.16,SP=zoom?.30:.12,GAP=zoom?[17,16,21]:[28,26,30];
+ let i=0;
+ const put=(c,a,k,ph,depth,n)=>{const cy=Math.sqrt(Math.max(0,1-a*a));const lam=Math.max(0,cy-.38*a)/1.07;
+  const tw=1-TA*(.5+.5*Math.sin(ph*6.2832));const b=(.26+.74*lam)*(.45+.55*k)*tw*depth*n;const s=SP*Math.pow(cy,12)*k*depth*255;
+  D[i]=c[0]*b+s;D[i+1]=c[1]*b+s;D[i+2]=c[2]*b+s;D[i+3]=255};
+ for(let py=0;py<Hd;py++){const fy=(Hd-1-py)/pxIn*ppi,p=fy|0,v=fy-p,lenW=fy/ppi/dW;
+  for(let px=0;px<Wd;px++,i+=4){const fx=px/pxIn*epi,e=fx|0,u=fx-e,lenF=fx/epi/dF;
+   let h=Math.imul(px,73856093)^Math.imul(py,19349663);h=Math.imul(h^(h>>>13),1274126177);const n=1+(((h>>>8)&1023)/1023-.5)*NA;
+   const du=u-.5-jE[e],dv=v-.5-jP[p],hwB=fw*tE[e],hhB=fh*tP[p];
+   if(U(e,p)){let k=1;if(!U(e,p+1))k=Math.min(k,sm(1-v));if(!U(e,p-1))k=Math.min(k,sm(v));const hw=hwB*(.72+.28*k);
+    if(Math.abs(du)<hw){const a=du/hw;put(cw[e],a,k,lenW*.9+a*.35,bE[e],n)}
+    else if(Math.abs(dv)<hhB){const a=-dv/hhB,o=Math.min(1,(Math.abs(du)-hw)/.16);put(cf[p],a,.5,lenF*.9+a*.35,(.42+.38*o)*bP[p],n)}
+    else{D[i]=GAP[0];D[i+1]=GAP[1];D[i+2]=GAP[2];D[i+3]=255}}
+   else{let k=1;if(U(e+1,p))k=Math.min(k,sm(1-u));if(U(e-1,p))k=Math.min(k,sm(u));const hh=hhB*(.72+.28*k);
+    if(Math.abs(dv)<hh){const a=-dv/hh;put(cf[p],a,k,lenF*.9+a*.35,bP[p],n)}
+    else if(Math.abs(du)<hwB){const a=du/hwB,o=Math.min(1,(Math.abs(dv)-hh)/.16);put(cw[e],a,.5,lenW*.9+a*.35,(.42+.38*o)*bE[e],n)}
+    else{D[i]=GAP[0];D[i+1]=GAP[1];D[i+2]=GAP[2];D[i+3]=255}}}}
+ ctx.putImageData(img,0,0);
+ const hIn=Hd/pxIn;
+ if(zoom)$('#zoomInfo').textContent=S.zEnds+' ends × '+Math.round(hIn*ppi)+' picks · '+(S.zEnds/epi*25.4).toFixed(1)+' mm wide';
+ else $('#realInfo').textContent=S.inch.toFixed(1)+'″ × '+hIn.toFixed(1)+'″ · '+Math.round(S.inch*epi)+' ends, '+Math.round(hIn*ppi)+' picks'}
+
+/* ---------- UI sync ---------- */
+let simQ=0;
+function sims(){if(simQ)return;simQ=requestAnimationFrame(()=>{simQ=0;render($('#cvReal'),0);render($('#cvZoom'),1)})}
+function save(){try{localStorage.setItem('fsdweave1',JSON.stringify(S))}catch(e){}}
+function syncInputs(){const m={fE:'E',fP:'P',fN:'N',fEpi:'epi',fPpi:'ppi',fNe1:'ne1',fNe2:'ne2'};for(const k in m)$('#'+k).value=S[m[k]];
+ $('#fLw').value=S.wc.length;$('#fDent').value=S.dent||'';$('#fLf').value=S.fc.length;$('#inch').value=S.inch;$('#inchO').textContent=S.inch.toFixed(1)+' in';
+ $('#zEnds').value=S.zEnds;$('#zO').textContent=S.zEnds;$('#back').checked=S.back;$('#cplan').checked=S.cplan}
+function palette(){const K=cols(),names=PAL.map(c=>c[0]).concat(S.custom.map(()=>'Custom'));
+ $('#pal').innerHTML=K.map((h,i)=>`<button class="sw" data-i="${i}" aria-pressed="${i===S.brush}"><i style="background:${h}"></i>${names[i]}</button>`).join('')}
+function all(){drawEditor();stats();palette();sims();save();cwUI(true)}
+function soft(){drawEditor();stats();sims();save();cwUI()}
+
+const sel=$('#preset');
+sel.innerHTML='<option value="">Choose a design</option>'+PRE.map(g=>`<optgroup label="${g[0]}">`+g[1].map(x=>`<option>${x[0]}</option>`).join('')+'</optgroup>').join('');
+sel.value=S.pre||'';
+sel.addEventListener('change',()=>{for(const g of PRE)for(const x of g[1])if(x[0]===sel.value){push();const o=x[1]();setStruct(o);S.dent=o.dent||'';S.pre=x[0];syncInputs();all()}});
+
+const clampI=(el,lo,hi)=>{let v=Math.round(+el.value);if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))};
+['fE','fP','fN'].forEach(id=>$('#'+id).addEventListener('change',()=>{push();resize(clampI($('#fE'),2,48),clampI($('#fP'),2,48),clampI($('#fN'),1,24));S.pre='';sel.value='';syncInputs();soft()}));
+[['fEpi','epi',10,300],['fPpi','ppi',10,300],['fNe1','ne1',2,150],['fNe2','ne2',2,150]].forEach(([id,k,lo,hi])=>$('#'+id).addEventListener('input',()=>{const v=+$('#'+id).value;if(v>=lo&&v<=hi){S[k]=v;stats();sims();save()}}));
+$('#fDent').addEventListener('input',e=>{S.dent=e.target.value;stats();sims();save()});
+/* ---------- formula generators ---------- */
+const nums=(t,sep)=>String(t).split(sep).map(x=>x.trim()).filter(Boolean).map(Number);
+const ok=a=>a.length&&a.every(x=>Number.isInteger(x)&&x>0&&x<=24);
+function gen(o,msg){if(msg){$('#gErr').textContent=msg;return}$('#gErr').textContent='';push();setStruct(o);S.dent='';S.pre='';sel.value='';syncInputs();all()}
+$('#gTb').addEventListener('click',()=>{const a=nums($('#gT').value,'/');const n=a.reduce((x,y)=>x+y,0);
+ gen(ok(a)&&a.length%2===0&&n<=48?twl(a,+$('#gTd').value,+$('#gTm').value):null,ok(a)&&a.length%2===0&&n<=48?'':'Write the twill formula as an even number of parts, e.g. 2/2 or 2/1/1/2 (total up to 48).')});
+$('#gRb').addEventListener('click',()=>{let a=nums($('#gR').value,'/'),b=nums($('#gRe').value,/[+,]/);if(a.length===1)a=[a[0],a[0]];if(b.length===1)b=[b[0],b[0]];
+ const good=ok(a)&&ok(b)&&a.length===2&&b.length===2&&a[0]+a[1]<=48&&b[0]+b[1]<=48;gen(good?ribm(a,b):null,good?'':'Write A/B and C+D as two numbers each, e.g. 3/1 and 3+1.')});
+const gS=$('#gS'),gSm=$('#gSm');gS.innerHTML=[5,7,8,9,10,11,12,13,14,15,16].map(n=>`<option>${n}</option>`).join('');gS.value='8';
+const fillM=()=>{gSm.innerHTML=satMoves(+gS.value).map(m=>`<option>${m}</option>`).join('')};fillM();gS.addEventListener('change',fillM);
+$('#gSb').addEventListener('click',()=>gen(sat(+gS.value,+gSm.value,+$('#gSt').value)));
+$('#fLw').addEventListener('change',()=>{push();S.wc=tile(S.wc,clampI($('#fLw'),1,64));syncInputs();soft()});
+$('#fLf').addEventListener('change',()=>{push();S.fc=tile(S.fc,clampI($('#fLf'),1,64));syncInputs();soft()});
+$('#inch').addEventListener('input',e=>{S.inch=+e.target.value;$('#inchO').textContent=S.inch.toFixed(1)+' in';sims();save()});
+$('#zEnds').addEventListener('input',e=>{S.zEnds=+e.target.value;$('#zO').textContent=S.zEnds;sims();save()});
+$('#back').addEventListener('change',e=>{S.back=e.target.checked;sims();save()});
+$('#cplan').addEventListener('change',e=>{S.cplan=e.target.checked;drawEditor();save()});
+$('#pal').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;S.brush=+b.dataset.i;palette();save()});
+$('#allW').addEventListener('click',()=>{push();S.wc=S.wc.map(()=>S.brush);soft()});
+$('#allF').addEventListener('click',()=>{push();S.fc=S.fc.map(()=>S.brush);soft()});
+$('#cpy').addEventListener('click',()=>{push();S.fc=S.wc.slice();syncInputs();soft()});
+$('#addC').addEventListener('click',()=>{const h=$('#cpick').value;if(S.custom.length>=12)S.custom.shift();S.custom.push(h);S.brush=PAL.length+S.custom.length-1;all()});
+$('#undo').addEventListener('click',undo);
+function undo(){const j=hist.pop();if(!j)return;S=JSON.parse(j);sel.value=S.pre||'';syncInputs();all()}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&e.target.tagName!=='INPUT'){e.preventDefault();undo()}});
+$('#clear').addEventListener('click',()=>{push();S.lift=S.lift.map(r=>r.map(()=>0));S.pre='';sel.value='';soft()});
+$('#inv').addEventListener('click',()=>{push();S.lift=S.lift.map(r=>r.map(x=>1-x));S.pre='';sel.value='';soft()});
+$('#straight').addEventListener('click',()=>{push();S.draft=S.draft.map((_,e)=>e%S.N);S.pre='';sel.value='';soft()});
+
+/* ---------- painting on the plans ---------- */
+let val=0;
+const nRows={cvWeave:()=>S.P,cvLift:()=>S.P,cvDraft:()=>S.N,cvWeft:()=>S.fc.length,cvWarp:()=>1};
+const nCols={cvWeave:()=>S.E,cvLift:()=>S.N,cvDraft:()=>S.E,cvWeft:()=>1,cvWarp:()=>S.wc.length};
+function at(cv,ev){const r=cv.getBoundingClientRect(),x=Math.floor((ev.clientX-r.left)/C),y=nRows[cv.id]()-1-Math.floor((ev.clientY-r.top)/C);
+ return x>=0&&y>=0&&x<nCols[cv.id]()&&y<nRows[cv.id]()?[x,y]:null}
+function act(id,x,y,first){let ch=false;
+ if(id==='cvWeave'){const W=weave();if(first)val=1-W[y][x];if(W[y][x]!==val){W[y][x]=val;setStruct(fromWeave(W,S.E,S.P));ch=true}}
+ else if(id==='cvLift'){if(first)val=1-S.lift[y][x];if(S.lift[y][x]!==val){S.lift[y][x]=val;ch=true}}
+ else if(id==='cvDraft'){if(S.draft[x]!==y){S.draft[x]=y;ch=true}}
+ else if(id==='cvWarp'){if(S.wc[x]!==S.brush){S.wc[x]=S.brush;ch=true}}
+ else if(id==='cvWeft'){if(S.fc[y]!==S.brush){S.fc[y]=S.brush;ch=true}}
+ if(ch){if(S.pre&&id!=='cvWarp'&&id!=='cvWeft'){S.pre='';sel.value=''}$('#fN').value=S.N;soft()}}
+function tip(id,x,y){const W=weave();const t={cvWeave:()=>`End ${x+1}, pick ${y+1}: ${W[y][x]?'warp up':'weft up'} (shaft ${S.draft[x]+1})`,
+ cvLift:()=>`Pick ${y+1}, shaft ${x+1}: ${S.lift[y][x]?'lifted':'down'}`,cvDraft:()=>`End ${x+1} → shaft ${S.draft[x]+1}`,
+ cvWarp:()=>`Warp colour cell ${x+1}`,cvWeft:()=>`Weft colour cell ${y+1}`};$('#hover').textContent=t[id]()}
+for(const id of Object.keys(nRows)){const cv=$('#'+id);
+ cv.addEventListener('pointerdown',ev=>{const c=at(cv,ev);if(!c)return;ev.preventDefault();cv.setPointerCapture(ev.pointerId);push();act(id,c[0],c[1],true)});
+ cv.addEventListener('pointermove',ev=>{const c=at(cv,ev);if(!c)return;tip(id,c[0],c[1]);if(ev.buttons&1&&cv.hasPointerCapture(ev.pointerId))act(id,c[0],c[1],false)})}
+
+const roSim=new ResizeObserver(sims);roSim.observe($('#cvReal'));roSim.observe($('#cvZoom'));
+let bwW=0;const roBoard=new ResizeObserver(()=>{const w=$('#bw').clientWidth;if(w!==bwW){bwW=w;drawEditor()}});roBoard.observe($('#bw'));
+
+/* ---------- colour and weave: order of colouring and LCM pattern repeat ---------- */
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const rle=a=>{const r=[];for(const c of a){const l=r[r.length-1];if(l&&l[1]===c)l[0]++;else r.push([1,c])}return r};
+const cname=i=>i<PAL.length?PAL[i][0]:'Custom '+(i-PAL.length+1);
+const order=a=>rle(a).map(([n,c])=>n+' '+cname(c)).join(' : ');
+function rList(id,arr){const K=cols();$(id).innerHTML=rle(arr).map(([n,c])=>`<div class="rrow"><input type="number" class="rn" min="1" max="64" value="${n}" aria-label="Number of threads"><i class="dot" style="background:${K[c]}"></i><select class="rc" aria-label="Colour">${K.map((h,i)=>`<option value="${i}"${i===c?' selected':''}>${cname(i)}</option>`).join('')}</select><button class="rx" aria-label="Remove this colour">×</button></div>`).join('')}
+function rRead(id,skip){const out=[],K=cols();for(const r of document.querySelectorAll(id+' .rrow')){if(r===skip)continue;const n=Math.max(1,Math.min(64,Math.round(+r.querySelector('.rn').value)||1)),c=+r.querySelector('.rc').value;r.querySelector('.dot').style.background=K[c];for(let k=0;k<n;k++)out.push(c)}return out}
+function cwDraw(){const W=weave(),K=cols(),Lw=S.wc.length,Lf=S.fc.length,Rx=lcm(S.E,Lw),Ry=lcm(S.P,Lf),dx=Math.min(Rx,120),dy=Math.min(Ry,120);
+ const c=Math.max(5,Math.min(22,Math.floor(($('#cwb').clientWidth-30)/(dx+1.6))));
+ grid($('#cwWarp'),dx,1,i=>K[S.wc[i%Lw]],Lw,1,c);
+ grid($('#cwWeft'),1,dy,(i,j)=>K[S.fc[j%Lf]],1,Lf,c);
+ grid($('#cwD'),dx,dy,(e,p)=>W[p%S.P][e%S.E]?K[S.wc[e%Lw]]:K[S.fc[p%Lf]],Lw,Lf,c);
+ const kind=a=>{const r=rle(a);return r.length<2?'one colour':r.every(x=>x[0]===r[0][0])?'regular order':'irregular order'};
+ $('#rInfo').innerHTML=`Warp: <b>${order(S.wc)}</b> = ${Lw} ends (${kind(S.wc)})<br>Weft: <b>${order(S.fc)}</b> = ${Lf} picks (${kind(S.fc)})<br>`+
+  `Ends in pattern repeat = LCM(weave ${S.E}, colour ${Lw}) = <b>${Rx}</b> · Picks = LCM(weave ${S.P}, colour ${Lf}) = <b>${Ry}</b><br><span class="big">Pattern repeat: ${Rx} ends × ${Ry} picks</span>`+(Rx>120||Ry>120?' (first 120 shown)':'')}
+function cwUI(force){const inside=$('#cw').contains(document.activeElement)&&document.activeElement.tagName!=='BUTTON';
+ if(force||!inside){rList('#rW',S.wc);rList('#rF',S.fc)}
+ $('#rSame').checked=!!S.rsame;$('#rF').style.display=$('#rFadd').style.display=S.rsame?'none':'';cwDraw()}
+function cwApply(){$('#fLw').value=S.wc.length;$('#fLf').value=S.fc.length;drawEditor();stats();sims();save();cwDraw()}
+function setW(a){if(!a.length||a.length>64){$('#rInfo').textContent='A colour repeat can hold 1 to 64 threads.';return}S.wc=a;if(S.rsame)S.fc=a.slice();cwApply()}
+function setF(a){if(!a.length||a.length>64){$('#rInfo').textContent='A colour repeat can hold 1 to 64 threads.';return}S.fc=a;cwApply()}
+$('#cw').addEventListener('focusin',e=>{if(e.target.matches('.rn,.rc'))push()});
+$('#rW').addEventListener('input',()=>setW(rRead('#rW')));
+$('#rF').addEventListener('input',()=>setF(rRead('#rF')));
+$('#rW').addEventListener('click',e=>{const b=e.target.closest('.rx');if(!b)return;push();const a=rRead('#rW',b.parentNode);if(a.length){setW(a);cwUI(true)}});
+$('#rF').addEventListener('click',e=>{const b=e.target.closest('.rx');if(!b)return;push();const a=rRead('#rF',b.parentNode);if(a.length){setF(a);cwUI(true)}});
+const nextCol=a=>{const last=a[a.length-1];return S.brush!==last?S.brush:(last===12?11:12)};
+$('#rWadd').addEventListener('click',()=>{push();setW(S.wc.concat([nextCol(S.wc),nextCol(S.wc)]));cwUI(true)});
+$('#rFadd').addEventListener('click',()=>{push();setF(S.fc.concat([nextCol(S.fc),nextCol(S.fc)]));cwUI(true)});
+$('#rSame').addEventListener('change',e=>{push();S.rsame=e.target.checked;if(S.rsame)S.fc=S.wc.slice();cwApply();cwUI(true)});
+const shift=(dx,dy)=>{push();if(dx)S.draft=S.draft.map((_,e)=>S.draft[((e-dx)%S.E+S.E)%S.E]);if(dy)S.lift=S.lift.map((_,p)=>S.lift[((p-dy)%S.P+S.P)%S.P]);soft()};
+$('#shL').addEventListener('click',()=>shift(-1,0));$('#shR').addEventListener('click',()=>shift(1,0));
+$('#shU').addEventListener('click',()=>shift(0,1));$('#shD').addEventListener('click',()=>shift(0,-1));
+let cwW=0;const roCw=new ResizeObserver(()=>{const w=$('#cwb').clientWidth;if(w!==cwW){cwW=w;cwDraw()}});roCw.observe($('#cwb'));
+syncInputs();all();
+}
+</script>
+</body>
+</html>

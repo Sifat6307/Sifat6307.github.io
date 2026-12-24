@@ -1,0 +1,962 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<style>
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+#pf-back{display:flex;align-items:center;height:36px;padding:0 16px;font:500 14px/1 system-ui,sans-serif;background:#18234f}
+#pf-back a{color:#f4f2eb;padding:11px 0;text-decoration:underline;text-underline-offset:3px}
+#pf-back a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>.why{display:none!important}body{padding-top:0!important}#pf-back{margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 14px calc(-1*max(16px,env(safe-area-inset-left,0px)))}</style>
+</head><body>
+<div id="pf-back"><a href="../../work/positive-let-off/">Back to portfolio</a></div>
+<title>Positive Let-off Motion</title>
+<meta name="claude:search" content="Interactive 3D animation of the mechanical positive (Bartlett type) let-off motion on a Northrop loom. Change the warp beam diameter and watch the feeler, collar lever, drag rod and collar gap change the ratchet teeth taken per pick and the beam speed. Numbered parts with a list of names.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#e9edf0; --panel:#f7f9fa; --ink:#1b2329; --muted:#5b6872; --line:#cdd5db;
+  --drive:#b85e22; --drive-soft:#f3e1d3; --sense:#1f7f80; --sense-soft:#d5ecec; --canvas:#f3f4f4; --canvas2:#c9d0d4;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171b; --panel:#1a2126; --ink:#e3e8eb; --muted:#93a1ab; --line:#2c363d;
+  --drive:#e08a4f; --drive-soft:#3a281c; --sense:#4fb3b3; --sense-soft:#173133; --canvas:#3a444a; --canvas2:#14191c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171b; --panel:#1a2126; --ink:#e3e8eb; --muted:#93a1ab; --line:#2c363d;
+  --drive:#e08a4f; --drive-soft:#3a281c; --sense:#4fb3b3; --sense-soft:#173133; --canvas:#3a444a; --canvas2:#14191c; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.4;
+  padding:14px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.stage{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:radial-gradient(120% 95% at 50% 58%,var(--canvas) 30%,var(--canvas2) 100%)}
+#view{display:block;width:100%;height:min(62vh,680px);min-height:360px;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.arr{position:absolute;left:0;top:0;overflow:visible}
+.ln{stroke-width:1.3;opacity:.85}.ln.d{stroke:var(--drive)}.ln.s{stroke:var(--sense)}.ln.hl{stroke-width:2.4;opacity:1}
+.ahd{fill:var(--drive)}.ahs{fill:var(--sense)}
+.num{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;pointer-events:auto;
+  font-family:var(--f-mono);font-size:11px;font-weight:600;background:var(--panel);border:1.5px solid;font-variant-numeric:tabular-nums;will-change:transform}
+.num.d{color:var(--drive);border-color:var(--drive)}.num.s{color:var(--sense);border-color:var(--sense)}
+.num.hl.d{background:var(--drive);color:#fff}.num.hl.s{background:var(--sense);color:#fff}
+#home{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+#home:hover{border-color:var(--muted)}
+#home:focus-visible{outline:2px solid var(--drive);outline-offset:2px}
+#legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 14px}
+#legend li{display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px}
+#legend li.hl{background:var(--panel)}
+#legend .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;font-weight:600;border:1.5px solid;font-variant-numeric:tabular-nums}
+#legend li.d .n{color:var(--drive);border-color:var(--drive)}#legend li.s .n{color:var(--sense);border-color:var(--sense)}
+#legend li.hl.d .n{background:var(--drive);color:#fff}#legend li.hl.s .n{background:var(--sense);color:#fff}
+#gapTag{position:absolute;left:0;top:0;display:none;pointer-events:none;padding:2px 8px;border-radius:6px;background:#c8372d;color:#fff;font:600 14px var(--f-mono);white-space:nowrap}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.bar .set{display:flex;flex-wrap:wrap;gap:6px}
+.bar button{min-height:40px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 14px var(--f-body);cursor:pointer}
+.bar button:hover{border-color:var(--muted)}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar button:focus-visible,.bar input:focus-visible{outline:2px solid var(--drive);outline-offset:2px}
+.dia{flex:1 1 300px;display:flex;align-items:center;gap:10px;font-weight:500}
+.dia input{flex:1;min-width:90px;height:32px;accent-color:var(--sense)}
+.dia output{font-family:var(--f-mono);font-weight:600;min-width:64px;text-align:right}
+.why{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px 32px;background:var(--panel);border-radius:10px;padding:16px 18px}
+.why h2{margin:0 0 8px;font-size:16px;font-weight:600;line-height:1.25}
+.why svg{display:block;width:100%;height:auto}
+.why svg text{fill:var(--ink);font-family:var(--f-body);font-size:14px}
+.why svg .m{fill:var(--muted)}
+.why svg .w{fill:#fff;font-weight:600}
+.chain{list-style:none;margin:0;padding:12px 0 0;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px 16px;border-top:1px solid var(--line)}
+.chain li{display:flex;flex-direction:column;justify-content:space-between;gap:2px;line-height:1.3}
+.chain b{font:600 19px var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .s b{color:var(--sense)}.chain .d b{color:var(--drive)}
+.why p{grid-column:1/-1;margin:0;color:var(--muted);font-size:13px;max-width:100ch}
+@media (max-width:600px){#view{height:min(52vh,400px)}}
+@media (max-width:760px){.why{grid-template-columns:minmax(0,1fr);padding:14px 12px}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.why #strokeFig text{font-size:25px}}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--muted)}.key span{display:flex;align-items:center;gap:6px}.key i{width:12px;height:12px}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+  <div class="stage"><canvas id="view" aria-label="3D animation of the positive let-off motion, numbered parts"></canvas><div id="labels"></div><div id="gapTag"></div>
+    <button id="home" type="button" aria-label="Reset view" title="Reset view">&#8634;</button></div>
+  <div class="bar">
+    <div class="set" id="views" role="group" aria-label="View">
+      <button type="button" data-v="whole" aria-pressed="true">Whole motion</button><button type="button" data-v="gap" aria-pressed="false">Collar gap</button><button type="button" data-v="lever" aria-pressed="false">Collar lever</button><button type="button" data-v="feeler" aria-pressed="false">Feeler</button><button type="button" data-v="ratchet" aria-pressed="false">Ratchet</button><button type="button" data-v="gears" aria-pressed="false">Worm and gears</button>
+    </div>
+    <div class="set" role="group" aria-label="Playback">
+      <button type="button" id="play">Pause</button><button type="button" id="slow" aria-pressed="false">Slow</button><button type="button" id="auto" aria-pressed="true">Weave down</button>
+    </div>
+    <label class="dia" for="dia">Beam diameter <input id="dia" type="range" min="160" max="500" step="2" value="500"><output id="diaO" for="dia">500 mm</output></label>
+  </div>
+  <section class="why" aria-label="How the collar gap sets the beam speed">
+    <div><h2>Collar Z travels the same distance every pick. Only the gap changes.</h2>
+      <svg id="strokeFig" viewBox="0 0 660 140" role="img" aria-label="Travel of collar Z split into gap and working push, full beam and now"></svg>
+      <div class="key"><span><i style="background:#c8372d"></i>Gap, nothing moves</span><span><i style="background:var(--drive);opacity:.35"></i>Pawl slack</span><span><i style="background:var(--drive)"></i>Teeth taken</span></div></div>
+    <div><h2>Smaller beam, faster turn</h2>
+      <svg id="beamFig" viewBox="0 0 380 176" role="img" aria-label="Turning of a full beam and of the beam now"></svg></div>
+    <ol class="chain">
+      <li class="s"><span>Feeler leans in</span><b id="c1"></b></li><li class="s"><span>Thin rod rises</span><b id="c2"></b></li><li class="s"><span>Collar lever and drag rod rest further back</span><b id="c3"></b></li>
+      <li class="d"><span>Gap between collars Y and Z</span><b id="c4"></b></li><li class="d"><span>Working push on drag rod</span><b id="c5"></b></li><li class="d"><span>Ratchet teeth per pick</span><b id="c6"></b></li><li class="d"><span>Beam turn per pick</span><b id="c7"></b></li><li class="d"><span>Warp let off per pick</span><b id="c8"></b></li>
+    </ol>
+    <p>Principle: Talukdar, Sriramulu and Ajgaonkar, Weaving: Machines, Mechanisms, Management, section 7.5, Fig. 7.10 (Bartlett let-off). Connections follow the lab loom. Lengths and tooth counts are model values. The pawl takes whole teeth only, so the warp let off per pick steps up and down around an average. The book's whip roller (warp tension) correction is not animated here.</p>
+  </section>
+
+  <ol id="legend" aria-label="Part names"></ol>
+</div>
+
+<script>
+/* ===== SIM-START ===== */
+// Positive let-off of the BUTEX lab British Northrop loom (lab photos + video, lab note) with Talukdar Fig 7.10 for the drive.
+// Side view: x toward the weaver, y up, z outward (unit outside the right frame).
+const K = {
+  Cc:[0.00,0.70], rc:0.04, Larm:0.472,   // crank shaft (top), bottom shaft (middle) and tappet shaft (bottom) stand in one vertical line, a little behind the heald frames (tappets drive the treadle levers that reach under the healds)
+  O:[0.45,0.26], rq:0.29, rTop:0.74,
+  A:[-1.15,0.50], rBW:0.30, nBW:100, zBW:0.98, Cg:[-0.88,0.30], nGW:30, nP:12, starts:3, zs:1.42, rGW:0.15,
+  yR:0.085, rf:0.12, nR:90, aT:0.15,                      // ratchet S (3) on vertical shaft Q; let-off lever T free on Q
+  yRod:0.06,                                              // drag rod P (7)
+  zF:1.66, rF1:0.15,                                      // release wheel (1) on the worm-wheel sleeve, catch G (2)
+  Cb:[0.00,0.43], yTap:0.15, zCam:1.30, r0:0.075, hC:0.045, lobeW:0.92, rr:0.02, uAng:0.75*Math.PI, F11:[-0.01,0.25],   // roller on the upper back side of the double cam   // cam 12, lever 11
+  H:[-0.64,0.26], aTop:0.12, dL:12*Math.PI/180, dU:20*Math.PI/180,   // lever O (5 + E) on stud H, bent at H: lower arm ~78 deg, upper arm ~110 deg to the floor line (lab photo, as seen)
+  XB:[-0.88,0.98], E0:[-0.98,0.80],                       // back rest shaft, hole E of swing lever C
+  Lml:0.10, Lm:0.27,                                      // lever M (plate C): lower slotted arm, long arm to rod 6
+  G:[-0.63,0.026], rFe:0.64, rBowl:0.025, Lc:0.21,           // feeler R: long arm standing almost upright on a shaft just above the floor in front of the beam (lab photo); crank Lc at the shaft's outer end
+  Rfull:0.25, Rempty:0.08, T0:1500, gapFull:0.052, duFE:-0.023
+};
+K.xg = K.Cg[0]-K.rGW-0.022;
+K.aLow = (K.H[1]-K.yRod)/Math.cos(K.dL);             // foot reaches the drag rod
+K.xF0 = K.H[0]+K.aLow*Math.sin(K.dL);                // foot (collars 1, 2) position on the rod at u = 0
+K.zRod = K.zs-K.aT;                                   // ratchet lies outboard of (in front of) the collar shaft
+K.tau = 2*Math.PI/K.nR;
+K.ratio = (K.starts/K.nGW)*(K.nP/K.nBW);
+K.rp = Math.hypot(K.Cg[0]-K.A[0],K.Cg[1]-K.A[1])-K.rBW;
+K.uv = [Math.cos(K.uAng),Math.sin(K.uAng)];
+K.roll0 = [K.Cb[0]+(K.r0+K.rr)*K.uv[0], K.Cb[1]+(K.r0+K.rr)*K.uv[1]];
+K.P11 = K.F11;                                         // fulcrum of cam lever 11, under the cam
+K.dR0 = [K.roll0[0]-K.F11[0], K.roll0[1]-K.F11[1]]; K.l1 = Math.hypot(K.dR0[0],K.dR0[1]);   // curved black arm up to the roller
+K.dP0 = [-0.015, K.yRod-K.F11[1]]; K.l2 = Math.hypot(K.dP0[0],K.dP0[1]);                       // straight lower arm down to the collar shaft
+K.sinB = Math.abs(K.dR0[0]*K.uv[1]-K.dR0[1]*K.uv[0])/K.l1;
+K.OT0 = [K.H[0], K.H[1]+K.aTop];
+{ const dx=K.OT0[0]-K.E0[0], dy=K.OT0[1]-K.E0[1], L=Math.hypot(dx,dy); K.dD=[dx/L,dy/L]; K.LD=L; }   // rod D axis (E -> top of O)
+K.S0 = [K.OT0[0]-0.4*(K.OT0[0]-K.E0[0]), K.OT0[1]-0.4*(K.OT0[1]-K.E0[1])];   // slot of M on rod D
+K.N  = [K.S0[0], K.S0[1]+K.Lml];
+K.x6 = K.G[0]+K.Lc;                                     // rod 6 (V of the book) hangs straight down from lever M to the crank
+K.Lm = K.x6-K.N[0];
+K.Lj0 = 0.15;                                           // spring J length at T0, full beam
+K.rE = Math.hypot(K.E0[0]-K.XB[0],K.E0[1]-K.XB[1]);
+function circInt(c1,r1,c2,r2,upper){
+  const dx=c2[0]-c1[0], dy=c2[1]-c1[1], d=Math.hypot(dx,dy);
+  const a=(r1*r1-r2*r2+d*d)/(2*d), h=Math.sqrt(Math.max(0,r1*r1-a*a));
+  const mx=c1[0]+a*dx/d, my=c1[1]+a*dy/d;
+  const p1=[mx+h*dy/d, my-h*dx/d], p2=[mx-h*dy/d, my+h*dx/d];
+  return upper ? (p1[1]>p2[1]?p1:p2) : (p1[1]<p2[1]?p1:p2);
+}
+function circFront(c1,r1,c2,r2){   // the intersection on the weaver side (larger x): feeler under the front of the beam
+  const dx=c2[0]-c1[0], dy=c2[1]-c1[1], d=Math.hypot(dx,dy);
+  const a=(r1*r1-r2*r2+d*d)/(2*d), h=Math.sqrt(Math.max(0,r1*r1-a*a));
+  const mx=c1[0]+a*dx/d, my=c1[1]+a*dy/d;
+  const p1=[mx+h*dy/d, my-h*dx/d], p2=[mx-h*dy/d, my+h*dx/d];
+  return p1[0]>p2[0]?p1:p2;
+}
+function sword(theta){
+  const Cp=[K.Cc[0]+K.rc*Math.cos(theta), K.Cc[1]+K.rc*Math.sin(theta)];
+  const Q=circInt(K.O,K.rq,Cp,K.Larm,true);
+  const al=Math.atan2(Q[1]-K.O[1],Q[0]-K.O[0]);
+  const at=r=>[K.O[0]+r*Math.cos(al),K.O[1]+r*Math.sin(al)];
+  return {Cp,Q,al,at};
+}
+function camR(m){ m=(((m-K.uAng-Math.PI/2)%Math.PI)+2.5*Math.PI)%Math.PI-Math.PI/2; const w=K.lobeW; return K.r0+(Math.abs(m)<w? K.hC*(0.5+0.5*Math.cos(Math.PI*m/w)) : 0); }
+function camLever(thb){ const camRot=-thb, m=K.uAng-camRot, s=camR(m)-K.r0, chi=s/(K.l1*K.sinB), c=Math.cos(chi), n=Math.sin(chi);
+  return {camRot,s,chi,pin:[K.F11[0]+K.dP0[0]*c-K.dP0[1]*n, K.F11[1]+K.dP0[0]*n+K.dP0[1]*c]}; }
+// BUTEX lab machine (photos + video, Nov 2026), drawn mirrored so the beam is on the left:
+// feeler shoe on the beam -> feeler shaft (from mid-width out to the let-off side) -> L-rod at the shaft end ->
+// thin rod up to the left end of the horizontal lever (pivot on the frame) -> two straps below-right of that pivot ->
+// connecting link to the top of the collar lever (5 + E, stud H) -> foot between collar 1 and collar 2 on the drag rod.
+// The spring rod from the green arm beside the back rest also pins between the straps and keeps the chain pressed,
+// so the feeler stays on the beam. Beam smaller -> feeler lowers -> thin rod rises -> link pushes the collar lever's
+// top forward -> its foot goes back and leaves collar 1 -> the drag rod rests further back -> smaller Y-Z gap -> more teeth.
+function feelerGeom(R){ const bowl=circFront(K.G,K.rFe,K.A,R+K.rBowl); return {bowl,ph:Math.atan2(bowl[1]-K.G[1],bowl[0]-K.G[0])}; }
+K.phFull=feelerGeom(K.Rfull).ph;
+K.P2=[-0.706,0.459];            // horizontal lever pivot on the frame
+K.J3a=[-0.588,0.421];           // its left end: top of the thin rod
+K.JSa=[-0.733,0.418];           // end of the two straps: connecting link + spring rod
+K.GA=[K.XB[0],K.XB[1]];                      // green arm is keyed on the white shaft right beside the back rest (lab photo)
+K.J1=[K.GA[0]-0.30*0.77,K.GA[1]-0.30*0.64];   // its lower end joint takes the spring rod
+K.uRF=0.0134; K.th0=Math.asin(K.uRF/K.aLow+Math.sin(K.dL))-K.dL;
+K.a5=0.0;                       // L-rod direction at full beam (pin a little below the shaft, toward the weaver)
+const rot=(p,c,b)=>{ const dx=p[0]-c[0], dy=p[1]-c[1], cs=Math.cos(b), sn=Math.sin(b); return [c[0]+dx*cs-dy*sn, c[1]+dx*sn+dy*cs]; };
+const J4at=th=>[K.H[0]-K.aTop*Math.sin(th-K.dU), K.H[1]+K.aTop*Math.cos(th-K.dU)];   // joint 2: hinge at the top of the upper arm
+const footAt=th=>[K.H[0]+K.aLow*Math.sin(K.dL+th), K.H[1]-K.aLow*Math.cos(K.dL+th)];
+const J5at=aF=>[K.G[0]+K.r5*Math.cos(K.a5+aF), K.G[1]+K.r5*Math.sin(K.a5+aF)];
+function bis(f,lo,hi){ let flo=f(lo); for(let k=0;k<64;k++){ const m=(lo+hi)/2, fm=f(m); if((fm>0)===(flo>0)){ lo=m; flo=fm; } else hi=m; } return (lo+hi)/2; }
+function ctrlGeom(R){
+  const fg=feelerGeom(R), aF=fg.ph-K.phFull, J5=J5at(aF);
+  const be=bis(b=>{ const J3=rot(K.J3a,K.P2,b); return Math.hypot(J3[0]-J5[0],J3[1]-J5[1])-K.Lt; },-0.15,0.9);
+  const J3=rot(K.J3a,K.P2,be), JS=rot(K.JSa,K.P2,be);
+  const th=bis(t=>{ const J4=J4at(t); return Math.hypot(J4[0]-JS[0],J4[1]-JS[1])-K.Ll; },K.th0+0.35,K.th0-0.6);
+  const J4=J4at(th), uRest=K.aLow*(Math.sin(K.dL+th)-Math.sin(K.dL));
+  return {fg,aF,J5,be,J3,JS,th,J4,uRest};
+}
+// the two straps swing free on the lever's pivot pin; the link drags them off the lever during each push
+function strapAt(thO,be){
+  const aR=Math.atan2(K.JSa[1]-K.P2[1],K.JSa[0]-K.P2[0])+be, LS=Math.hypot(K.JSa[0]-K.P2[0],K.JSa[1]-K.P2[1]), J4=J4at(thO);
+  const f=a=>Math.hypot(K.P2[0]+LS*Math.cos(a)-J4[0],K.P2[1]+LS*Math.sin(a)-J4[1])-K.Ll;
+  const a=Math.abs(f(aR))<1e-6?aR:bis(f,aR+0.02,aR-1.2); return {a,JS:[K.P2[0]+LS*Math.cos(a),K.P2[1]+LS*Math.sin(a)],off:aR-a};
+}
+(function(){
+  K.Ll=Math.hypot(K.JSa[0]-J4at(K.th0)[0],K.JSa[1]-J4at(K.th0)[1]);
+  const setR=r=>{ K.r5=r; const J5=J5at(0); K.Lt=Math.hypot(K.J3a[0]-J5[0],K.J3a[1]-J5[1]); };
+  let lo=0.04, hi=0.22;
+  for(let k=0;k<50;k++){ const m=(lo+hi)/2; setR(m); const d=ctrlGeom(K.Rempty).uRest-ctrlGeom(K.Rfull).uRest; if(d>K.duFE) lo=m; else hi=m; }
+  setR((lo+hi)/2);
+  const e0=camLever(0).pin[0]; K.eyeHalf=0.012; K.c10Half=0.02; K.eye0=e0;
+  K.x10=K.gapFull-K.uRF+K.eyeHalf+K.c10Half+e0;
+})();
+K.strokeZ=(()=>{ let m=-9; for(let t=0;t<6.29;t+=0.004) m=Math.max(m,camLever(t).pin[0]); return m-K.eye0; })();   // full travel of collar Z, the same every pick
+class LetOffSim{
+  constructor(){ this.theta=-Math.PI/2; this.R=K.Rfull; this.T=K.T0; this.psi=0; this.phase='rest'; this.psiStart=0;
+    this.pick=0; this.push_n=0; this.teethPush=0; this.lastTeeth=0; this.relPush=0; this.lastRel=0; this.hist=[]; this.lift=0;
+    this.updateP(); this.step(0); this.c0=this.thT; this.aPrev=this.thT; this.lift=0; }
+  updateP(){ this.cg=ctrlGeom(this.R); this.uRest=this.cg.uRest; }
+  step(dth){
+    const prev=this.theta; this.theta+=dth; this.thb=this.theta/2;
+    this.cl=camLever(this.thb); this.xE=this.cl.pin[0];
+    const uEye=this.xE+K.eyeHalf+K.c10Half-K.x10;               // eye of draw rod L (collar Z) reaches collar Y
+    this.u=Math.max(this.uRest,uEye);
+    this.gap=Math.max(0,(K.x10+this.uRest-K.c10Half)-(K.eye0+K.eyeHalf));
+    this.stroke=K.strokeZ; this.pushLen=Math.max(0,this.stroke-this.gap);
+    this.thO=Math.asin(Math.max(-1,Math.min(1,this.u/K.aLow+Math.sin(K.dL))))-K.dL;                  // foot sits tight between collars 1 and 2, so the collar lever moves a little with every push
+    this.thT=Math.asin(Math.max(-1,Math.min(1,(this.u-K.uRF)/K.aT)));           // let-off lever T, free on shaft Q
+    if(this.c0===undefined) return false;
+    // pushing pawl U on T: e = pawl position against the ratchet teeth (faces at e = k*tau)
+    const a=this.thT, ePrev=this.aPrev-this.psi-this.c0; let e=a-this.psi-this.c0;
+    const pushing=this.u>this.uRest+1e-9;
+    if(a>this.aPrev+1e-12){ const F=Math.ceil(ePrev/K.tau-1e-7)*K.tau;
+      if(e>F){ if(pushing){ if(this.phase!=='push'){ this.phase='push'; this.psiStart=this.psi; }
+          const dp=e-F; this.psi+=dp; this.teethPush+=dp/K.tau; this.relPush+=dp*K.ratio*this.R*1000; }
+        else this.c0+=e-F;                                                        // rest point moved (setting change): pawl re-seats
+        e=F; } }
+    else if(a<this.aPrev-1e-12){ this.phase=pushing?'ret':'rest'; }
+    else if(!pushing) this.phase='rest';
+    this.aPrev=a;
+    const Fn=Math.ceil(e/K.tau-1e-7)*K.tau; this.lift=(Fn-e)/K.tau;              // 0 = tip down at a tooth face, 1 = on a tooth top
+    let ev=false;
+    const pk=t=>Math.floor((t+Math.PI/2)/(2*Math.PI));
+    if(pk(prev)!==pk(this.theta)){ this.pick++; ev=true; }
+    const cy=t=>Math.floor((t/2)/Math.PI);                   // double cam: one push per lobe
+    if(cy(prev)!==cy(this.theta)){ this.push_n++; this.lastTeeth=this.teethPush; this.lastRel=this.relPush; this.teethPush=0; this.relPush=0;
+      this.hist.push(this.lastTeeth); if(this.hist.length>60) this.hist.shift(); ev=true; }
+    return ev;
+  }
+}
+
+</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script>
+(function(){
+const FILM=/[?&]film/.test(location.search);
+if(FILM){ document.body.classList.add('film'); const g=document.getElementById('cGap'), p=document.getElementById('cPush'); if(g) g.previousSibling.textContent='ফাঁকা চলা '; if(p) p.previousSibling.textContent='কাজের ধাক্কা '; }
+const canvas=document.getElementById('view');
+const css=getComputedStyle(document.documentElement); const tok=n=>css.getPropertyValue(n).trim();
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:FILM});
+renderer.setPixelRatio(FILM?1:Math.min(2,window.devicePixelRatio||1));
+const scene=new THREE.Scene(); scene.background=new THREE.Color(tok('--canvas')||'#dfe5e9');
+const camera=new THREE.PerspectiveCamera(38,1,0.03,50);
+const controls=new THREE.OrbitControls(camera,canvas); controls.enableDamping=!FILM; controls.dampingFactor=0.12;
+scene.background=null;   // the page's own backdrop shows through
+/* ---------- look: chamfered solids, studio light, soft shadows, real finishes ---------- */
+renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.86;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+// box with rounded edges; a bar of unit length (stretched later) keeps square ends
+function BX(w,h,d){ const unit=w===1, r=Math.min(0.0045,(unit?Math.min(h,d):Math.min(w,h,d))*0.28), n=unit?1:5;
+  const g=new THREE.BoxGeometry(w,h,d,n,5,5), p=g.attributes.position, q=g.attributes.normal, H=[w/2,h/2,d/2], N=5;
+  const fix=(v,half)=>{ const i=Math.round((v/half+1)/2*N), t=[-1,-0.5,0,0,0.5,1][i]; return i===0||i===N?Math.sign(v)*half:(i===1||i===N-1?Math.sign(v)*(half-r*0.42):Math.sign(v)*(half-r)); };
+  for(let i=0;i<p.count;i++){ const v=[p.getX(i),p.getY(i),p.getZ(i)].map((x,k)=>unit&&k===0?x:fix(x,H[k])), c=v.map((x,k)=>unit&&k===0?x:Math.max(-H[k]+r,Math.min(H[k]-r,x)));
+    let e=v.map((x,k)=>x-c[k]); const L=Math.hypot(...e); if(L<1e-9||(unit&&Math.abs(q.getX(i))>0.5)) continue; e=e.map(x=>x/L);
+    p.setXYZ(i,c[0]+e[0]*r,c[1]+e[1]*r,c[2]+e[2]*r); q.setXYZ(i,...e); }
+  return g; }
+// turned round bar with chamfered ends; unit-length rods, hexagon nuts and open tubes stay plain
+function CY(r1,r2,len,seg,a,open){ if(r1!==r2||len===1||open||(seg&&seg<8)) return new THREE.CylinderGeometry(r1,r2,len,seg,a,open);
+  const c=Math.min(0.003,r1*0.18,len*0.25), h=len/2, V=(x,y)=>new THREE.Vector2(x,y);
+  return new THREE.LatheGeometry([V(0,-h),V(r1-c,-h),V(r1-c,-h),V(r1,-h+c),V(r1,-h+c),V(r1,h-c),V(r1,h-c),V(r1-c,h),V(r1-c,h),V(0,h)],Math.max(28,Math.min(72,Math.round(r1*500)))); }
+{ // light: a small studio of soft panels for the reflections, one key lamp with shadow, one rim lamp
+  const env=new THREE.Scene(), P=(w,h,x,y,z,v)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(v,v,v*1.03),side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m); };
+  env.background=new THREE.Color(0.20,0.215,0.235);
+  P(7,3,0,6,1,7); P(2.2,6,-7,2,3,5); P(1.6,6,7,2.5,2,4); P(6,1.4,1,2.5,8,3); P(8,2,0,2,-8,1.6); P(20,20,0,-5,0,0.16);
+  const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(env,0.025).texture; pm.dispose(); }
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f96,0.22));
+const dl=new THREE.DirectionalLight(0xfff4e6,1.75); dl.position.set(1.7,3.6,3.4); dl.target.position.set(-0.4,0.3,0.4); scene.add(dl,dl.target);
+{ const s=dl.shadow, m=Math.min(window.innerWidth,window.innerHeight)<600?1024:2048; dl.castShadow=true; s.mapSize.set(m,m); s.bias=-0.0004; s.normalBias=0.006; s.radius=3;
+  Object.assign(s.camera,{left:-2.1,right:2.1,top:1.9,bottom:-1.7,near:1,far:9}); }
+const dl2=new THREE.DirectionalLight(0xdfeaff,0.55); dl2.position.set(-3,2.2,-2.4); scene.add(dl2);
+function canvasTex(w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.encoding=THREE.sRGBEncoding; t.anisotropy=8; return t; }
+let seedR=7; const rnd=()=>(seedR=(seedR*16807)%2147483647)/2147483647;
+const woodTex=canvasTex(256,256,(g,w,h)=>{ g.fillStyle='#86603c'; g.fillRect(0,0,w,h); for(let i=0;i<150;i++){ const x=rnd()*w; g.strokeStyle='rgba('+(rnd()<.6?'70,42,20':'205,160,110')+','+(0.05+rnd()*0.16)+')'; g.lineWidth=0.5+rnd()*2; g.beginPath(); g.moveTo(x,0); g.bezierCurveTo(x+rnd()*10-5,h*.3,x+rnd()*10-5,h*.7,x,h); g.stroke(); } });
+const clothTex=canvasTex(64,64,(g)=>{ g.fillStyle='#d9ceb4'; g.fillRect(0,0,64,64); for(let i=0;i<8;i++) for(let j=0;j<8;j++){ g.fillStyle=(i+j)%2?'rgba(255,252,240,.55)':'rgba(120,100,66,.22)'; g.fillRect(i*8+1,j*8+1,6,6); } }); clothTex.repeat.set(26,60);
+
+const C={iron:0x46525c,iron2:0x5a6670,steel:0xb3bcc4,yarn:0xefe7d2,cloth:0xe8dfc6,wood:0x8a6a4c,green:0x3f7a55,brass:0xb08a4a,black:0x2b3136,
+  drive:new THREE.Color(tok('--drive')||'#b85e22').getHex(), sense:new THREE.Color(tok('--sense')||'#1f7f80').getHex()};
+const parts={}, mats=[];
+function M(color,key,opts){ const m=new THREE.MeshStandardMaterial(Object.assign({color,metalness:.35,roughness:.55},opts||{})); mats.push(m); if(key)(parts[key]=parts[key]||[]).push(m); return m; }
+function add(m,p){ (p||scene).add(m); return m; }
+function box(w,h,d,m){ return new THREE.Mesh(BX(w,h,d),m); }
+function cyl(r,len,m,seg){ return new THREE.Mesh(CY(r,r,len,seg||24),m); }
+const UP=new THREE.Vector3(0,1,0), YAX=new THREE.Vector3(0,1,0);
+function rod(r,m){ const x=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,24),m); scene.add(x); return x; }
+function setRod(m,a,b){ const va=new THREE.Vector3(...a), vb=new THREE.Vector3(...b), d=vb.clone().sub(va), L=d.length();
+  m.position.copy(va).addScaledVector(d,.5); m.scale.set(1,L,1); m.quaternion.setFromUnitVectors(UP,d.normalize()); }
+function bar(w,t,m){ const x=new THREE.Mesh(BX(1,w,t),m); scene.add(x); return x; }
+function setBar(m,a,b,z){ const dx=b[0]-a[0], dy=b[1]-a[1]; m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,z); m.scale.x=Math.hypot(dx,dy)+0.0001; m.rotation.set(0,0,Math.atan2(dy,dx)); }
+function springMesh(color,key,r,turns){ const pts=[]; for(let i=0;i<=turns*24;i++){ const t=i/24*2*Math.PI; pts.push(new THREE.Vector3(r*Math.cos(t), i/(turns*24), r*Math.sin(t))); }
+  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),turns*24,0.0028,9,false),M(color,key)); scene.add(m); return m; }
+function setSpring(m,a,b){ const va=new THREE.Vector3(...a), vb=new THREE.Vector3(...b), d=vb.clone().sub(va); m.position.copy(va); m.scale.set(1,d.length(),1); m.quaternion.setFromUnitVectors(UP,d.normalize()); }
+function gearGeo(N,rp,th,hole,o){ o=o||{}; const m=2*rp/N, ra=o.ra||rp+m, rf=o.rf||rp-1.25*m, s=new THREE.Shape(), P=2*Math.PI/N, bv=o.twist?0:Math.min(0.0012,m*0.12);
+  const prof=[[0,0.13],[0.05,0.17],[0.22,0.215],[0.45,0.262],[0.7,0.31],[0.92,0.355],[1,0.385]];   // tooth flank, foot to tip
+  for(let i=0;i<N;i++){ const c=(i+0.5)*P; prof.forEach(([h,f],j)=>{ const r=rf+(ra-rf)*h-bv, t=c-(0.5-f)*P; (i===0&&j===0)?s.moveTo(r*Math.cos(t),r*Math.sin(t)):s.lineTo(r*Math.cos(t),r*Math.sin(t)); });
+    prof.slice().reverse().forEach(([h,f])=>{ const r=rf+(ra-rf)*h-bv, t=c+(0.5-f)*P; s.lineTo(r*Math.cos(t),r*Math.sin(t)); }); }
+  s.closePath(); if(hole){ const h=new THREE.Path(); h.absarc(0,0,hole,0,Math.PI*2,true); s.holes.push(h); }
+  const g=new THREE.ExtrudeGeometry(s,{depth:th-2*bv,steps:o.twist?8:1,bevelEnabled:bv>0,bevelThickness:bv,bevelSize:bv,bevelSegments:1,curveSegments:40}); g.translate(0,0,-(th-2*bv)/2);
+  if(o.twist){ const p=g.attributes.position; for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i),q=o.twist*p.getZ(i); p.setXY(i,x*Math.cos(q)-y*Math.sin(q),x*Math.sin(q)+y*Math.cos(q)); } g.computeVertexNormals(); }
+  return g; }
+// cast wheel body: thin web with round lightening holes
+function webGeo(r,hole,th,n,rh,rc){ const s=new THREE.Shape(); s.absarc(0,0,r,0,Math.PI*2,false); const h0=new THREE.Path(); h0.absarc(0,0,hole,0,Math.PI*2,true); s.holes.push(h0);
+  for(let i=0;i<n;i++){ const a=(i+0.5)/n*2*Math.PI, h=new THREE.Path(); h.absarc(rc*Math.cos(a),rc*Math.sin(a),rh,0,Math.PI*2,true); s.holes.push(h); }
+  const g=new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:true,bevelThickness:0.002,bevelSize:0.002,bevelSegments:2,curveSegments:32}); g.translate(0,0,-th/2); return g; }
+// horizontal ratchet: radial face then ramp. Forward (let-off) rotation is rotation.y increasing.
+function ratchetGeoFlat(N,r,th){ const s=new THREE.Shape(), P=2*Math.PI/N, rr=r-0.012;
+  for(let i=0;i<N;i++){ const a0=i*P, a1=(i+1)*P;
+    const p0=[rr*Math.cos(a0),rr*Math.sin(a0)], p1=[r*Math.cos(a0+0.0008),r*Math.sin(a0+0.0008)], p2=[rr*Math.cos(a1),rr*Math.sin(a1)];
+    i===0?s.moveTo(...p0):s.lineTo(...p0); s.lineTo(...p1); s.lineTo(...p2); }
+  s.closePath(); const h=new THREE.Path(); h.absarc(0,0,0.014,0,Math.PI*2,true); s.holes.push(h);
+  const g=new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:false}); g.translate(0,0,-th/2); g.rotateX(-Math.PI/2); return g; }
+
+/* ---------- loom frame and primary parts ---------- */
+const iron=M(C.iron), iron2=M(C.iron2), steel=M(C.steel);
+[0.86,-0.86].forEach(z=>{ const rr=(p,x0,y0,x1,y1,r)=>{ p.moveTo(x0+r,y0); p.lineTo(x1-r,y0); p.absarc(x1-r,y0+r,r,-Math.PI/2,0); p.lineTo(x1,y1-r); p.absarc(x1-r,y1-r,r,0,Math.PI/2); p.lineTo(x0+r,y1); p.absarc(x0+r,y1-r,r,Math.PI/2,Math.PI); p.lineTo(x0,y0+r); p.absarc(x0+r,y0+r,r,Math.PI,1.5*Math.PI); };
+  const mk=(x0,y0,x1,y1,r,w,d,wb)=>{ const s=new THREE.Shape(); rr(s,x0,y0,x1,y1,r); const h=new THREE.Path(); rr(h,x0+w,y0+wb,x1-w,y1-w,r+0.055); s.holes.push(h); const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:0.004,bevelSize:0.004,bevelSegments:3,curveSegments:14}); g.translate(0,0,-d/2); const m=add(new THREE.Mesh(g,iron)); m.position.z=z; };
+  mk(-1.55,0.012,1.0,1.156,0.035,0.062,0.030,0.062); mk(-1.555,0.008,1.005,1.16,0.04,0.020,0.05,0.020); });   // web and outer flange
+const floorMat=new THREE.ShadowMaterial({opacity:0.27}); const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,14),floorMat); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+const breast=add(box(0.09,0.06,1.72,M(0xffffff,null,{map:woodTex,metalness:0,roughness:.55}))); breast.position.set(0.93,1.0,0);
+const clothRoll=add(cyl(0.09,1.5,M(0xffffff,null,{map:clothTex,metalness:0,roughness:.95}))); clothRoll.rotation.x=Math.PI/2; clothRoll.position.set(0.80,0.30,0);
+const crankShaft=add(cyl(0.022,2.08,M(C.steel,'crank'))); crankShaft.rotation.x=Math.PI/2; crankShaft.position.set(K.Cc[0],K.Cc[1],-0.08);
+const crankWeb=add(box(0.09,0.03,0.03,M(C.iron2,'crank'))); const conArm=bar(0.025,0.03,M(C.iron2,'crank'));
+const swordMat=M(0xffffff,'N',{map:woodTex,metalness:0,roughness:.55});
+const swordR=bar(0.05,0.045,swordMat), swordL=bar(0.05,0.045,M(0xffffff,null,{map:woodTex,metalness:0,roughness:.55}));
+const layBeam=add(box(0.1,0.07,1.72,M(0xffffff,'N',{map:woodTex,metalness:0,roughness:.55})));
+const reed=add(box(0.012,0.24,1.6,new THREE.MeshStandardMaterial({color:0x9aa4ad,metalness:.6,roughness:.4,transparent:true,opacity:.5})));
+// rocking shaft runs across the loom and out past the right frame, where the green lever is keyed on it
+const rockShaft=add(cyl(0.022,1.98,M(C.steel,'O2'))); rockShaft.rotation.x=Math.PI/2; rockShaft.position.set(K.O[0],K.O[1],0);
+[0.95,-0.90].forEach(z=>{ const b=add(box(0.07,0.26,0.05,iron2)); b.position.set(K.O[0],K.O[1]-0.12,z); });
+const healdMat=new THREE.MeshStandardMaterial({color:0x6c7781,metalness:.5,roughness:.5,transparent:true,opacity:.35});
+const healds=[0,1].map(i=>{ const g=new THREE.Group(); g.add(new THREE.Mesh(BX(0.02,0.36,1.62),healdMat));
+  for(let k=0;k<24;k++){ const w=new THREE.Mesh(BX(0.003,0.30,0.003),healdMat); w.position.z=-0.72+k*(1.44/23)+(i?0.03:0); g.add(w); }
+  g.position.set(0.10+i*0.06,1.0,0); scene.add(g); return g; });
+
+
+
+/* ---------- bottom shaft (middle height, right under the crank shaft, 1:2) + double cam 12 on its outer end; tappet shaft lowest, same line ---------- */
+const tapShaft=add(cyl(0.022,2.10,M(C.steel,'TS'))); tapShaft.rotation.x=Math.PI/2; tapShaft.position.set(K.Cb[0],K.yTap,0.0);
+[-0.90,0.86].forEach(z=>{ const b=add(box(0.06,K.yTap,0.05,iron2)); b.position.set(K.Cb[0],K.yTap/2,z+0.06); });
+const bShaft=add(cyl(0.02,2.36,M(C.steel,'BS'))); bShaft.rotation.x=Math.PI/2; bShaft.position.set(K.Cb[0],K.Cb[1],0.13);
+{ const b=add(box(0.06,K.Cb[1],0.05,iron2)); b.position.set(K.Cb[0],K.Cb[1]/2,1.17); }
+const camG=new THREE.Group(); camG.position.set(K.Cb[0],K.Cb[1],K.zCam); scene.add(camG);
+(function(){ const s=new THREE.Shape(); for(let i=0;i<=160;i++){ const a=i/160*2*Math.PI, r=camR(a); i?s.lineTo(r*Math.cos(a),r*Math.sin(a)):s.moveTo(r,0); }
+  const h=new THREE.Path(); h.absarc(0,0,0.02,0,Math.PI*2,true); s.holes.push(h);
+  const g=new THREE.ExtrudeGeometry(s,{depth:0.024,bevelEnabled:true,bevelThickness:0.003,bevelSize:0.003,bevelOffset:-0.003,bevelSegments:3,curveSegments:32}); g.translate(0,0,-0.012); camG.add(new THREE.Mesh(g,M(C.green,'CAM'))); })();
+const camHub=new THREE.Mesh(CY(0.042,0.042,0.05,24),M(0x7a5a3c,'CAM')); camHub.rotation.x=Math.PI/2; camHub.position.z=0.005; camG.add(camHub);
+
+/* ---------- cam lever 11 (lab casting LF8140A): roller on the double cam at the top of a curved arm, fulcrum below,
+   straight lower arm down to the collar shaft, ending in a slotted fork that rides on it (eye = collar Z) ---------- */
+const z11=K.zCam+0.035;
+const L11=new THREE.Group(); L11.position.set(K.P11[0],K.P11[1],z11); scene.add(L11);
+const m11=M(0x2f3437,'L11');
+{ const R=K.dR0, F=K.F11, A=[0.2,0.4,0.6,0.8].map(s=>{ const d=Math.hypot(R[0],R[1]), b=0.036*Math.sin(Math.PI*Math.pow(s,0.85)); return [R[0]*s-R[1]/d*b, R[1]*s+R[0]/d*b]; }).map(p=>[p[0]+F[0],p[1]+F[1]]).map(p=>[p[0]-F[0],p[1]-F[1]]);   // gentle reversed C (lab photo): bow about 1/7 of the chord, passing in front of the cam
+  const cv=new THREE.CatmullRomCurve3([[0,0]].concat(A,[[R[0],R[1]]]).map(p=>new THREE.Vector3(p[0],p[1],0)),false,'centripetal'), N=48, L=[], Rr=[];
+  for(let i=0;i<=N;i++){ const u=i/N, p=cv.getPoint(u), t=cv.getTangent(u), w=(0.064-0.026*u)/2; L.push([p.x-t.y*w,p.y+t.x*w]); Rr.push([p.x+t.y*w,p.y-t.x*w]); }
+  const sh=new THREE.Shape(); sh.moveTo(...L[0]); L.slice(1).forEach(p=>sh.lineTo(...p)); Rr.reverse().forEach(p=>sh.lineTo(...p)); sh.closePath();
+  const gA=new THREE.ExtrudeGeometry(sh,{depth:0.010,bevelEnabled:true,bevelThickness:0.003,bevelSize:0.003,bevelOffset:-0.003,bevelSegments:3}); gA.translate(0,0,-0.005);
+  const up=new THREE.Mesh(gA,M(0x24272a,'L11')); L11.add(up);   // black arm: a flat casting, wide at the fulcrum, bowing back round the cam to the roller
+  const bossR=new THREE.Mesh(CY(0.022,0.022,0.03,18),M(0x24272a,'L11')); bossR.rotation.x=Math.PI/2; bossR.position.set(R[0],R[1],-0.01); L11.add(bossR);
+  const mBl=M(0x34507a,'L11'), D=K.dP0, dl=Math.hypot(D[0],D[1]);
+  const dn=new THREE.Mesh(BX(0.052,dl-0.02,0.018),mBl); dn.position.set(D[0]/2,D[1]/2+0.01,0); dn.rotation.z=Math.atan2(D[0],-D[1]); L11.add(dn);   // blue lower arm (cast LF8140A)
+  const hub=new THREE.Mesh(CY(0.036,0.036,0.04,20),m11); hub.rotation.x=Math.PI/2; L11.add(hub);
+  const fz=K.zRod-z11; [-1,1].forEach(s=>{ const f=new THREE.Mesh(BX(0.03,0.05,0.008),mBl); f.position.set(D[0],D[1]+0.004,fz+s*0.016); L11.add(f); });   // fork cheeks either side of the collar shaft
+  const fb=new THREE.Mesh(BX(0.03,0.014,-fz+0.026),mBl); fb.position.set(D[0],D[1]+0.034,fz/2); L11.add(fb);
+  const roll=new THREE.Mesh(CY(K.rr,K.rr,0.03,18),M(0xe8e4dc,'L11')); roll.rotation.x=Math.PI/2; roll.position.set(K.dR0[0],K.dR0[1],-0.035); L11.add(roll);
+  const rpin=new THREE.Mesh(CY(0.009,0.009,0.05,10),m11); rpin.rotation.x=Math.PI/2; rpin.position.set(K.dR0[0],K.dR0[1],-0.02); L11.add(rpin); }
+const p11Stud=add(cyl(0.014,z11-0.86,iron2)); p11Stud.rotation.x=Math.PI/2; p11Stud.position.set(K.P11[0],K.P11[1],(z11+0.86)/2-0.01);
+
+/* ---------- strap 9 (flat, row of holes) from lever 11 to its eye on the floor rod ---------- */
+const z9=K.zRod+0.035, L9=K.P11[1]-K.l2-K.yRod;
+const ST=new THREE.Group(); scene.add(ST); ST.visible=false;
+const m9=M(0x3a3f43,'ST');
+{ const b=new THREE.Mesh(BX(0.03,L9+0.02,0.008),m9); b.position.y=-(L9-0.02)/2; ST.add(b);
+  for(let i=0;i<3;i++){ const h=new THREE.Mesh(CY(0.004,0.004,0.01,10),M(0xd9d4c8,'ST')); h.rotation.x=Math.PI/2; h.position.set(0,0.0-i*0.02,0.002); ST.add(h); }
+  const eye=new THREE.Mesh(new THREE.TorusGeometry(0.016,0.007,8,18),m9); eye.rotation.y=Math.PI/2; eye.position.set(0,-L9,-0.035); ST.add(eye);
+  const eyeB=new THREE.Mesh(BX(0.024,0.03,0.04),m9); eyeB.position.set(0,-L9+0.024,-0.018); ST.add(eyeB); }
+
+
+/* ---------- shoyano ratchet 3 (on the vertical worm shaft), holding pawl 4 ---------- */
+function ratchetGeoV(N,r,th){ const s=new THREE.Shape(), P=2*Math.PI/N, rr=r-0.011;
+  for(let i=0;i<N;i++){ const a0=i*P, a1=(i+1)*P;
+    const p0=[rr*Math.cos(a0),rr*Math.sin(a0)], p1=[r*Math.cos(a0+0.0008),r*Math.sin(a0+0.0008)], p2=[rr*Math.cos(a1),rr*Math.sin(a1)];
+    i===0?s.moveTo(...p0):s.lineTo(...p0); s.lineTo(...p1); s.lineTo(...p2); }
+  s.closePath(); const h=new THREE.Path(); h.absarc(0,0,r-0.026,0,Math.PI*2,true); s.holes.push(h);
+  const g=new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:false}); g.translate(0,0,-th/2); return g; }
+const ratGeo=ratchetGeoV(K.nR,K.rf,0.022); ratGeo.rotateX(-Math.PI/2);
+const ratchet=new THREE.Mesh(ratGeo,M(0x9a6a43,'RT')); ratchet.position.y=K.yR;
+const ratWeb=new THREE.Mesh(CY(K.rf-0.024,K.rf-0.024,0.012,40),M(0x9a6a43,'RT')); ratWeb.position.y=K.yR;
+for(let k=0;k<3;k++){ } // (spokes look added below)
+const hpPivot=[K.xg-K.rf-0.07,K.zs+0.05], hpTip=[K.xg-(K.rf-0.011),K.zs-0.004];
+const hpLen=Math.hypot(hpTip[0]-hpPivot[0],hpTip[1]-hpPivot[1]), hpAng=-Math.atan2(hpTip[1]-hpPivot[1],hpTip[0]-hpPivot[0]);
+const HP=new THREE.Group(); HP.position.set(hpPivot[0],K.yR,hpPivot[1]); scene.add(HP);
+const mHP=M(0x2f3437,'HP');
+{ const p=new THREE.Mesh(BX(hpLen,0.016,0.014),mHP); p.position.x=hpLen/2; HP.add(p);
+  const tail=new THREE.Mesh(BX(0.05,0.014,0.016),mHP); tail.position.x=-0.025; HP.add(tail);
+  const wing=new THREE.Mesh(BX(0.012,0.03,0.04),mHP); wing.position.set(-0.05,0.01,0); HP.add(wing); }
+const hpBase=add(box(0.06,K.yR-0.005,0.06,M(0x2f3437,'HP'))); hpBase.position.set(hpPivot[0],(K.yR-0.005)/2,hpPivot[1]);
+const teethArcMat=new THREE.MeshBasicMaterial({color:0xe2483d,transparent:true,opacity:0.85,side:THREE.DoubleSide,depthTest:false});
+const teethArc=new THREE.Mesh(new THREE.RingGeometry(K.rf+0.006,K.rf+0.02,24,1,0,0.1),teethArcMat); teethArc.rotation.x=-Math.PI/2; teethArc.position.set(K.xg,K.yR+0.02,K.zs); teethArc.renderOrder=5; teethArc.visible=false; scene.add(teethArc);
+const gapBar=add(new THREE.Mesh(BX(1,0.03,0.03),new THREE.MeshBasicMaterial({color:0xe2483d,transparent:true,opacity:0.6})));
+
+
+
+/* ---------- drag rod P (7): collars 8 hold the foot of lever O, collar Y (10), spring collar; back end on let-off lever T ---------- */
+const ROD=new THREE.Group(); scene.add(ROD);
+const xBack0=K.xg-K.uRF, xFront0=K.x10+0.19, xSc=K.x10+0.066, xY13=K.x10+0.136;   // front end of the collar shaft just past collar Y, near the cam lever
+{ const r=new THREE.Mesh(CY(0.0085,0.0085,xFront0-xBack0,12),M(C.steel,'ROD')); r.rotation.z=Math.PI/2; r.position.set((xBack0+xFront0)/2,K.yRod,K.zRod); ROD.add(r);
+  const m8=M(0x5b6b5a,'C8');
+  [K.xF0-0.03,K.xF0+0.03].forEach(x=>{   // collar 2 and collar 1 hold the foot with no gap (lab photo)
+    const c=new THREE.Mesh(BX(0.026,0.034,0.034),m8); c.position.set(x,K.yRod,K.zRod); ROD.add(c);
+    [-1,1].forEach(s=>{ const bo=new THREE.Mesh(CY(0.0055,0.0055,0.016,6),M(C.steel,'C8')); bo.position.set(x,K.yRod+0.024,K.zRod+s*0.009); ROD.add(bo); }); });
+  const c10=new THREE.Mesh(CY(0.019,0.019,2*K.c10Half,18),M(C.drive,'C10')); c10.rotation.z=Math.PI/2; c10.position.set(K.x10,K.yRod,K.zRod); ROD.add(c10);
+  const ss=new THREE.Mesh(CY(0.005,0.005,0.016,6),M(C.steel,'C10')); ss.position.set(K.x10+0.008,K.yRod+0.024,K.zRod); ROD.add(ss);
+  const csp=new THREE.Mesh(CY(0.017,0.017,0.018,16),M(C.iron2,'SP14')); csp.rotation.z=Math.PI/2; csp.position.set(xSc,K.yRod,K.zRod); ROD.add(csp);
+  const ss2=new THREE.Mesh(CY(0.005,0.005,0.014,6),M(C.steel,'SP14')); ss2.position.set(xSc,K.yRod+0.022,K.zRod); ROD.add(ss2);
+  const eye=new THREE.Mesh(CY(0.012,0.012,0.03,12),M(C.steel,'ROD')); eye.position.set(xBack0,K.yRod+0.008,K.zRod); ROD.add(eye); }
+const spring14=springMesh(C.steel,'SP14',0.015,9);
+const guide7=add(box(0.04,0.05,0.04,iron2)); guide7.position.set(xFront0-0.03,0.025,K.zRod);
+const z15=1.20, y15=0.22;
+const x15=xY13-0.245; const sh15=add(cyl(0.022,0.60,M(0x6d6a63,'SH15'))); sh15.rotation.z=Math.PI/2; sh15.position.set(x15,y15,z15);
+[x15-0.26,x15+0.28].forEach(x=>{ const p=add(box(0.04,y15,0.04,iron2)); p.position.set(x,y15/2,z15); });
+const y13Mat=M(0x6d6a63,'Y13'); const y13a=rod(0.006,y13Mat), y13b=rod(0.006,y13Mat), y13c=rod(0.007,y13Mat);
+setRod(y13a,[xY13-0.03,y15-0.01,z15],[xY13,K.yRod+0.05,K.zRod]); setRod(y13b,[xY13+0.03,y15-0.01,z15],[xY13,K.yRod+0.05,K.zRod]); setRod(y13c,[xY13,K.yRod+0.05,K.zRod],[xY13,K.yRod+0.016,K.zRod]);
+{ const cl=add(box(0.08,0.035,0.05,y13Mat)); cl.position.set(xY13,y15,z15);
+  const sl=add(cyl(0.017,0.032,y13Mat)); sl.rotation.z=Math.PI/2; sl.position.set(xY13,K.yRod,K.zRod); }
+
+/* ---------- let-off lever T: free on the vertical shaft Q; one arm to the drag rod, the other (front) carries the pushing pawl U ---------- */
+const yT=K.yR+0.02;
+const TL=new THREE.Group(); TL.position.set(K.xg,yT,K.zs); scene.add(TL);
+const mT=M(0x4a4436,'TL');
+const zPJ=-0.135;   // pawl joint just outside the ratchet rim, straight across from the collar shaft joint (lab sketch)
+{ const s=new THREE.Shape(), e1=K.aT, e2=-zPJ, r1=0.022, r2=0.026, w=0.011;   // outline in (x, v=-z): wide ends, waisted middle
+  s.moveTo(r1,-e1); s.bezierCurveTo(r1,-e1+0.05,w,-0.05,w,-0.022); s.lineTo(w,0.022); s.bezierCurveTo(w,0.05,r2,e2-0.05,r2,e2);
+  s.absarc(0,e2,r2,0,Math.PI,false); s.bezierCurveTo(-r2,e2-0.05,-w,0.05,-w,0.022); s.lineTo(-w,-0.022); s.bezierCurveTo(-w,-0.05,-r1,-e1+0.05,-r1,-e1);
+  s.absarc(0,-e1,r1,Math.PI,2*Math.PI,false);
+  const gT=new THREE.ExtrudeGeometry(s,{depth:0.009,bevelEnabled:true,bevelThickness:0.0025,bevelSize:0.0025,bevelOffset:-0.0025,bevelSegments:3,curveSegments:24}); gT.translate(0,0,-0.0045); gT.rotateX(-Math.PI/2); TL.add(new THREE.Mesh(gT,mT));
+  const hub=new THREE.Mesh(CY(0.024,0.024,0.026,18),mT); TL.add(hub);
+  const pin=new THREE.Mesh(CY(0.007,0.007,0.05,10),M(C.steel,'TL')); pin.position.set(0,-0.012,K.aT); TL.add(pin);
+  const bP=new THREE.Mesh(CY(0.012,0.012,0.022,12),mT); bP.position.set(0,0,zPJ); TL.add(bP); }
+const pHinge=[0,zPJ], pTip=[-(K.rf-0.011)*Math.sin(0.5),-(K.rf-0.011)*Math.cos(0.5)];   // pawl U lies along the rim and pushes the teeth
+const pawlLen=Math.hypot(pTip[0]-pHinge[0],pTip[1]-pHinge[1]), pawlAng=Math.atan2(-(pTip[1]-pHinge[1]),pTip[0]-pHinge[0]);
+const pawlG=new THREE.Group(); pawlG.position.set(pHinge[0],-0.012,pHinge[1]); TL.add(pawlG);
+{ const p=new THREE.Mesh(BX(pawlLen,0.016,0.012),M(0x2f3437,'PW')); p.position.x=pawlLen/2; pawlG.add(p);
+  const pin=new THREE.Mesh(CY(0.007,0.007,0.03,10),M(C.steel,'PW')); pawlG.add(pin); }
+const aTipW0=Math.atan2(-pTip[1],pTip[0]);   // XY angle of the pawl tip on the ratchet when T is square
+
+/* ---------- lever O (lab 5 + E) on stud H: top to rod D, foot between collars 8 on the drag rod ---------- */
+const zO=K.zRod, zOt=K.zRod+0.03;
+const LO=new THREE.Group(); LO.position.set(K.H[0],K.H[1],0); scene.add(LO);
+const mO=M(0x4f7a5c,'LO');
+{ const vL=[K.aLow*Math.sin(K.dL),-K.aLow*Math.cos(K.dL)], vU=[K.aTop*Math.sin(K.dU),K.aTop*Math.cos(K.dU)];   // bent at stud H (joint 1): lower arm leans one way, upper arm the other
+  const lo=new THREE.Mesh(BX(0.03,K.aLow,0.014),mO); lo.position.set(vL[0]/2,vL[1]/2,zO); lo.rotation.z=K.dL; LO.add(lo);
+  const ft=new THREE.Mesh(BX(0.034,0.04,0.03),mO); ft.position.set(vL[0]*0.975,vL[1]*0.975,zO); ft.rotation.z=K.dL; LO.add(ft);
+  const up=new THREE.Mesh(BX(0.032,K.aTop,0.016),mO); up.position.set(vU[0]/2,vU[1]/2,zOt); up.rotation.z=-K.dU; LO.add(up);
+  const web=new THREE.Mesh(BX(0.03,0.03,zOt-zO+0.016),mO); web.position.set(0,0,(zO+zOt)/2); LO.add(web);
+  const hub=new THREE.Mesh(CY(0.03,0.03,zOt-zO+0.03,18),mO); hub.rotation.x=Math.PI/2; hub.position.z=(zO+zOt)/2; LO.add(hub);
+  const tp=new THREE.Mesh(CY(0.018,0.018,0.016,16),mO); tp.rotation.x=Math.PI/2; tp.position.set(vU[0],vU[1],zOt); LO.add(tp);   // joint 2: round end of the upper arm
+  const bolt=new THREE.Mesh(CY(0.007,0.007,0.042,10),M(C.steel,'LO')); bolt.rotation.x=Math.PI/2; bolt.position.set(vU[0],vU[1],zOt+0.016); LO.add(bolt);   // short hinge bolt only, no shaft
+  const nut=new THREE.Mesh(CY(0.011,0.011,0.008,6),M(C.steel,'LO')); nut.rotation.x=Math.PI/2; nut.position.set(vU[0],vU[1],zOt+0.036); LO.add(nut); }
+const studH=add(cyl(0.014,zO-0.86,iron2)); studH.rotation.x=Math.PI/2; studH.position.set(K.H[0],K.H[1],(zO+0.86)/2-0.01);
+
+/* ---------- back rest (whip roller) ---------- */
+const zC=K.zRod+0.065;
+const BRG=new THREE.Group(); BRG.position.set(K.XB[0],K.XB[1],0); scene.add(BRG);
+const zXo=1.62, shaftX=add(cyl(0.017,zC+0.02+zXo,M(0xd5dade,'GA'))); shaftX.rotation.x=Math.PI/2; shaftX.position.set(K.XB[0],K.XB[1],(zXo-zC-0.02)/2);   // white shaft beside the back rest, out to the green arm
+const rBR=0.12, brOff=[-rBR,0];
+const backRest=new THREE.Mesh(CY(0.035,0.035,1.7,28),M(0xc9d1d6,'B',{metalness:.7,roughness:.25})); backRest.rotation.x=Math.PI/2; backRest.position.set(brOff[0],brOff[1],0); BRG.add(backRest);
+[0.83,-0.83].forEach(z=>{ const b=new THREE.Mesh(BX(rBR,0.03,0.025),M(C.iron2,'B')); b.position.set(-rBR/2,0,z); BRG.add(b); });
+// (the swing levers of the book's back rest are not on the lab machine)
+
+
+/* ---------- lab machine control chain (photos + video): feeler -> feeler shaft -> L-rod -> thin rod -> horizontal lever
+   -> two straps -> connecting link -> collar lever top;  spring rod from the green arm beside the back rest pins between the straps ---------- */
+const z6=1.215, zTR=1.235, zTRt=1.42, zL2=1.44, zLk=1.475, zSR=1.56;   // the lever, link and spring rod work outboard of the gear train, as in the photo
+const zEyeO=zOt+0.022;   // link eye on the hinge bolt at joint 2; the link leaves from the middle of the hinge
+const zFe=0.0;                       // feeler stands at the middle of the beam; its shaft runs out to the let-off side (half the loom width)
+const feelerShaft=add(cyl(0.015,z6+0.02-zFe+0.04,M(0x8f8b80,'FS'))); feelerShaft.rotation.x=Math.PI/2; feelerShaft.position.set(K.G[0],K.G[1],(z6+0.02+zFe-0.04)/2);
+[0.14,0.62,1.16].forEach(z=>{ const b=add(box(0.05,K.G[1],0.035,iron2)); b.position.set(K.G[0],K.G[1]/2,z);
+  const c=add(cyl(0.026,0.04,iron2)); c.rotation.x=Math.PI/2; c.position.set(K.G[0],K.G[1],z); });
+const FA=new THREE.Group(); FA.position.set(K.G[0],K.G[1],zFe); scene.add(FA);      // feeler: upright rod with a T head on the yarn
+{ const mF=M(0xd8d2c4,'FE'); const r=new THREE.Mesh(CY(0.012,0.012,K.rFe,12),mF); r.position.y=K.rFe/2; FA.add(r);
+  const blk=new THREE.Mesh(BX(0.07,0.06,0.08),M(0x8f8b80,'FE')); FA.add(blk);                              // pivot block on the shaft
+  const nk=new THREE.Mesh(BX(0.03,0.04,0.05),mF); nk.position.set(0,K.rFe-0.03,0); FA.add(nk); }
+// feeler head as in the lab photo: a cast shoe on the yarn, hinged by a pin in a round boss, with a small square lug
+const SHOE=new THREE.Group(); SHOE.position.set(0,K.rFe,0); FA.add(SHOE);
+{ const mS=M(0xc8b49a,'FE'), mP=M(0x9a8f7e,'FE');
+  const boss=new THREE.Mesh(CY(0.027,0.027,0.05,22),mS); boss.rotation.x=Math.PI/2; SHOE.add(boss);
+  const pin=new THREE.Mesh(CY(0.014,0.014,0.056,16),mP); pin.rotation.x=Math.PI/2; SHOE.add(pin);
+  const foot=new THREE.Mesh(BX(0.08,0.014,0.15),mS); foot.position.set(0,K.rBowl-0.007,0); SHOE.add(foot);
+  const rib=new THREE.Mesh(BX(0.03,0.02,0.05),mS); rib.position.set(-0.03,K.rBowl-0.02,0); SHOE.add(rib);
+  const lug=new THREE.Mesh(BX(0.045,0.02,0.02),mS); lug.position.set(0.045,-0.004,0.0); SHOE.add(lug); }
+
+// spring on the feeler shaft, its end hooked to the side bracket (lab top-view photo)
+const fsSpring=springMesh(0x8a6f55,'FS',0.026,15); setSpring(fsSpring,[K.G[0],K.G[1],1.03],[K.G[0],K.G[1],1.13]);   // close-wound, as in the photo
+{ const t=add(box(0.006,0.05,0.006,M(0x8a6f55,'FS'))); t.position.set(K.G[0]+0.028,K.G[1]-0.025,1.13); }
+// L-rod keyed on the shaft end: short arm out from the shaft, then a leg along the shaft to the bottom of the thin rod
+const LRG=new THREE.Group(); LRG.position.set(K.G[0],K.G[1],z6); scene.add(LRG);
+{ const ml=M(0x8f8b80,'LR'); const h=new THREE.Mesh(CY(0.024,0.024,0.036,18),ml); h.rotation.x=Math.PI/2; LRG.add(h);
+  const L=zTR-z6, r=K.r5, pts=[[0,0,0],[r*0.5,0,0.002],[r*0.85,0,0.008],[r,0,L*0.7],[r,0,L+0.008]].map(p=>new THREE.Vector3(...p));
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'centripetal'),40,0.0085,8,false),ml); LRG.add(tube); }   // L-rod: arm out of the shaft, gentle bend, leg along the shaft under the collar shaft
+// thin rod (the rod the lab calls "green rod" in the sketch): bottom on the L-rod, top on the horizontal lever's left end
+const mTR=M(0x3d6fa8,'TR'); const tRod=rod(0.0065,mTR);
+const tEyeB=add(cyl(0.013,0.016,mTR)); tEyeB.rotation.x=Math.PI/2; const tEyeT=add(cyl(0.013,0.016,mTR)); tEyeT.rotation.x=Math.PI/2;
+// horizontal lever: pivot stud on the frame, long left arm with holes, two straps below-right of the pivot
+const HL=new THREE.Group(); HL.position.set(K.P2[0],K.P2[1],0); scene.add(HL);
+{ const mh=M(0x3b5f8a,'HL'), d3=[K.J3a[0]-K.P2[0],K.J3a[1]-K.P2[1]], dS=[K.JSa[0]-K.P2[0],K.JSa[1]-K.P2[1]];
+  const L3=Math.hypot(d3[0],d3[1]), LS=Math.hypot(dS[0],dS[1]), a3=Math.atan2(d3[1],d3[0]), aS=Math.atan2(dS[1],dS[0]);
+  const arm=new THREE.Mesh(BX(L3+0.03,0.03,0.014),mh); arm.position.set(d3[0]/2,d3[1]/2,zL2); arm.rotation.z=a3; HL.add(arm);
+  for(let k=1;k<=4;k++){ const f=0.18+k*0.15, hol=new THREE.Mesh(CY(0.0055,0.0055,0.016,10),M(0x1b2a38,'HL')); hol.rotation.x=Math.PI/2; hol.position.set(d3[0]*f,d3[1]*f,zL2); HL.add(hol); }
+  const hub=new THREE.Mesh(CY(0.03,0.03,0.07,20),mh); hub.rotation.x=Math.PI/2; hub.position.z=zL2+0.02; HL.add(hub);
+  const aT2=aS+0.36, tl=new THREE.Mesh(BX(LS*0.95,0.018,0.014),mh); tl.position.set(Math.cos(aT2)*LS*0.475,Math.sin(aT2)*LS*0.475,zL2); tl.rotation.z=aT2; HL.add(tl);   // tail: the straps' pin rests on it
+  const p3=new THREE.Mesh(CY(0.0075,0.0075,zL2-zTRt+0.02,10),M(C.steel,'HL')); p3.rotation.x=Math.PI/2; p3.position.set(d3[0],d3[1],(zL2+zTRt)/2); HL.add(p3); }
+{ const st=add(cyl(0.013,zL2-1.24,iron2)); st.rotation.x=Math.PI/2; st.position.set(K.P2[0],K.P2[1],(zL2+1.24)/2);
+  const br=add(box(0.06,0.06,0.03,iron2)); br.position.set(K.P2[0]-0.01,K.P2[1]+0.01,1.25); }
+// two small straps hang free on the lever's pivot pin; their pin carries the connecting link and the spring rod
+const K_aS=Math.atan2(K.JSa[1]-K.P2[1],K.JSa[0]-K.P2[0]), K_LS=Math.hypot(K.JSa[0]-K.P2[0],K.JSa[1]-K.P2[1]);
+const STR=new THREE.Group(); STR.position.set(K.P2[0],K.P2[1],0); scene.add(STR);
+{ const ms=M(0x2f5272,'HL');
+  [zLk-0.012,zLk+0.012].forEach(z=>{ const s=new THREE.Mesh(BX(K_LS+0.03,0.022,0.006),ms); s.position.set(Math.cos(K_aS)*K_LS/2,Math.sin(K_aS)*K_LS/2,z); s.rotation.z=K_aS; STR.add(s); });
+  const pS=new THREE.Mesh(CY(0.0075,0.0075,zSR-zL2+0.03,10),M(C.steel,'HL')); pS.rotation.x=Math.PI/2; pS.position.set(Math.cos(K_aS)*K_LS,Math.sin(K_aS)*K_LS,(zL2+zSR)/2); STR.add(pS);
+  const pv=new THREE.Mesh(CY(0.009,0.009,0.05,12),M(C.steel,'HL')); pv.rotation.x=Math.PI/2; pv.position.z=zLk; STR.add(pv); }
+// connecting link: top of the collar lever -> between the two straps
+const mCL=M(0x5d86b0,'CL'), cLink=rod(0.0075,mCL);
+const cEyeA=add(cyl(0.016,0.012,mCL)); cEyeA.rotation.x=Math.PI/2; const cEyeB=add(cyl(0.014,0.012,mCL)); cEyeB.rotation.x=Math.PI/2;
+// green arm on its shaft beside the back rest, and the spring rod from its end to the straps
+const GAm=M(C.green,'GA');
+{ const d=[K.J1[0]-K.GA[0],K.J1[1]-K.GA[1]], L=Math.hypot(d[0],d[1]);
+  const a=add(box(L+0.04,0.04,0.02,GAm)); a.position.set((K.GA[0]+K.J1[0])/2,(K.GA[1]+K.J1[1])/2,zSR+0.02); a.rotation.z=Math.atan2(d[1],d[0]);
+  const h=add(cyl(0.034,0.05,GAm)); h.rotation.x=Math.PI/2; h.position.set(K.GA[0],K.GA[1],zSR+0.02);
+  const e=add(cyl(0.02,0.04,GAm)); e.rotation.x=Math.PI/2; e.position.set(K.J1[0],K.J1[1],zSR+0.012);
+}
+const mSR=M(0x3b5f8a,'SR'); const sRod=rod(0.0055,mSR);
+const sClev=add(box(0.04,0.026,0.024,mSR)); const sCol=add(cyl(0.017,0.016,mSR));
+const srSpring=springMesh(0x34567a,'SR',0.019,24);   // long close-wound coil, about two-thirds of the rod (lab photo)
+K.sCol=0.32*Math.hypot(K.J1[0]-K.JSa[0],K.J1[1]-K.JSa[1]);   // spring seat on the rod, measured from the green arm end
+
+// drive at the back (weaver's beam side): motor -> V-belt -> machine pulley on the crank shaft end -> crank gear -> big gear on the bottom shaft (1:2)
+const zMP=-1.06, rMP=0.14, motorC=[-1.36,0.30], rMot=0.05, zGr=-0.97;
+function vPulley(r,w,mat){ const g=new THREE.Group();
+  const s=new THREE.Shape(); s.absarc(0,0,r,0,Math.PI*2,false); const h=new THREE.Path(); h.absarc(0,0,r-0.022,0,Math.PI*2,true); s.holes.push(h);
+  const rim=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:w,bevelEnabled:false,curveSegments:40}),mat); rim.position.z=-w/2; g.add(rim);
+  [-1,1].forEach(sg=>{ const f=new THREE.Mesh(new THREE.TorusGeometry(r,0.006,6,40),mat); f.position.z=sg*w/2; g.add(f); });   // flanges either side of the V groove
+  const groove=new THREE.Mesh(new THREE.TorusGeometry(r-0.004,0.009,6,40),M(0x2a2f35,'MP')); g.add(groove);   // belt sitting in the groove
+  const hub=new THREE.Mesh(CY(0.03,0.03,w+0.02,16),mat); hub.rotation.x=Math.PI/2; g.add(hub);
+  return g; }
+const mPul=vPulley(rMP,0.05,M(C.iron2,'MP')); scene.add(mPul); mPul.position.set(K.Cc[0],K.Cc[1],zMP);
+for(let k=0;k<3;k++){ const sp=new THREE.Mesh(BX(0.02,2*rMP-0.04,0.025),M(C.iron2,'MP')); sp.rotation.z=k*Math.PI/3; mPul.add(sp); }
+const motorPul=vPulley(rMot,0.05,M(C.steel,'MP')); scene.add(motorPul); motorPul.position.set(motorC[0],motorC[1],zMP);
+const motorBody=add(cyl(0.10,0.26,M(0x3d5566,'MP'))); motorBody.rotation.x=Math.PI/2; motorBody.position.set(motorC[0],motorC[1],zMP-0.17);
+const motorFoot=add(box(0.22,motorC[1]-0.08,0.24,M(C.iron2,'MP'))); motorFoot.position.set(motorC[0],(motorC[1]-0.08)/2,zMP-0.17);
+(function(){ const c1=[K.Cc[0],K.Cc[1]], c2=motorC, d=Math.hypot(c2[0]-c1[0],c2[1]-c1[1]), u=[(c2[0]-c1[0])/d,(c2[1]-c1[1])/d], n=[-u[1],u[0]], q=(rMP-rMot)/d, sq=Math.sqrt(1-q*q);
+  [1,-1].forEach(sg=>{ const w=[u[0]*q+sg*n[0]*sq,u[1]*q+sg*n[1]*sq]; const b=bar(0.012,0.03,M(0x2a2f35,'MP')); setBar(b,[c1[0]+rMP*w[0],c1[1]+rMP*w[1]],[c2[0]+rMot*w[0],c2[1]+rMot*w[1]],zMP); }); })();
+// crank shaft gear (24 T) drives the bottom shaft gear (48 T) right below it: bottom shaft at half speed
+const rCG=(K.Cc[1]-K.Cb[1])/3, rBG=2*rCG;
+const cGear=add(new THREE.Mesh(gearGeo(24,rCG,0.035,0.022),M(C.iron2,'CG'))); cGear.position.set(K.Cc[0],K.Cc[1],zGr);
+const bGear=add(new THREE.Mesh(gearGeo(48,rBG,0.035,0.022),M(C.iron2,'BG'))); bGear.position.set(K.Cb[0],K.Cb[1],zGr);
+for(let k=0;k<3;k++){ const sp=new THREE.Mesh(BX(0.025,2*rBG-0.05,0.02),M(C.iron2,'BG')); sp.rotation.z=k*Math.PI/3; sp.position.z=0.017; bGear.add(sp); }
+[-0.90,0.86].forEach(z=>{ const b=add(box(0.06,K.Cb[1],0.05,iron2)); b.position.set(K.Cb[0],K.Cb[1]/2,z); });
+
+/* ---------- warp beam A + beam wheel S ---------- */
+const beamG=new THREE.Group(); beamG.position.set(K.A[0],K.A[1],0); scene.add(beamG);
+const yarnTex=canvasTex(256,512,(g,w,h)=>{ g.fillStyle='#e0d4b8'; g.fillRect(0,0,w,h);
+  for(let y=0;y<h;y+=4){ g.fillStyle='rgba(112,92,58,'+(0.34+rnd()*0.16)+')'; g.fillRect(0,y,w,1.1); g.fillStyle='rgba(255,253,244,.6)'; g.fillRect(0,y+2,w,1); }
+  for(let i=0;i<260;i++){ g.fillStyle='rgba('+(rnd()<.5?'120,98,60':'255,255,246')+','+(0.05+rnd()*0.12)+')'; g.fillRect(rnd()*w,Math.floor(rnd()*128)*4,20+rnd()*70,3); } });   // ends lie side by side round the beam
+const yarn=new THREE.Mesh(CY(1,1,1.52,48,1,true),M(0xffffff,'A',{map:yarnTex,metalness:0,roughness:.9})); yarn.rotation.x=Math.PI/2; beamG.add(yarn);
+[0.755,-0.755].forEach(z=>{ const c=new THREE.Mesh(new THREE.CircleGeometry(1,64),M(0xd9ceb4,'A',{metalness:0,roughness:.95,side:THREE.DoubleSide})); c.position.y=z; c.rotation.x=Math.PI/2; yarn.add(c); });
+const barrel=new THREE.Mesh(CY(0.07,0.07,1.62,32),M(C.iron2,'A')); barrel.rotation.x=Math.PI/2; beamG.add(barrel);
+[0.78,-0.78].forEach(z=>{ const f=new THREE.Mesh(CY(0.29,0.29,0.025,48),M(C.iron,'A')); f.rotation.x=Math.PI/2; f.position.z=z; beamG.add(f); });
+const beamShaft=new THREE.Mesh(CY(0.025,0.025,2.06,16),M(C.steel,'A')); beamShaft.rotation.x=Math.PI/2; beamG.add(beamShaft);
+const sMat=M(0x4c5a52,'S');
+const gS=new THREE.Mesh(gearGeo(K.nBW,K.rBW,0.04,K.rBW-0.034),sMat); gS.position.z=K.zBW; beamG.add(gS);
+{ const w=new THREE.Mesh(webGeo(K.rBW-0.028,0.03,0.012,5,0.052,0.165),sMat); w.position.z=K.zBW; w.rotation.z=Math.PI/2; beamG.add(w); }
+for(let k=0;k<5;k++){ const sp=new THREE.Mesh(BX(0.03,0.52,0.026),sMat); sp.rotation.z=k*Math.PI/5; sp.position.z=K.zBW; beamG.add(sp); }
+const hubS=new THREE.Mesh(CY(0.06,0.06,0.06,24),sMat); hubS.rotation.x=Math.PI/2; hubS.position.z=K.zBW; beamG.add(hubS);
+
+
+/* ---------- vertical shaft Q: ratchet S (3) keyed at the foot, worm (3-start) in the FL33B bracket, brake drum X, hand wheel W on top ---------- */
+const V=new THREE.Group(); V.position.set(K.xg,0,K.zs); scene.add(V);
+const vShaft=new THREE.Mesh(CY(0.014,0.014,0.58,12),M(C.steel,'V')); vShaft.position.y=0.33; V.add(vShaft);
+const wormCore=new THREE.Mesh(CY(0.0185,0.0185,0.124,16),M(0xaab2b8,'Q')); wormCore.position.y=K.Cg[1]; V.add(wormCore);
+(function(){ const lead=K.starts*2*Math.PI*K.rGW/K.nGW, turns=0.11/lead;
+  for(let st=0;st<K.starts;st++){ const pts=[]; for(let i=0;i<=200;i++){ const t=i/200*turns*2*Math.PI+st*2*Math.PI/K.starts; pts.push(new THREE.Vector3(0.020*Math.cos(t), -0.055+i/200*0.11, -0.020*Math.sin(t))); }
+    const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),240,0.006,10,false),M(0xaab2b8,'Q')); tube.position.y=K.Cg[1]; V.add(tube); } })();
+V.add(ratchet); V.add(ratWeb);
+for(let k=0;k<3;k++){ const sp=new THREE.Mesh(BX(0.016,0.012,2*K.rf-0.03),M(0x9a6a43,'RT')); sp.rotation.y=k*Math.PI/3; sp.position.y=K.yR; V.add(sp); }
+{ const h=new THREE.Mesh(CY(0.026,0.026,0.03,16),M(0x9a6a43,'RT')); h.position.y=K.yR; V.add(h); }
+const hw=new THREE.Group(); hw.position.y=0.60; V.add(hw);
+const hwRim=new THREE.Mesh(new THREE.TorusGeometry(0.10,0.0085,16,72),M(C.brass,'W')); hwRim.rotation.x=Math.PI/2; hw.add(hwRim);
+for(let k=0;k<3;k++){ const sp=new THREE.Mesh(BX(0.20,0.008,0.016),M(C.brass,'W')); sp.rotation.y=k*Math.PI/3; hw.add(sp); }
+const drumX=new THREE.Mesh(CY(0.055,0.055,0.045,32),M(0x6d6a63,'X')); drumX.position.y=0.515; V.add(drumX);
+for(let k=0;k<6;k++){ const r=new THREE.Mesh(BX(0.006,0.046,0.006),M(0x55524c,'X')); const a=k/6*2*Math.PI; r.position.set(0.055*Math.cos(a),0.515,0.055*Math.sin(a)); V.add(r); }
+const bandX=add(new THREE.Mesh(new THREE.TorusGeometry(0.06,0.005,6,40,5.6),M(0x3a3f43,'X'))); bandX.rotation.x=Math.PI/2; bandX.position.set(K.xg,0.515,K.zs);   // brake band (static)
+{ const lug=add(box(0.05,0.03,0.02,M(0x3a3f43,'X'))); lug.position.set(K.xg+0.055,0.515,K.zs-0.03); const arm=add(box(0.16,0.012,0.012,M(0x3a3f43,'X'))); arm.position.set(K.xg+0.13,0.515,K.zs-0.045);
+  const wt=add(cyl(0.022,0.05,M(0x2b3136,'X'))); wt.position.set(K.xg+0.20,0.48,K.zs-0.045); }
+[0.20,0.42].forEach(y=>{ const b=add(box(0.05,0.03,0.08,iron2)); b.position.set(K.xg,y,K.zs-0.045); });   // C-bracket round the worm (lab casting FL33B)
+{ const b=add(box(0.03,0.25,0.03,iron2)); b.position.set(K.xg,0.31,K.zs-0.075); }
+const vFoot=add(box(0.06,0.06,0.06,iron2)); vFoot.position.set(K.xg,0.03,K.zs);
+
+/* ---------- green worm wheel G2 (driven by the worm) + let-off pinion LP on the same shaft -> beam wheel ---------- */
+const GW=new THREE.Group(); GW.position.set(K.Cg[0],K.Cg[1],K.zs); scene.add(GW);
+const gwMat=M(C.green,'G2');
+const gwRim=new THREE.Mesh(gearGeo(K.nGW,K.rGW,0.034,K.rGW-0.022,{ra:K.rGW+0.0025,rf:K.rGW-0.013,twist:-Math.tan(0.6)/K.rGW}),M(0xa8743a,'G2')); GW.add(gwRim);   // bronze rim, teeth cut to the worm's lead
+const gwDisc=new THREE.Mesh(webGeo(K.rGW-0.017,0.013,0.016,5,0.026,0.082),gwMat); GW.add(gwDisc);
+const gwHub=new THREE.Mesh(CY(0.03,0.03,0.05,20),M(C.iron2,'G2')); gwHub.rotation.x=Math.PI/2; GW.add(gwHub);
+const gwShaft=new THREE.Mesh(CY(0.013,0.013,K.zs-K.zBW+0.08,12),M(C.steel,'LP')); gwShaft.rotation.x=Math.PI/2; gwShaft.position.z=-(K.zs-K.zBW)/2; GW.add(gwShaft);
+const lp=new THREE.Mesh(gearGeo(K.nP,K.rp,0.046,0.012),M(0xaab2b8,'LP')); lp.position.z=K.zBW-K.zs; GW.add(lp);
+const gwBr=add(box(0.04,K.Cg[1],0.04,iron2)); gwBr.position.set(K.Cg[0],K.Cg[1]/2,K.zs+0.045);
+
+/* release wheel on the worm-wheel sleeve + catch fixed to the let-off shaft (Talukdar 7.5.2): the drive passes through them, so both turn together */
+const gwExt=new THREE.Mesh(CY(0.013,0.013,K.zF-K.zs+0.04,12),M(C.steel,'F1')); gwExt.rotation.x=Math.PI/2; gwExt.position.z=(K.zF-K.zs)/2; GW.add(gwExt);
+const F1=new THREE.Group(); F1.position.z=K.zF-K.zs; GW.add(F1);
+F1.add(new THREE.Mesh(ratchetGeoV(80,K.rF1,0.026),M(0x9a6a43,'F1')));
+{ const w=new THREE.Mesh(CY(K.rF1-0.024,K.rF1-0.024,0.012,40),M(0x2f6b4c,'F1')); w.rotation.x=Math.PI/2; F1.add(w);
+  const h=new THREE.Mesh(CY(0.035,0.035,0.04,20),M(C.iron2,'F1')); h.rotation.x=Math.PI/2; F1.add(h); }
+const F2=new THREE.Group(); F2.position.set(K.Cg[0],K.Cg[1],K.zF+0.035); scene.add(F2);
+{ const mF2=M(0x8d8a72,'F2'); const plate=new THREE.Mesh(CY(0.055,0.055,0.016,26),mF2); plate.rotation.x=Math.PI/2; F2.add(plate);
+  const arm=new THREE.Mesh(BX(0.045,0.17,0.018),mF2); arm.position.set(0.012,0.08,0.006); arm.rotation.z=-0.15; F2.add(arm);
+  const pw=new THREE.Mesh(BX(0.05,0.016,0.02),M(0x4a4436,'F2')); pw.position.set(0.03,0.145,-0.012); pw.rotation.z=-0.5; F2.add(pw);
+  const kp=new THREE.Mesh(CY(0.008,0.008,0.07,10),M(C.steel,'F2')); kp.position.set(0.0,0.20,0.012); F2.add(kp);
+  const kb=new THREE.Mesh(new THREE.SphereGeometry(0.017,14,10),M(0xb8b4a6,'F2')); kb.position.set(0.0,0.24,0.012); F2.add(kb); }
+
+/* ---------- warp sheet + cloth ---------- */
+const NE=132, warpGeo=new THREE.BufferGeometry(), warpPos=new Float32Array(NE*3*2*3);
+warpGeo.setAttribute('position',new THREE.BufferAttribute(warpPos,3));
+scene.add(new THREE.LineSegments(warpGeo,new THREE.LineBasicMaterial({color:0xd8ccad,transparent:true,opacity:.8})));
+const clothMat=new THREE.MeshStandardMaterial({color:0xffffff,map:clothTex,metalness:0,roughness:.95,side:THREE.DoubleSide});
+const cloth1=add(new THREE.Mesh(new THREE.PlaneGeometry(1,1.5),clothMat)), cloth2=add(new THREE.Mesh(new THREE.PlaneGeometry(1,1.5),clothMat));
+function setSheet(m,a,b){ const dx=b[0]-a[0], dy=b[1]-a[1]; m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,0); m.scale.x=Math.hypot(dx,dy); m.rotation.set(0,0,Math.atan2(dy,dx)); m.rotateX(Math.PI/2); }
+
+
+/* ---------- castings: bearings, feet and bolts ---------- */
+{ const cast=iron2, hx=(r,h)=>new THREE.CylinderGeometry(r,r,h,6);
+  const bolt=(x,y,z,ax)=>{ const g=new THREE.Group(), w=new THREE.Mesh(CY(0.0095,0.0095,0.003,20),steel), n=new THREE.Mesh(hx(0.0068,0.007),steel); n.position.y=0.005; g.add(w,n); if(ax==='z') g.rotation.x=Math.PI/2; if(ax==='-z') g.rotation.x=-Math.PI/2; g.position.set(x,y,z); scene.add(g); };
+  const bearing=(x,y,z,r,w)=>{ const o=add(cyl(r+0.022,w,cast)); o.rotation.x=Math.PI/2; o.position.set(x,y,z); const i=add(cyl(r+0.008,w+0.008,M(C.brass))); i.rotation.x=Math.PI/2; i.position.set(x,y,z); };
+  // base plates under every pedestal
+  const ped=[]; scene.children.forEach(o=>{ if(o.isMesh&&o.material===iron2&&o.geometry.type==='BoxGeometry'&&!o.rotation.z){ o.geometry.computeBoundingBox(); const b=o.geometry.boundingBox, lo=o.position.y+b.min.y, h=b.max.y-b.min.y; if(Math.abs(lo)<0.012&&h>0.045) ped.push([o.position.x,o.position.z,b.max.x,b.max.z]); } });
+  ped.forEach(([x,z,a,c])=>{ const p=add(box(2*a+0.07,0.012,2*c+0.02,cast)); p.position.set(x,0.006,z); [-1,1].forEach(s=>bolt(x+s*(a+0.02),0.013,z)); });
+  // frame feet, corner bolts, cross ties between the two side frames
+  [0.86,-0.86].forEach(z=>{ const s=Math.sign(z), ax=s>0?'z':'-z';
+    [-1.52,0.97].forEach(x=>{ const f=add(box(0.17,0.02,0.12,iron)); f.position.set(x,0.01,z); [-1,1].forEach(k=>bolt(x+k*0.062,0.021,z+s*0.035)); [0.14,0.2,0.98,1.04].forEach(y=>bolt(x,y,z+s*0.0265,ax)); });
+    // warp-beam bearing bracket on the back post, crank-shaft bearing on its pedestal, hanger for the white shaft
+    const br=add(box(0.37,0.07,0.04,iron)); br.position.set((K.A[0]-1.50)/2,K.A[1]-0.02,z); bearing(K.A[0],K.A[1],z,0.025,0.05);
+    const st=add(box(0.05,0.17,0.036,cast)); st.position.set(K.XB[0],1.055,z); bearing(K.XB[0],K.XB[1],z,0.017,0.044);
+    const up=add(box(0.05,K.Cc[1]-K.Cb[1],0.036,cast)); up.position.set(K.Cb[0],(K.Cc[1]+K.Cb[1])/2,z>0?0.86:-0.90); bearing(K.Cc[0],K.Cc[1],z>0?0.86:-0.90,0.022,0.046); bearing(K.Cb[0],K.Cb[1],z>0?0.86:-0.90,0.02,0.054); bearing(K.Cb[0],K.yTap,z>0?0.92:-0.84,0.022,0.054);
+    bearing(K.O[0],K.O[1],z>0?0.95:-0.90,0.022,0.056); });
+  bearing(K.Cb[0],K.Cb[1],1.17,0.02,0.054);
+  [[-1.52,0.30],[0.97,0.62],[0.97,0.12]].forEach(([x,y])=>{ const t=add(cyl(0.02,1.70,iron)); t.rotation.x=Math.PI/2; t.position.set(x,y,0); }); }
+
+/* ---------- finishes: every colour in the drawing becomes a real surface ---------- */
+{ const F={ // drawn colour: [shown colour, metalness, roughness, cast texture]
+  0x46525c:[0x2e3b40,0.05,0.42,1],0x5a6670:[0x4d575d,0.35,0.52,1],0xb3bcc4:[0xd3d7da,1,0.23,0],0x3f7a55:[0x1d4837,0.05,0.36,1],0xb08a4a:[0xc79a45,1,0.27,0],
+  0x9a6a43:[0x9a7f66,0.9,0.40,0],0x7a5a3c:[0x8a6b4a,0.9,0.38,0],0x2f3437:[0x23272a,0.25,0.40,1],0x24272a:[0x1b1e20,0.15,0.36,1],0x2b3136:[0x23272b,0.3,0.42,1],0x3a3f43:[0x33383c,0.4,0.42,0],0x2a2f35:[0x1c1e20,0,0.78,0],
+  0x34507a:[0x1f3f66,0.05,0.34,1],0x3d6fa8:[0x2b5684,0.1,0.30,0],0x3b5f8a:[0x23466d,0.05,0.34,1],0x5d86b0:[0x44698f,0.1,0.30,0],0x34567a:[0x5f7d9e,0.95,0.30,0],0x2f5272:[0x1f3c59,0.05,0.36,0],0x1b2a38:[0x0c1116,0,0.8,0],
+  0x4f7a5c:[0x2f6249,0.05,0.35,1],0x5b6b5a:[0x7f8a86,0.95,0.34,0],0x6d6a63:[0x85868a,0.85,0.40,0],0x55524c:[0x55585b,0.8,0.5,0],0x8f8b80:[0x9b9c9b,0.9,0.36,0],0xd8d2c4:[0xd6d8d8,1,0.26,0],0xc8b49a:[0xb39b7c,0.75,0.42,0],0x9a8f7e:[0xc0c3c4,1,0.25,0],
+  0x4c5a52:[0x46534e,0.45,0.46,1],0x4a4436:[0x6b6d6e,0.85,0.40,0],0x8d8a72:[0x8f9490,0.8,0.42,0],0xb8b4a6:[0x17191b,0,0.25,0],0x2f6b4c:[0x1d4837,0.05,0.38,1],0x3d5566:[0x2d5470,0.05,0.38,1],0xd5dade:[0xe4e6e7,1,0.18,0],0xc9d1d6:[0xdadddf,1,0.16,0],0x8a6f55:[0x9c8a76,0.95,0.32,0],0xe8e4dc:[0xe2e2de,1,0.22,0],0xaab2b8:[0xc3c8cc,1,0.27,0],0xa8743a:[0xb8803f,1,0.33,0]};
+  const noise='float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}';
+  const castShader=s=>{ s.vertexShader='varying vec3 vOb;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvOb=position;');
+    s.fragmentShader='varying vec3 vOb;\n'+noise+'\n'+s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nfloat cn=n3(vOb*55.)*.6+n3(vOb*210.)*.4; roughnessFactor=clamp(roughnessFactor*(.72+.6*cn),.05,1.); diffuseColor.rgb*=.92+.16*cn;'); };
+  const done=new Set();
+  scene.traverse(o=>{ const m=o.material; if(!m||done.has(m)) return; done.add(m); if(m===floorMat) return;
+    if(m.isMeshStandardMaterial){ const f=F[m.color.getHex()]; m.envMapIntensity=0.95;
+      if(f){ m.color.setHex(f[0]); m.metalness=f[1]; m.roughness=f[2]; if(f[3]) m.onBeforeCompile=castShader; }
+      else if(m.color.getHex()===C.drive){ m.color.setHex(0xb4541a); m.metalness=0.1; m.roughness=0.34; } }
+    if(m.isMeshBasicMaterial) m.toneMapped=false;
+    m.color.convertSRGBToLinear(); });
+  scene.traverse(o=>{ if(!o.isMesh||o===floor) return; const m=o.material, solid=!m.transparent&&!m.isMeshBasicMaterial; o.castShadow=solid; o.receiveShadow=solid; }); }
+
+/* ---------- numbered parts: number on the machine with an arrow, names in the list under the animation ---------- */
+const NUM=[
+ 
+ 
+ ['CAM','Double cam','d',[0.08,0.10,0.05]],['L11','Cam lever','d',[-0.12,0.08,0.06]],['ST','Cam lever fork (collar Z)','d',[0.08,0.05,0.06]],
+ ['C10','Collar Y','d',[0.06,0.06,0.06]],['SP14','Return spring','d',[0.05,0.07,0.06]],['Y13','Y-link','d',[0.06,0.06,0.06]],['SH15','Support shaft','d',[-0.06,0.07,0.04]],
+ ['ROD','Drag rod (collar shaft)','d',[0.04,-0.06,0.08]],['TL','Let-off lever','d',[0.05,0.06,0.08]],['PW','Pushing pawl','d',[-0.08,0.07,0.08]],
+ ['RT','Ratchet wheel','d',[-0.10,0.07,0.08]],['HP','Holding pawl','d',[-0.10,0.03,0.08]],['V','Vertical shaft','d',[-0.08,0.0,0.06]],
+ ['Q','Worm','d',[-0.10,0.05,0.06]],['G2','Worm wheel','d',[-0.06,0.08,0.06]],['F1','Release wheel','d',[-0.42,-0.03,0.08]],['F2','Catch','d',[-0.29,0.20,0.08]],
+ ['W','Hand wheel','d',[-0.24,0.02,0.08]],['X','Brake drum + strap','d',[-0.21,-0.015,0.08]],
+ ['LP','Pinion','d',[0.05,0.10,0.05]],['S','Beam wheel','d',[-0.06,0.09,0.05]],
+ ['FE','Feeler','s',[0.10,0.04,0.08]],['FS','Feeler shaft + spring','s',[0.20,-0.10,0.06]],['LR','L-rod','s',[0.14,-0.13,0.10]],
+ ['TR','Thin rod','s',[0.16,0.12,0.10]],['HL','Horizontal lever + 2 straps','s',[-0.02,0.26,0.10]],['CL','Connecting link','s',[0.12,0.22,0.10]],
+ ['LO','Collar lever','s',[0.20,0.02,0.10]],['C8','Collar 1, 2','s',[0.02,-0.15,0.10]],['SR','Spring rod + spring','s',[-0.04,0.16,0.10]],['GA','Green arm (white shaft)','s',[-0.12,0.10,0.10]]];
+const lblLayer=document.getElementById('labels'), legend=document.getElementById('legend');
+const lblPos={}, tgtPos={}, OFF={}, ITEMS=[];
+const arrSvg=document.createElementNS('http://www.w3.org/2000/svg','svg'); arrSvg.setAttribute('class','arr');
+arrSvg.innerHTML='<defs><marker id="ahd" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="ahd"/></marker><marker id="ahs" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="ahs"/></marker></defs>';
+lblLayer.appendChild(arrSvg);
+NUM.forEach(([k,name,c,o],i)=>{ const n=i+1; lblPos[k]=new THREE.Vector3(); tgtPos[k]=new THREE.Vector3(); OFF[k]=o;
+  const el=document.createElement('div'); el.className='num '+c; el.textContent=n; lblLayer.appendChild(el);
+  const ln=document.createElementNS('http://www.w3.org/2000/svg','line'); ln.setAttribute('class','ln '+c); ln.setAttribute('marker-end','url(#ah'+c+')'); arrSvg.appendChild(ln);
+  const li=document.createElement('li'); li.className=c; li.innerHTML='<span class="n">'+n+'</span><span>'+name+'</span>'; legend.appendChild(li);
+  const it={k,el,ln,li}; ITEMS.push(it);
+  const on=v=>{ el.classList.toggle('hl',v); ln.classList.toggle('hl',v); li.classList.toggle('hl',v); };
+  li.addEventListener('mouseenter',()=>on(true)); li.addEventListener('mouseleave',()=>on(false));
+  el.addEventListener('mouseenter',()=>on(true)); el.addEventListener('mouseleave',()=>on(false)); });
+teethArc.visible=false;
+gapBar.material.depthTest=false; gapBar.renderOrder=6; gapBar.scale.set(1,0.4,0.4);
+const ghostY=add(new THREE.Mesh(CY(0.0195,0.0195,2*K.c10Half,24,1,true),new THREE.MeshBasicMaterial({color:C.drive,transparent:true,opacity:0.28,depthWrite:false})));   // where collar Y rests on a full beam
+ghostY.rotation.z=Math.PI/2;
+const sim=new LetOffSim(), ref=new LetOffSim();   // ref: the same loom with the beam always full, for comparison
+const ratPhase=aTipW0+sim.c0+0.006;
+{ // set the worm-wheel teeth between the worm threads, and a pinion tooth in a gap of the beam wheel
+  const px=2*Math.PI*K.rGW/K.nGW, y0=-0.055-K.starts/K.nGW*K.rGW*ratPhase, off=-(y0+px/2)/K.rGW;
+  gwRim.rotation.z=off-Math.PI/K.nGW;
+  const phi=Math.atan2(K.A[1]-K.Cg[1],K.A[0]-K.Cg[0]); lp.rotation.z=phi-Math.PI/K.nP; gS.rotation.z=phi+Math.PI; }
+
+
+/* ---------- per-frame pose ---------- */
+// whole machine shown as in the lab photos: let-off side seen from outside, beam on the right (model x is mirrored)
+scene.scale.x=-1;
+// ratchet assembly lies outboard of (in front of) the collar shaft: mirror it about the vertical shaft's plane
+const MIR=new THREE.Group(); MIR.position.z=2*K.zs; MIR.scale.z=-1; scene.add(MIR); [V,TL,HP,hpBase,teethArc].forEach(o=>MIR.add(o));
+const mz=z=>2*K.zs-z;
+const v3=new THREE.Vector3();
+const rotY=(p,a)=>[p[0]*Math.cos(a)+p[1]*Math.sin(a), -p[0]*Math.sin(a)+p[1]*Math.cos(a)];   // (x,z) under rotation.y = a
+const rot2=(c,p,a)=>{ const x=p[0]-c[0], y=p[1]-c[1], cs=Math.cos(a), sn=Math.sin(a); return [c[0]+x*cs-y*sn, c[1]+x*sn+y*cs]; };
+function tipRad(piv,tip,d){ const r=rotY([tip[0]-piv[0],tip[1]-piv[1]],d); return Math.hypot(piv[0]+r[0],piv[1]+r[1]); }
+const kPW=0.011/((tipRad(pHinge,pTip,0.01)-tipRad(pHinge,pTip,0))/0.01);          // pawl turn that lifts its tip one tooth height
+const hpPivR=[hpPivot[0]-K.xg,hpPivot[1]-K.zs], hpTipR=[hpTip[0]-K.xg,hpTip[1]-K.zs];
+const kHP=0.011/((tipRad(hpPivR,hpTipR,0.01)-tipRad(hpPivR,hpTipR,0))/0.01);
+const aHP=Math.atan2(-hpTipR[1],hpTipR[0]);
+
+const pMid=[(pHinge[0]+pTip[0])/2,(pHinge[1]+pTip[1])/2];
+const P={}, uFull=ctrlGeom(K.Rfull).uRest; let arcK=0;   // live points, shared with the side view
+function pose(){
+  const sw=sword(sim.theta);
+  crankWeb.position.set((K.Cc[0]+sw.Cp[0])/2,(K.Cc[1]+sw.Cp[1])/2,0.80); crankWeb.rotation.z=Math.atan2(sw.Cp[1]-K.Cc[1],sw.Cp[0]-K.Cc[0]);
+  setBar(conArm,sw.Cp,sw.Q,0.80); const top=sw.at(K.rTop);
+  setBar(swordR,K.O,top,0.80); setBar(swordL,K.O,top,-0.80);
+  layBeam.position.set(top[0],top[1],0); layBeam.rotation.z=sw.al-Math.PI/2;
+  const rc=sw.at(K.rTop+0.10); reed.position.set(rc[0]+0.02,rc[1],0); reed.rotation.z=sw.al-Math.PI/2;
+  const sh=Math.sin(sim.theta/2)*0.04; healds[0].position.y=1.0+sh; healds[1].position.y=1.0-sh;
+  mPul.rotation.z=sim.theta; motorPul.rotation.z=sim.theta*rMP/rMot; cGear.rotation.z=sim.theta; bGear.rotation.z=-sim.theta/2+Math.PI/4-Math.PI/48;   // 24 T on the crank shaft in mesh with 48 T on the bottom shaft
+  const cl=sim.cl; camG.rotation.z=cl.camRot; bShaft.rotation.y=cl.camRot; L11.rotation.z=cl.chi;
+  const pin=cl.pin, eye=[sim.xE,K.yRod]; ST.position.set(pin[0],pin[1],z9); ST.rotation.z=Math.atan2(eye[0]-pin[0],pin[1]-eye[1]);
+  const u=sim.u; ROD.position.x=u;
+  setSpring(spring14,[xSc+u+0.01,K.yRod,K.zRod],[xY13-0.018,K.yRod,K.zRod]);
+  { const xZ=sim.xE+K.eyeHalf, xY=K.x10+u-K.c10Half, g=Math.max(0,xY-xZ); gapBar.visible=g>0.0008&&view!=='ratchet'&&view!=='gears'&&view!=='feeler'; gapBar.scale.x=Math.max(g,1e-4); gapBar.position.set((xZ+xY)/2,K.yRod,K.zRod+0.02); P.gap=g;
+    ghostY.position.set(K.x10+uFull,K.yRod,K.zRod); ghostY.visible=uFull-sim.uRest>0.002; }
+  // lever O (5 + E)
+  LO.rotation.z=sim.thO;
+  const oTop=J4at(sim.thO), oFoot=footAt(sim.thO);
+  // let-off lever T, pushing pawl U, ratchet S, holding pawl 4
+  TL.rotation.y=sim.thT; pawlG.rotation.y=pawlAng+sim.lift*kPW;
+  const vRot=ratPhase+sim.psi; V.rotation.y=vRot;
+  { const rel=aHP-vRot, F=Math.ceil(rel/K.tau-1e-7)*K.tau; HP.rotation.y=hpAng+((F-rel)/K.tau)*kHP; }
+  GW.rotation.z=sim.psi*K.starts/K.nGW; F2.rotation.z=GW.rotation.z; beamG.rotation.z=-sim.psi*K.ratio;   // true ratio, so pinion and beam wheel stay in mesh
+  yarn.scale.set(sim.R,1,sim.R);
+  // lab chain: feeler -> shaft -> L-rod -> thin rod -> horizontal lever -> straps -> link -> collar lever top; spring rod from the green arm
+  const brP=[K.XB[0]-rBR,K.XB[1]], cg=sim.cg; BRG.rotation.z=0;
+  const bowl=cg.fg.bowl;
+  FA.rotation.z=Math.atan2(bowl[1]-K.G[1],bowl[0]-K.G[0])-Math.PI/2;
+  SHOE.rotation.z=Math.atan2(K.A[1]-bowl[1],K.A[0]-bowl[0])-Math.PI/2-FA.rotation.z;
+  feelerShaft.rotation.y=0; LRG.rotation.z=K.a5+cg.aF;
+  const J5=cg.J5, J3=cg.J3, J4=oTop;
+  setRod(tRod,[J5[0],J5[1],zTR],[J3[0],J3[1],zTRt]); tEyeB.position.set(J5[0],J5[1],zTR); tEyeT.position.set(J3[0],J3[1],zTRt);
+  HL.rotation.z=cg.be;
+  const stp=strapAt(sim.thO,cg.be); STR.rotation.z=stp.a-K_aS; const JSn=stp.JS;
+  setRod(cLink,[J4[0],J4[1],zEyeO],[JSn[0],JSn[1],zLk]); cEyeA.position.set(J4[0],J4[1],zEyeO); cEyeB.position.set(JSn[0],JSn[1],zLk);
+  const JS=JSn;
+  { const d=[K.J1[0]-JS[0],K.J1[1]-JS[1]], L=Math.hypot(d[0],d[1]), n=[d[0]/L,d[1]/L];
+    setRod(sRod,[JS[0],JS[1],zSR],[K.J1[0],K.J1[1],zSR]);
+    sClev.position.set(JS[0]+n[0]*0.012,JS[1]+n[1]*0.012,zSR); sClev.rotation.z=Math.atan2(n[1],n[0]);
+    const cP=[K.J1[0]-n[0]*K.sCol,K.J1[1]-n[1]*K.sCol]; sCol.position.set(cP[0],cP[1],zSR); sCol.rotation.set(0,0,Math.atan2(n[1],n[0])-Math.PI/2);
+    setSpring(srSpring,[JS[0]+n[0]*0.03,JS[1]+n[1]*0.03,zSR],[cP[0]-n[0]*0.008,cP[1]-n[1]*0.008,zSR]); P.sp=[(JS[0]+cP[0])/2,(JS[1]+cP[1])/2]; }
+  Object.assign(P,{oTop,oFoot,brP,bowl,J3,J4,J5,JS});
+  // warp sheet over the (swinging) back rest
+  const fellX=Math.max(top[0],0.50)+0.055, fell=[fellX,1.0], brTop=[brP[0],brP[1]+0.035];
+  const dx=brTop[0]-K.A[0], dy=brTop[1]-K.A[1], dd2=Math.hypot(dx,dy), ang=Math.atan2(dy,dx)+Math.acos(Math.min(1,sim.R/dd2));
+  const tan=[K.A[0]+sim.R*Math.cos(ang),K.A[1]+sim.R*Math.sin(ang)]; let o=0;
+  for(let i=0;i<NE;i++){ const z=-0.72+i*(1.44/(NE-1)), hy=(i%2?healds[1]:healds[0]).position.y, hx=0.10+(i%2)*0.06;
+    const pts=[tan,brTop,[hx,hy],fell]; for(let s=0;s<3;s++){ warpPos[o++]=pts[s][0];warpPos[o++]=pts[s][1];warpPos[o++]=z;warpPos[o++]=pts[s+1][0];warpPos[o++]=pts[s+1][1];warpPos[o++]=z; } }
+  warpGeo.attributes.position.needsUpdate=true; setSheet(cloth1,fell,[0.93,1.03]); setSheet(cloth2,[0.95,1.0],[0.88,0.36]);
+  // number anchors: target point on the part, label a little away from it
+  { const A=(k,x,y,z)=>{ if(tgtPos[k]) tgtPos[k].set(x,y,z); };
+    const tm=rotY([0,K.aT*0.5],sim.thT), pm=rotY(pMid,sim.thT);
+    A('MP',motorC[0],motorC[1],zMP); A('crank',K.Cc[0],K.Cc[1],1.0); A('N',(top[0]+K.O[0])/2,(top[1]+K.O[1])/2,0.82);
+    A('BS',K.Cb[0],K.Cb[1],0.95); A('TS',K.Cb[0],K.yTap,0.75);
+    A('CAM',K.Cb[0]+0.06,K.Cb[1]+0.05,K.zCam+0.02); A('L11',K.P11[0],K.P11[1]+0.01,z11); A('ST',pin[0],(pin[1]+K.yRod)/2+0.01,z9); A('C10',K.x10+u,K.yRod+0.02,K.zRod);
+    A('ROD',-0.20+u,K.yRod,K.zRod); A('TL',K.xg+tm[0],yT,mz(K.zs+tm[1])); A('PW',K.xg+pm[0],yT-0.012,mz(K.zs+pm[1]));
+    A('RT',K.xg-K.rf*0.7,K.yR+0.012,mz(K.zs-K.rf*0.7)); A('HP',hpPivot[0]+0.02,K.yR+0.01,mz(hpPivot[1])); A('V',K.xg,0.16,mz(K.zs+0.014));
+    A('Q',K.xg-0.02,K.Cg[1],K.zs); A('G2',K.Cg[0]-0.06,K.Cg[1]+0.13,K.zs+0.02);
+    A('F1',K.Cg[0]+K.rF1*0.7,K.Cg[1]+K.rF1*0.7,K.zF+0.013); { const g=GW.rotation.z; A('F2',K.Cg[0]-0.24*Math.sin(g),K.Cg[1]+0.24*Math.cos(g),K.zF+0.05); }
+    A('W',K.xg+0.09,0.60,mz(K.zs-0.03)); A('X',K.xg+0.04,0.515,mz(K.zs-0.04));
+    A('SP14',(xSc+u+xY13)/2,K.yRod+0.015,K.zRod); A('Y13',xY13+0.015,0.15,(z15+K.zRod)/2); A('SH15',x15+0.2,y15+0.02,z15);
+    A('LP',K.Cg[0],K.Cg[1],K.zBW); A('S',K.A[0]+K.rBW*Math.cos(2.1),K.A[1]+K.rBW*Math.sin(2.1),K.zBW); A('A',K.A[0],K.A[1]+sim.R,-0.3);
+    A('LO',K.H[0]+0.55*(oFoot[0]-K.H[0]),K.H[1]+0.55*(oFoot[1]-K.H[1]),zO+0.009); A('C8',K.xF0-0.03+u,K.yRod+0.017,K.zRod+0.01);
+    A('B',brP[0],brP[1]+0.03,0.55); A('TR',(J5[0]+J3[0])/2,(J5[1]+J3[1])/2,(zTR+zTRt)/2); A('HL',(K.P2[0]+J3[0])/2,(K.P2[1]+J3[1])/2+0.012,zL2);
+    A('CL',(J4[0]+JS[0])/2,(J4[1]+JS[1])/2,(zEyeO+zLk)/2); A('SR',P.sp[0],P.sp[1]+0.02,zSR); A('GA',(K.GA[0]+K.J1[0])/2,(K.GA[1]+K.J1[1])/2,zSR+0.03);
+    A('FS',K.G[0]+0.05,K.G[1]+0.02,1.08); A('LR',J5[0],J5[1],(z6+zTR)/2);
+    A('FE',(K.G[0]*0.3+bowl[0]*0.7),(K.G[1]*0.3+bowl[1]*0.7),zFe);
+    for(const k in OFF){ const o=OFF[k]; lblPos[k].set(tgtPos[k].x+o[0],tgtPos[k].y+o[1],tgtPos[k].z+o[2]); } }
+}
+
+
+// a number shows only while its part is in sight: a ray from the camera to the part must not hit anything else first
+const RAY=new THREE.Raycaster(), OWN={ST:['L11','ST'],C8:['C8','LO','ROD'],SP14:['SP14','ROD'],C10:['C10','ROD'],FS:['FS','LR'],HL:['HL'],LO:['LO'],BS:['BS','CAM'],TS:['TS'],MP:['MP'],A:['A'],S:['S'],LP:['LP']};
+let OCC=[]; const seen={}, wp=new THREE.Vector3(), dir=new THREE.Vector3();
+function visChain(o){ for(let p=o;p;p=p.parent) if(!p.visible) return false; return true; }
+const THIN=[].concat(...['TR','CL','SR','ROD','SP14','Y13'].map(k=>parts[k]||[]));   // thin rods and springs do not hide a number
+function collectOcc(){ OCC=[]; scene.traverse(o=>{ if(o.isMesh && visChain(o) && o.material && !o.material.transparent && THIN.indexOf(o.material)<0) OCC.push(o); }); }
+collectOcc();
+function ownMats(k){ const ks=OWN[k]||[k], out=[]; ks.forEach(x=>(parts[x]||[]).forEach(m=>out.push(m))); return out; }
+const OWNM={}; NUM.forEach(([k])=>OWNM[k]=ownMats(k));
+function checkSight(){ scene.updateMatrixWorld(); const cp=camera.position;
+  for(const it of ITEMS){ const t=tgtPos[it.k]; wp.set(-t.x,t.y,t.z); dir.copy(wp).sub(cp); const d=dir.length(); dir.multiplyScalar(1/d);
+    RAY.set(cp,dir); RAY.far=d; const hit=RAY.intersectObjects(OCC,false)[0];
+    seen[it.k]=!hit || hit.distance>d-0.035 || OWNM[it.k].indexOf(hit.object.material)>=0; } }
+let sightT=0;
+function placeLabels(force){ const w=canvas.clientWidth,h=canvas.clientHeight; const now=performance.now();
+  if(force||now-sightT>120){ checkSight(); sightT=now; }
+  arrSvg.setAttribute('width',w); arrSvg.setAttribute('height',h);
+  for(const it of ITEMS){ const {el,ln}=it;
+    v3.copy(lblPos[it.k]); v3.x=-v3.x; v3.project(camera);
+    const ok=seen[it.k]&&v3.z<1&&Math.abs(v3.x)<1.0&&Math.abs(v3.y)<1.0, x=(v3.x+1)/2*w, y=(1-v3.y)/2*h;
+    v3.copy(tgtPos[it.k]); v3.x=-v3.x; v3.project(camera);
+    if(!ok||v3.z>1){ el.style.display='none'; ln.style.display='none'; continue; }
+    const tx=(v3.x+1)/2*w, ty=(1-v3.y)/2*h;
+    el.style.display=''; el.style.transform='translate('+(x-11).toFixed(1)+'px,'+(y-11).toFixed(1)+'px)';
+    const dx=tx-x, dy=ty-y, d=Math.hypot(dx,dy);
+    if(d<16){ ln.style.display='none'; continue; }
+    ln.style.display=''; ln.setAttribute('x1',(x+dx/d*11).toFixed(1)); ln.setAttribute('y1',(y+dy/d*11).toFixed(1)); ln.setAttribute('x2',tx.toFixed(1)); ln.setAttribute('y2',ty.toFixed(1)); }
+}
+function resize(){ const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+window.addEventListener('resize',resize); resize();
+const VIEW={p:[0.74,1.10,3.32],t:[-0.36,0.39,0.95]};
+function homeCam(){ const asp=Math.max(0.5,canvas.clientWidth/canvas.clientHeight), s=Math.max(1,1.25/asp);
+  const t=new THREE.Vector3(-VIEW.t[0],VIEW.t[1],VIEW.t[2]); camera.position.copy(new THREE.Vector3(-VIEW.p[0],VIEW.p[1],VIEW.p[2]).sub(t).multiplyScalar(s).add(t)); controls.target.copy(t); controls.update(); }
+homeCam();
+/* ---------- controls: views, playback, beam diameter ---------- */
+let RPM=16, playing=true, autoW=true, hold=0, view='whole', camTo=null;
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const VIEWS={whole:VIEW, gap:{p:[0.13,0.27,1.78],t:[0.05,0.10,1.27]}, lever:{p:[-0.42,0.52,2.55],t:[-0.66,0.27,1.30]}, feeler:{p:[0.55,0.95,2.15],t:[-0.78,0.40,0.45]},
+  ratchet:{p:[-1.42,0.42,1.86],t:[-1.05,0.10,1.42]}, gears:{p:[-1.75,0.62,2.35],t:[-0.98,0.32,1.25]}};
+function goView(k){ view=k; const v=VIEWS[k], asp=Math.max(0.5,canvas.clientWidth/canvas.clientHeight), s=Math.max(1,1.25/asp);
+  const t=new THREE.Vector3(-v.t[0],v.t[1],v.t[2]), p=new THREE.Vector3(-v.p[0],v.p[1],v.p[2]).sub(t).multiplyScalar(s).add(t);
+  camTo={p,t}; if(FILM||matchMedia('(prefers-reduced-motion: reduce)').matches){ camera.position.copy(p); controls.target.copy(t); controls.update(); camTo=null; }
+  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k)); }
+function moveCam(dt){ if(!camTo) return; const k=1-Math.exp(-dt*5); camera.position.lerp(camTo.p,k); controls.target.lerp(camTo.t,k); if(camera.position.distanceTo(camTo.p)<0.004) camTo=null; }
+controls.addEventListener('start',()=>{ camTo=null; });
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>goView(b.dataset.v));
+$('play').onclick=()=>{ playing=!playing; $('play').textContent=playing?'Pause':'Play'; };
+$('slow').onclick=()=>{ const on=RPM===16; RPM=on?6:16; $('slow').setAttribute('aria-pressed',on); };
+function setAuto(v){ autoW=v; hold=0; $('auto').setAttribute('aria-pressed',v); }
+$('auto').onclick=()=>{ if(!autoW&&sim.R<=K.Rempty+1e-4) setD(500); setAuto(!autoW); };
+function setD(d){ sim.R=Math.max(K.Rempty,Math.min(K.Rfull,d/2000)); sim.updateP(); $('dia').value=Math.round(d); $('diaO').textContent=Math.round(d)+' mm'; }
+$('dia').oninput=e=>{ setAuto(false); setD(+e.target.value); };
+// weaving down, much faster than on a loom: full for 8 s, about 80 s down to the empty beam, 10 s there, then a new beam
+function weave(dt){ if(!autoW||!playing) return; const w=dt*RPM/16;
+  if(sim.R>=K.Rfull-1e-9&&hold<8){ hold+=w; return; }
+  if(sim.R>K.Rempty+1e-6){ setD(sim.R*2000-w*340/80); if(sim.R<=K.Rempty+1e-6) hold=0; return; }
+  hold+=w; if(hold>10){ hold=0; setD(500); } }
+{ const h=window.claude&&window.claude.hot; if(h){ if(h.snapshot) h.snapshot(()=>({d:sim.R*2000,a:autoW})); const go=d=>{ if(d&&d.d){ setD(d.d); setAuto(!!d.a); } }; h.ready?h.ready(go):go(h.data); } }
+
+/* ---------- figures under the animation ---------- */
+const el=(p,n,a,txt)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(txt!==undefined) e.textContent=txt; p.appendChild(e); return e; };
+const X0=128, XW=526, mmX=XW/(K.strokeZ*1000), pitch=K.aT*K.tau*1000;
+const rows=[['Full beam',14],['Now',82]].map(([name,y])=>{ const g=el($('strokeFig'),'g',{});
+  el(g,'text',{x:0,y:y+29},name);
+  const o={y}; o.gap=el(g,'rect',{x:X0,y,height:46,fill:'#c8372d'}); o.slack=el(g,'rect',{y,height:46,fill:'var(--drive)',opacity:.35});
+  o.teeth=[0,1,2,3].map(()=>el(g,'rect',{y,height:46,fill:'var(--drive)',rx:2})); o.gT=el(g,'text',{y:y+29,class:'w'}); return o; });
+const cur=el($('strokeFig'),'line',{y1:8,y2:136,stroke:'var(--ink)','stroke-width':2.5});
+function drawRow(r,m,n){ const g=m.gap*1000, w=K.strokeZ*1000-g; n=Math.min(4,n); const p=Math.min(pitch,w/n), sl=w-n*p;
+  r.gap.setAttribute('width',g*mmX); r.slack.setAttribute('x',X0+g*mmX); r.slack.setAttribute('width',sl*mmX);
+  r.teeth.forEach((t,i)=>{ t.setAttribute('visibility',i<n?'visible':'hidden'); t.setAttribute('x',X0+(g+sl+i*p)*mmX+1); t.setAttribute('width',p*mmX-2); });
+  r.gT.setAttribute('x',X0+10); r.gT.textContent='Gap '+g.toFixed(0)+' mm'; }
+const dials=[[92,'Full beam'],[282,'Now']].map(([x,name])=>{ const f=$('beamFig'), y=78; const o={x,y};
+  o.c=el(f,'circle',{cx:x,cy:y,fill:'#efe7d2',stroke:'#a89466','stroke-width':1.5}); o.g=el(f,'g',{});
+  el(o.g,'line',{x1:0,y1:0,x2:0,y2:-66,stroke:'var(--drive)','stroke-width':4,'stroke-linecap':'round'}); el(o.g,'circle',{r:17,fill:'#5a6670'});
+  el(f,'circle',{cx:x,cy:y,r:70,fill:'none',stroke:'var(--muted)','stroke-width':1.5}); o.t=el(f,'text',{x,y:170,'text-anchor':'middle'},name); return o; });
+const VIS=150;   // the pointers turn 150 times more than the beam, or the turn could not be seen
+let teethNow=1;
+function panel(){ const a=ctrlGeom(K.Rfull), g=sim.cg; if(sim.lastTeeth>0.3) teethNow=Math.max(1,Math.round(sim.lastTeeth));
+  // whole teeth the present working push can take; the scale of the bars
+  drawRow(rows[0],ref,1); drawRow(rows[1],sim,teethNow);
+  const cx=X0+Math.max(0,(sim.xE-K.eye0)*1000)*mmX; cur.setAttribute('x1',cx); cur.setAttribute('x2',cx);
+  [[ref,1,'Full beam'],[sim,teethNow,'Now']].forEach(([m,n,name],i)=>{ const d=dials[i]; d.c.setAttribute('r',m.R*280); d.g.setAttribute('transform','translate('+d.x+','+d.y+') rotate('+(m.psi*K.ratio*VIS*180/Math.PI)+')'); d.t.textContent=name+', '+(n===1?'1 tooth':n+' teeth')+' a pick'; });
+  const turn=teethNow*K.tau*K.ratio;
+  $('c1').textContent=((g.aF-a.aF)*180/Math.PI).toFixed(1)+'°'; $('c2').textContent=((g.J3[1]-a.J3[1])*1000).toFixed(0)+' mm'; $('c3').textContent=((a.uRest-g.uRest)*1000).toFixed(0)+' mm';
+  $('c4').textContent=(sim.gap*1000).toFixed(0)+' mm'; $('c5').textContent=((K.strokeZ-sim.gap)*1000).toFixed(0)+' mm'; $('c6').textContent=teethNow; $('c7').textContent=(turn*180/Math.PI).toFixed(3)+'°'; $('c8').textContent=(turn*sim.R*1000).toFixed(2)+' mm';
+  const tag=$('gapTag'); if(view!=='gap'){ tag.style.display='none'; return; }
+  v3.copy(gapBar.position); v3.x=-v3.x; v3.y+=0.045; v3.project(camera); const w=canvas.clientWidth,h=canvas.clientHeight;
+  tag.style.display='block'; tag.textContent=P.gap>0.0008?'Gap '+(P.gap*1000).toFixed(0)+' mm':'Z pushes Y'; tag.style.transform='translate(-50%,-100%) translate('+((v3.x+1)/2*w).toFixed(1)+'px,'+((1-v3.y)/2*h).toFixed(1)+'px)'; }
+
+function advance(dt,noDraw){ const dth=(playing?RPM:0)/60*2*Math.PI*dt, sub=Math.max(1,Math.ceil(dth/0.04)); for(let i=0;i<sub;i++) { sim.step(dth/sub); ref.step(dth/sub); }
+  weave(dt);
+  if(noDraw) return; pose(); moveCam(dt); controls.update(); renderer.render(scene,camera); placeLabels(); panel(); }
+if(FILM){ let filmT=0;
+  window.__TOTAL=60; window.__BOUNDS=[0,60];
+  window.__film=function(t){ while(filmT<t-1e-6){ const dt=Math.min(1/30,t-filmT); filmT+=dt; advance(dt,filmT<t-1e-6); } return filmT; };
+  window.__cam=function(p,t){ camera.position.set(-p[0],p[1],p[2]); controls.target.set(-t[0],t[1],t[2]); controls.update(); pose(); renderer.render(scene,camera); placeLabels(true); };
+  window.__dbg={renderer,scene,camera,sim,ref,K,setD,goView}; window.__ready=true;
+} else { const still=matchMedia('(prefers-reduced-motion: reduce)').matches; let last=performance.now();
+  let slowT=0,slowN=0,ratio=renderer.getPixelRatio();
+  (function frame(now){ if(now-last<200){ slowT+=now-last; if(++slowN===50){ if(slowT/50>30&&ratio>1){ ratio=Math.max(1,ratio*0.75); renderer.setPixelRatio(ratio); resize(); } slowT=slowN=0; } } const dt=still?0:Math.max(0,Math.min(0.05,(now-last)/1000)); last=now; advance(dt); requestAnimationFrame(frame); })(last); }
+document.getElementById('home').onclick=()=>goView('whole');
+})();
+</script>
+
+
+</body></html>
