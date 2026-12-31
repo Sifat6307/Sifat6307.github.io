@@ -37,8 +37,16 @@ function clip() {
     if (el === shown && seen && !calm.matches) { if (!v.src) v.src = v.dataset.clip; v.play().catch(() => {}); } else v.pause();
   });
 }
+// Pictures come one at a time, the chosen one first, so the first is never kept waiting by the rest.
+function fetchPicture(el) {
+  const im = el.querySelector('img');
+  el.classList.add('ready'); im.loading = 'eager';
+  return im.decode().catch(() => {});
+}
+async function fetchAll() { for (const el of items) { if (wide.matches) await fetchPicture(el); } }
 function show(el) {
   if (el === shown) return;
+  fetchPicture(el); el.offsetWidth; // the picture must exist before it can slide in
   shown?.classList.remove('on'); shown = el; el.classList.add('on');
   paint(); clip();
 }
@@ -60,5 +68,6 @@ new IntersectionObserver(([e]) => { seen = e.isIntersecting; clip(); }, { thresh
 calm.addEventListener('change', clip);
 new ResizeObserver(curve).observe(box);
 box.classList.add('live');
-curve(); show(items[0]);
+curve(); show(items[0]); fetchAll();
+wide.addEventListener('change', fetchAll);
 document.fonts?.ready.then(curve);
