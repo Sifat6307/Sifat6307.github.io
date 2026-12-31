@@ -1,6 +1,6 @@
 // Moving previews play only while they are on screen. A model starts inside its page when asked.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const clips = [...document.querySelectorAll('video[data-clip]')];
+const clips = [...document.querySelectorAll('.media video[data-clip]')];
 const seen = new IntersectionObserver((list) => list.forEach(({ target: v, isIntersecting }) => {
   if (isIntersecting && !calm.matches) { if (!v.src) v.src = v.dataset.clip; v.play().catch(() => {}); } else v.pause();
 }), { threshold: 0.35 });
@@ -15,7 +15,7 @@ if (stage) {
     e.preventDefault();
     const f = document.createElement('iframe');
     f.src = run.href; f.title = stage.dataset.stage; f.allow = 'fullscreen';
-    f.onload = () => { try { [...f.contentDocument.querySelectorAll('a')].filter((a) => a.textContent.trim() === 'Back to portfolio').forEach((a) => { (a.closest('header,nav,.pf-bar') || a).style.display = 'none'; }); f.contentWindow.dispatchEvent(new Event('resize')); } catch { /* opened as a file */ } };
+    f.onload = () => { try { [...f.contentDocument.querySelectorAll('a')].filter((a) => a.textContent.trim() === 'Back to portfolio').forEach((a) => { (a.classList.contains('pf-link') ? a : a.closest('header,nav,.pf-bar') || a).style.display = 'none'; }); f.contentWindow.dispatchEvent(new Event('resize')); } catch { /* opened as a file */ } };
     stage.replaceChildren(f); stage.classList.add('on'); stage.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); f.focus();
     run.hidden = true;
   }, { once: true });

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<title>Beat-up and sley eccentricity</title>
+<meta name="claude:search" content="Realistic interactive 3D power loom showing beat-up, in Bangla and English. Crankshaft, connecting rod, sley sword, reed, shuttle, healds and yarn-level cloth move together. Change sley eccentricity e = r/l to see how long the weft has to pass and how beat-up acceleration changes. Slider-crank loom simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light;--g:#1c3a2b;--g2:#2d5540;--pale:#e3e8e1;--ink:#1a211c;--mut:#5a655d;--mad:#b5331f;--ind:#1c3a2b;--ind2:#2d5540;--stage:#2c2a25;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ind);color:var(--ink);font:16px/1.5 "Hind Siliguri",system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:8px;min-height:40px;padding:0 12px;background:var(--pale)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mad);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 370px;grid-template-areas:"top top" "stage side" "bar side"}
+#top{grid-area:top;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:8px 16px;color:#fff}
+#top h1{font:600 21px/1.1 "Anek Bangla","Noto Sans Bengali",sans-serif;margin:0}
+
+
+#by{font-size:13px;margin-left:auto;color:#cfdcd2}
+#top .s{background:none;color:#fff;border:1px solid #7d9a88}
+#stage{grid-area:stage;position:relative;background:var(--stage);overflow:hidden}
+#stage canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:600;line-height:1.25;background:#14170fd9;color:#fff;padding:2px 7px;border-radius:5px;border-left:3px solid var(--c,#e8a08f)}
+#lines{position:absolute;inset:0;width:100%;height:100%}
+#hud{position:absolute;left:12px;top:10px;font:600 30px/1 "Anek Bangla","Noto Sans Bengali",sans-serif;color:#fff;pointer-events:none;background:#14170fb8;border-radius:6px;padding:4px 8px}
+#hud small{display:block;font:500 13px/1.4 "Hind Siliguri",sans-serif;color:#d8d5c8}
+#load{color:#fff!important;position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+#side{grid-area:side;background:var(--paper);display:flex;flex-direction:column;overflow:auto;padding:16px}
+#side h2{font:700 23px/1.2 "Anek Bangla","Noto Sans Bengali",sans-serif;margin:0 0 4px;color:var(--ind)}
+#txt{margin:0 0 10px;min-height:4.5em}
+#side>*{flex:none}
+#dots{display:flex;gap:4px;margin-bottom:12px}
+#dots button{flex:1;min-height:28px;padding:0;font-size:13px;font-weight:600;border-radius:5px}
+#dots button[aria-current=step]{background:var(--mad);color:#fff}
+#panel{border-top:2px solid var(--pale);padding-top:10px;font-size:15px}
+[aria-pressed=true]#tlap{background:var(--g);color:#fff}#bar{grid-area:bar;background:#fff;border-right:2px solid var(--pale);padding:6px 14px 10px;display:grid;gap:2px}
+#ev{position:relative;height:20px;margin:0 9px;font-size:13px;color:var(--mut)}
+#ev span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#tl{width:100%;accent-color:var(--mad);height:24px;margin:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#play{background:var(--mad);color:#fff;min-width:86px;font-weight:600}
+#sp{min-height:40px;border:0;border-radius:8px;background:var(--pale);padding:0 8px}
+.big{font:700 38px/1 "Anek Bangla","Noto Sans Bengali",sans-serif;color:var(--mad)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:8px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+#panel input[type=range]{width:100%;accent-color:var(--mad);height:28px;margin:0}
+#panel canvas{width:100%;display:block;border-radius:6px}
+.calc{background:var(--pale);border-radius:8px;padding:8px 10px;margin:8px 0;font-variant-numeric:tabular-nums}
+.gin{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.gin label{font-size:13px}.gin input{width:100%;border:1px solid #aab4cf;border-radius:6px;min-height:36px;padding:0 6px;font-size:16px}
+summary{cursor:pointer;font-weight:600;min-height:32px;padding-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pp2{color:var(--g)}.calc b{color:var(--mad)}#panel table{width:100%;border-collapse:collapse;margin:6px 0}#panel td{padding:4px 0;border-bottom:1px solid var(--pale)}#panel td+td{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.wide #app{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "stage" "bar";grid-template-rows:auto minmax(0,1fr) auto}.wide #side{display:none}
+.chip{width:34px;min-height:34px;padding:0;border-radius:50%;font-weight:700;color:#fff;border:3px solid transparent}
+.chip.now{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset}.chip.nx{outline:3px dashed var(--mad);outline-offset:1px}
+.sm{font-size:13px;color:var(--mut)}
+dialog{border:0;border-radius:12px;max-width:660px;width:92vw;max-height:86vh;padding:20px;color:var(--ink)}dialog::backdrop{background:#17203aaa}
+dialog h3{font:700 19px/1.2 "Anek Bangla","Noto Sans Bengali",sans-serif;color:var(--ind);margin:14px 0 4px}dialog ul{margin:0;padding-left:20px}dialog a{color:var(--ind2)}
+@media(max-width:860px){#app{grid-template:auto 44dvh auto minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"top" "stage" "bar" "side"}
+#top{padding:6px 10px;gap:6px}#top h1{font-size:19px;flex:1}#by{width:100%;margin:0;order:9;font-size:13px;line-height:1.2}#top .s{padding:0 9px}
+#side{padding:10px 12px}#txt{min-height:0}#bar{padding:2px 10px 6px;border:0;border-bottom:2px solid var(--pale)}.row{gap:5px}#bar button{padding:0 7px;font-size:14px;flex:none}#sp{width:66px;font-size:14px;padding:0 2px}#ev{font-size:13px}#play{min-width:70px}#side h2{font-size:19px}.lb{font-size:13px;padding:1px 5px}#hud{font-size:24px}}
+</style><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<style>.pf-link{display:inline-flex;align-items:center;min-height:36px;color:inherit;font-size:14px;line-height:1.2;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}.pf-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}#by .pf-link{margin-right:12px}@media(max-width:600px){header .pf-link{flex-basis:100%;min-height:32px}}</style>
+</head><body data-view="beat-up">
+<div id="app">
+<header id="top"><a class="pf-link" href="../../work/beat-up/">Back to portfolio</a><h1>Beat-up and sley eccentricity</h1><span id="by">Made by Rufsun Jany Sifat</span><button class="s" id="lang">English</button><button class="s" id="src">Sources</button></header>
+<main id="stage"><div id="load" style="z-index:3;background:#2c2a25">Setting up the loom…</div><canvas class="gl" id="gl"></canvas><svg id="lines" aria-hidden="true" style="pointer-events:none"></svg><div id="labels"></div><div id="hud"></div></main>
+<section id="bar"><div id="ev"></div><input id="tl" type="range" min="0" max="360" step="0.5" value="0" aria-label="Crank angle"><div class="row"><button id="prev" aria-label="Previous step">◀</button><button id="m10">−10°</button><button id="play">Play</button><button id="p10">+10°</button><button id="next" aria-label="Next step">▶</button><select id="sp" aria-label="Speed"></select><button id="tlap" aria-pressed="false">Time-lapse</button><button id="lab" aria-pressed="true">Labels</button><button id="full">Large view</button></div></section>
+<aside id="side"><div id="dots"></div><h2 id="ttl"></h2><p id="txt"></p><div id="panel"></div></aside>
+</div>
+<dialog id="dlg"></dialog>
+<script type="importmap">{"imports":{"three":"../../lib/three-160/three.module.js","three/addons/":"../../lib/three-160/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body></html>

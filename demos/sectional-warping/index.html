@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sectional warping: creel to weaver's beam</title>
+<meta name="claude:search" content="A 3D teaching animation of an industrial sectional warping machine. It follows coloured yarns from the creel through tensioners, stop motion, lease reed, V-reed and measuring roller to the tapered drum, builds six sections, matches the colour repeat and beams them off. Captions in Bangla or English, with play, step, timeline and speed controls.">
+<style>
+@import url(fonts.css);
+:root{--ink:#14211f;--paper:#fbfaf6;--teal:#0f6b5c;--brick:#b23a2a;--line:#cfd5d0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:light;background:#c9d0cd;color:var(--ink);font:16px/1.5 'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+</style><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<style>.pf-link{display:inline-flex;align-items:center;min-height:36px;color:inherit;font-size:14px;line-height:1.2;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}.pf-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}#by .pf-link{margin-right:12px}@media(max-width:600px){header .pf-link{flex-basis:100%;min-height:32px}}</style>
+</head><body>
+<style>
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+#stage canvas{display:block;width:100%;height:100%}
+#flat{position:fixed;inset:0;background:var(--paper);opacity:0;pointer-events:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font-weight:600;font-size:14px;line-height:1.25;background:var(--ink);color:#fff;padding:3px 8px;border-radius:4px}
+#lines{position:absolute;inset:0;width:100%;height:100%}
+#cap{position:fixed;left:20px;top:20px;width:min(360px,34vw);background:var(--paper);border-radius:8px;padding:16px 18px}
+#cap h1{margin:0 0 6px;font-size:24px;line-height:1.2;font-weight:700;color:var(--teal)}
+#cap p{margin:0}
+#live{margin-top:10px!important;font-weight:700;color:var(--brick);font-variant-numeric:tabular-nums}
+#live:empty{display:none}
+#by{position:fixed;right:20px;top:20px;text-align:right;font-size:13px;line-height:1.35;color:var(--ink);background:var(--paper);padding:6px 10px;border-radius:6px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);padding:8px 20px calc(10px + env(safe-area-inset-bottom));display:grid;gap:4px}
+#bar .r{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+#bar button,#bar select{height:44px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:0 12px;cursor:pointer;flex:none}
+#bar #play{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600;min-width:84px}
+#bar select{flex:1 1 60px;max-width:420px;font-size:16px}
+#tl{position:relative;height:24px}
+#tl input{position:absolute;inset:0;width:100%;margin:0;accent-color:var(--teal);height:24px;cursor:pointer}
+#ticks i{position:absolute;top:19px;width:2px;height:5px;background:var(--ink);opacity:.45}
+#cam{position:fixed;right:20px;bottom:128px;height:44px;border:0;border-radius:6px;background:var(--ink);color:#fff;padding:0 14px;cursor:pointer}
+#calc{position:fixed;right:20px;top:72px;width:min(330px,31vw);background:var(--paper);border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.4}
+#calc b{display:block;color:var(--teal);font-size:16px}#calc p{margin:6px 0 0}#calc i{font-style:normal;font-weight:700;color:var(--brick);white-space:nowrap}#calc small{font-size:13px;color:#4b5a56}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#c9d0cd;padding:24px}
+dialog{border:0;border-radius:10px;background:var(--paper);color:var(--ink);max-width:640px;width:calc(100vw - 32px);max-height:80vh;overflow:auto;padding:20px 22px}
+dialog h2{margin:0 0 8px;font-size:22px;color:var(--teal)}dialog h3{margin:14px 0 4px;font-size:17px}
+dialog ul{margin:0;padding-left:20px}dialog li{margin:4px 0;overflow-wrap:anywhere}dialog a{color:var(--teal)}
+dialog button{height:44px;margin-top:14px;padding:0 18px;border:0;border-radius:6px;background:var(--teal);color:#fff;cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+#cap{left:8px;right:8px;top:auto;bottom:calc(98px + env(safe-area-inset-bottom));width:auto;padding:10px 12px;font-size:15px;line-height:1.42}
+#cap h1{font-size:19px;margin-bottom:3px}#live{margin-top:4px!important}
+#by{top:8px;right:8px;font-size:12px}.lb{font-size:13px;padding:2px 6px}
+#bar{padding-inline:8px}#bar .r{gap:5px}#bar button{padding:0 10px}#bar #play{min-width:66px}
+#cam{top:8px;left:8px;right:auto;bottom:auto}#calc{top:60px;left:8px;right:8px;width:auto;font-size:13px;line-height:1.32;padding:8px 12px}#calc p{margin-top:3px}}
+</style>
+<div id="stage"></div><canvas id="flat"></canvas>
+<div id="labels"><svg id="lines"></svg></div>
+<section id="cap" aria-live="polite"><h1 id="h"></h1><p id="t"></p><p id="live"></p></section>
+<div id="by"><a class="pf-link" href="../../work/sectional-warping/">Back to portfolio</a>Made by Rufsun Jany Sifat<br></div>
+<aside id="calc" hidden><b>How far to close the V-reed</b>
+<p>Section width = beam width × ends per section ÷ total ends<br>1920 × 80 ÷ 480 = <i>320 mm</i></p>
+<p>Reed count needed = ends per section × 25.4 ÷ (section width × ends per dent)<br>80 × 25.4 ÷ (320 × 1) = <i>6.35 dents/inch</i></p>
+<p>cos θ = own count of the reed ÷ count needed<br>4.96 ÷ 6.35 = 0.78, so <i>θ = 39°</i></p>
+<p><small>First two: Sectional Warping &amp; its Calculations. Last line: geometry of the V, not printed in that source.</small></p></aside>
+<button id="cam" hidden></button>
+<div id="bar">
+<div id="tl"><input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Timeline"><div id="ticks"></div></div>
+<div class="r"><button id="prev" aria-label="Previous step">◀</button><button id="play">Play</button><button id="next" aria-label="Next step">▶</button>
+<select id="chap" aria-label="Step"></select><button id="spd" aria-label="Speed">1×</button><button id="lang">EN</button><button id="src">Info</button></div>
+</div>
+<dialog id="dlg"><h2>Sources and scale</h2>
+<h3>Machine and mechanism</h3><ul>
+<li><a href="https://archive.nptel.ac.in/content/storage2/courses/116102005/m3-warping/l14-sectional%20warping.htm">NPTEL, IIT Delhi (A. Majumdar), Sectional Warping</a>: taper support, traverse x = h / tan α, V-shaped expandable reed, odd/even leasing, beaming drive</li>
+<li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6249939">US 6,249,939</a>: cone, reed support that moves along the drum, hanger pins, parallelogram section</li>
+<li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6401314">US 6,401,314</a>: tensioner, thread monitor, lease reeds, reed, deflection roller, drum, beaming</li>
+<li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5628098">US 5,628,098</a>: the start of each section is knotted and hooked into fixing points on the drum</li>
+<li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4160532">US 4,160,532</a>: knot hole with a round bore and an arresting slot (described for a beam, used here for the drum hole)</li>
+<li><a href="https://patents.google.com/patent/US5027485A/OSRAM">US 5,027,485</a>: lease rods, guide rods, height-adjustable lease reed, guide reed</li>
+<li><a href="https://www.karlmayer.com/en/products/warp-preparation/sectional-warpers/nov-o-matic/">Karl Mayer NOV-O-MATIC</a>: layer thickness control, evener roller, automatic leasing</li></ul>
+<h3>Why sectional for coloured warp</h3><ul>
+<li><a href="https://www.slideshare.net/slideshow/newdevpartipdf/259220280">Thakkar et al., New Developments in Textile Warping, Part I (2017)</a></li>
+<li><a href="https://consensus.app/papers/details/w:4a38d8f0-3fe4-41b9-bafc-9d6f51770943/">Eren et al., Motion control in sectional warping machines, Textile Research Journal (2016)</a></li>
+<li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4009512">US 4,009,512</a>: yarn-dyed warps, sectional method and a warper's beam method. The leasing step also follows this patent: one cord, inserted one way and folded back, its ends tied</li></ul>
+<h3>Lease rod, lease reed and lease cord are three different things</h3><ul>
+<li>Lease rod: <a href="https://archive.nptel.ac.in/content/storage2/courses/116102005/m3-warping/l14-sectional%20warping.htm">NPTEL, Figure 3.9</a> is a photo of a real machine with two thick rigid rods lying across, just before the expandable reed. The text there gives odd ends over and even ends under one rod, reversed at the next.</li>
+<li>Rod in a holder, before the lease reed and the warping reed: <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5531001">US 5,531,001</a></li>
+<li>Lease reed: the flat reed after the rods. It is called lease reed in <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4009512">US 4,009,512</a> and cross reed in <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5027485">US 5,027,485</a>.</li>
+<li>Lease cord, put between odd and even ends: <a href="https://www.woolwise.com/wp-content/uploads/2017/07/Wool-482-582-08-T-17.pdf">Wool Processing lecture 17</a> and <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4009512">US 4,009,512</a></li></ul>
+<h3>Calculation, stop motion and guides</h3><ul>
+<li><a href="https://www.academia.edu/3477965/Sectional_Warping_and_its_Calculations">Sectional Warping &amp; its Calculations</a>: 5915 ends, 288 ends per section, 20.536 sections; section width 2400 ÷ 20.536 = 116.87 mm; reed count (288 × 25.4) ÷ (116.87 × 3) = 20.87</li>
+<li><a href="https://www.woolwise.com/wp-content/uploads/2017/07/Wool-482-582-08-T-17.pdf">Australian Wool Education Trust, Wool Processing lecture 17</a>: tensioner, stop motion, lease reed, warping reed; taper typically 11° or 14°</li>
+<li><a href="https://patents.google.com/patent/US2569475">US 2,569,475</a>: drop wire with an eye for each end, contact bar below, at the creel gate, lamp for the side with the break</li>
+<li><a href="https://patents.google.com/patent/US2133507">US 2,133,507</a>: an eyelet bar for each row, with as many eyelets as packages in the row</li></ul>
+<h3>What is simplified here</h3><ul>
+<li>80 ends per section, 6 sections, 480 ends are drawn so that each end can be seen. Real warps have thousands of ends.</li>
+<li>One hole is drawn for each section. No source found gives the hole spacing of a sectional drum.</li>
+<li>Many new creels use optical or electronic sensors in place of drop wires.</li>
+<li>One knot per section is shown. Some machines tie a section in several bundles or hang the knots on pins.</li>
+<li>Yarns are drawn thicker than real, and winding is shown as a time-lapse.</li>
+<li>Taper angle is 11°, wound height 120 mm. The cut view uses a steeper angle so that the layers can be seen.</li>
+<li>This is a general machine, not a copy of one brand. On some machines the drum moves sideways and the reed table stays still.</li></ul>
+<button id="cls">Close</button></dialog>
+<div id="load"><p><b>Sectional warping: creel to weaver's beam</b><br><span id="lm">3D machine loading…</span></p></div>
+<script type="importmap">{"imports":{"three":"../../lib/three-160/three.module.js","three/addons/":"../../lib/three-160/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body></html>

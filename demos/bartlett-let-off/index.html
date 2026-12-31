@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Bartlett let-off motion</title>
+<meta name="claude:search" content="Interactive 3D model of the Bartlett positive let-off motion of a loom. A guided tour follows the motion from the bottom shaft double cam and cam lever through collars, pawl, ratchet, worm and beam wheel to the warp beam, and shows how the whip roller and beam feeler control it. Parts carry textbook letters and can be tapped for their source. It also shows the seven-wheel take-up and cloth roll. For teaching weaving.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141a18);--ink:light-dark(#16201c,#e9eeeb);--soft:light-dark(#55625c,#a5b1ab);--line:light-dark(#d3dad6,#33403b);--green:#1d4a3c;--g2:light-dark(#1d4a3c,#8fcbb3);--field:light-dark(#edf2ef,#1e2724);--hot:light-dark(#c63f0c,#ff8a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 400px;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{grid-column:1/-1;background:var(--green);color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}
+h1{font-size:22px;line-height:1.1;font-weight:800;margin:0}header p{margin:0;font-size:14px;color:#d5e6de}
+#left{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{position:relative;background:#a9aeaa;overflow:hidden}#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#tags{position:absolute;inset:0;pointer-events:none}.tag{position:absolute;left:0;top:0;pointer-events:auto;min-width:24px;height:22px;padding:0 6px;border:0;border-radius:11px;background:#fff;color:#123a2e;font-weight:800;font-size:13px;line-height:22px;box-shadow:0 1px 3px #0006}
+.tag::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:var(--h,0);background:#fff;box-shadow:0 0 2px #0008}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#26332e;font-weight:650}#now{position:absolute;left:14px;top:12px;font-size:20px;font-weight:800;color:#a92f05;text-shadow:0 0 6px #fff,0 0 2px #fff;pointer-events:none}
+#play{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--green);color:#fff;font-weight:650}
+#bar{padding:9px 18px 11px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 22px;align-items:center}
+.trk{position:relative;display:flex;height:14px;border-radius:7px;overflow:visible;margin-top:3px}.trk i{display:block;height:100%}#bIdle{background:var(--line);border-radius:7px 0 0 7px}#bWork{background:var(--hot);border-radius:0 7px 7px 0}#bDot{position:absolute;top:-4px;width:6px;height:22px;margin-left:-3px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.lab{font-size:13px;color:var(--soft);display:flex;justify-content:space-between}#bState{color:var(--ink);font-weight:650}
+.num{display:flex;gap:18px;text-align:right}.num div{font-size:13px;color:var(--soft);line-height:1.2}.num b{display:block;font-size:21px;color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+aside{border-left:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr)}
+[role=tablist]{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}[role=tab]{min-height:46px;border:0;background:none;color:var(--soft);font-weight:650;font-size:15px;border-bottom:3px solid transparent}[role=tab][aria-selected=true]{color:var(--g2);border-color:var(--g2)}
+#panel{overflow-y:auto;padding:16px 18px 24px}h2{font-size:23px;line-height:1.12;font-weight:800;margin:2px 0 8px}h3{font-size:17px;margin:22px 0 6px;font-weight:800}h3:first-child{margin-top:0}#panel p{margin:0 0 10px}#count,.src{font-size:13px;color:var(--soft)}
+.nav{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin:14px 0 4px}.btn,.nav button,.seg button,#views button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--field);font-weight:650;font-size:15px;padding:0 10px}.nav #next{background:var(--green);color:#fff;border-color:var(--green)}button:disabled{opacity:.45;cursor:default}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{border:1px solid var(--line);background:none;border-radius:16px;min-height:32px;padding:2px 11px 2px 4px;font-size:14px;text-align:left}.chip b,summary b{display:inline-block;min-width:26px;text-align:center;margin-right:6px;color:var(--g2);font-weight:800}
+.cr{margin:10px 0}.ct{display:flex;height:26px;margin:3px 0;font-size:13px;line-height:26px}.ct i,.ct em{font-style:normal;text-align:center;overflow:hidden;white-space:nowrap}.ct i{background:var(--line)}.ct em{background:var(--hot);color:light-dark(#fff,#1b1006);font-weight:650}.ct u{width:0;outline:2px solid var(--ink)}.cn{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14px}.cn s{width:0;height:0;border:7px solid transparent;border-bottom:12px solid var(--ink);border-top:0}.cn span{margin-left:6px}
+label{display:block;font-weight:650;margin:14px 0 2px}label output{float:right;color:var(--soft);font-weight:500}input[type=range]{width:100%;height:34px;margin:0;accent-color:#1d7a5f}
+.seg,#views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.seg button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.btn{width:100%;margin-top:8px}
+details{border-bottom:1px solid var(--line)}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:650;list-style:none}summary::-webkit-details-marker{display:none}dl{margin:0 0 12px;padding-left:32px;font-size:15px}dt{font-size:13px;color:var(--soft)}dd{margin:0 0 6px}
+ol,ul{padding-left:20px;margin:0 0 10px}li{margin-bottom:6px}#p-notes a{color:var(--g2)}
+#chart{width:100%;height:auto;display:block}#chart text{fill:var(--soft);font-size:12px}#chart path{fill:none;stroke-width:2.5}#chart .ax{stroke:var(--line);stroke-width:1.5}#chart .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:4 4}#chart .l1{stroke:var(--g2)}#chart .l2{stroke:var(--hot)}#chart .t1{fill:var(--g2);font-weight:650}#chart .t2{fill:var(--hot);font-weight:650}
+@media(max-width:860px){body{grid-template:auto minmax(0,54%) minmax(0,1fr)/minmax(0,1fr)}header{padding:8px 16px}h1{font-size:19px}header p{font-size:13px}aside{border:0;border-top:1px solid var(--line)}#bar{padding:6px 16px 8px;gap:2px 14px}#bar{grid-template-columns:minmax(0,1fr)}.num{gap:8px;justify-content:space-between}.num b{font-size:17px;display:inline;margin-right:5px}#panel{padding:12px 16px 20px}h2{font-size:21px}[role=tab]{min-height:44px}
+#p-tour{display:flex;flex-direction:column}#p-tour .nav{order:-1;margin:0 0 10px}}
+.nums .tag{background:#c63f0c;color:#fff;min-width:28px;height:28px;line-height:28px;border-radius:14px;font-size:16px}.why{list-style:none;padding:0;margin:0}.why li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;margin-bottom:12px}.why li>b{background:#c63f0c;color:#fff;width:28px;height:28px;border-radius:14px;text-align:center;line-height:28px}.why small{display:block;color:var(--soft);font-size:13px}
+</style><link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<style>.pf-link{display:inline-flex;align-items:center;min-height:36px;color:inherit;font-size:14px;line-height:1.2;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}.pf-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}#by .pf-link{margin-right:12px}@media(max-width:600px){header .pf-link{flex-basis:100%;min-height:32px}}</style>
+</head><body>
+<header><a class="pf-link" href="../../work/bartlett-let-off/">Back to portfolio</a><h1>Bartlett let-off motion</h1><p>Made by Rufsun Jany Sifat</p></header>
+<div id="left"><div id="stage"><canvas id="view" aria-label="3D model of the Bartlett let-off motion"></canvas><div id="tags"></div><div id="now"></div><div id="load">Building the machine…</div><button id="play">Pause</button></div>
+<div id="bar"><div><div class="lab"><span>Stroke of fork Z</span><span id="bState"></span></div><div class="trk"><i id="bIdle"></i><i id="bWork"></i><span id="bDot"></span></div><div class="lab"><span>Free</span><span>Working push</span></div></div>
+<div class="num"><div><b id="mTeeth">0</b>teeth last pick</div><div><b id="mTen">100%</b>warp tension</div><div><b id="mBeam">100%</b>beam full</div></div></div></div>
+<aside><div role="tablist"><button role="tab" data-t="tour" aria-selected="true">Tour</button><button role="tab" data-t="try" aria-selected="false">Try it</button><button role="tab" data-t="parts" aria-selected="false">Parts</button><button role="tab" data-t="notes" aria-selected="false">Sources</button></div>
+<div id="panel">
+<div role="tabpanel" id="p-tour"><div class="nav"><button id="prev">Back</button><button id="next">Next</button></div><span id="count"></span><h2 id="ttl"></h2><div id="txt"></div><div id="cmp" hidden><div id="crows"></div><div class="seg"><button id="cFull">Show full beam</button><button id="cSmall">Show small beam</button></div></div><div id="chips"></div><span class="src">Source: <span id="srcl"></span></span></div>
+<div role="tabpanel" id="p-try" hidden><h3>Beam and warp</h3><label for="rBeam">Warp on the beam <output id="oBeam"></output></label><input id="rBeam" type="range" min="0" max="100" value="60"><button class="btn" id="weave">Weave the beam from full to empty</button><div class="seg" style="margin-top:8px"><button id="tight">Make warp tight</button><button id="slack">Make warp slack</button></div>
+<label for="rRpm">Speed <output id="oRpm"></output></label><input id="rRpm" type="range" min="2" max="160" value="26"><h3>Drive from</h3><div class="seg"><button id="dCam" aria-pressed="true">Bottom shaft cam</button><button id="dSley" aria-pressed="false">Sley</button></div><h3>Look at</h3><div id="views"></div><h3>Show</h3><div class="seg"><button id="tWarp" aria-pressed="true">Warp and healds</button><button id="tTags" aria-pressed="true">Letters</button></div></div>
+<div role="tabpanel" id="p-parts" hidden><p>Tap a part here or on the machine. Single capital letters are the letters of Talukdar Fig. 7.10. Two-letter tags are ours, for parts the figure does not letter. Tags that begin with t are the take-up; their second letter is the letter in Talukdar Fig. 6.2.</p><div id="plist"></div></div>
+<div role="tabpanel" id="p-notes" hidden><h3>Where the connections come from</h3><ul>
+<li><b>Talukdar, Sriramulu and Ajgaonkar</b>, Weaving: Machines, Mechanisms, Management, §7.5, Fig. 7.10. Main source for parts A to Z, setting and the cam alternative.</li>
+<li><b>BUTEX lab Northrop loom.</b> The places of the beam, crank shaft, bottom shaft, cam lever, rod P, lever O, feeler and the lower end of rod V are taken from the measurements made earlier from lab photos. The rod V runs between rod P and the frame, in front of lever O.</li>
+<li><b>Marks and Robinson</b>, Principles of Weaving, §6.3.6, Fig. 6.22. Beam drive, near-level roller arm, both springs and the direction in which each lever turns.</li>
+<li><a href="https://www.freepatentsonline.com/2170762.html">US 2,170,762</a>, Nashua Mfg. Describes the Bartlett motion with its arm on the lay rock shaft, link, driver and blocks on the pawl rod.</li>
+<li><a href="https://www.freepatentsonline.com/2273474.html">US 2,273,474</a>, Draper Corp. Shown on a let-off similar to the Bartlett type. Gives the collar stop on the lever, the return spring and its bracket.</li>
+<li><a href="https://patents.google.com/patent/US783183">US 783,183</a>, Draper, 1905. Describes the Bartlett whip roller setting the pawl, which always goes forward to the same point.</li>
+<li><a href="https://patents.google.com/patent/US2435437">US 2,435,437</a>. Hand wheel on the worm shaft, let-off shaft and pinion through the frame to the beam gear.</li></ul>
+<h3>Take-up</h3><ul><li>Seven-wheel take-up: Talukdar §6.3.1, Fig. 6.2, and Marks and Robinson §6.2.3 to 6.2.4, Fig. 6.9A and 6.10. Tooth numbers 24, 36, change wheel, 24, 89, 15, 90 and the 15.05 inch roller are from the books.</li><li>The change wheel here has 86 teeth, chosen to match the let-off of this model. The place of each wheel, the pawl shape and the roller positions are drawn by us.</li></ul>
+<h3>What is not from a source</h3><ul><li>The lab measurements come from photos, not from a tape, so they can be a few centimetres off. The top of rod V is about 2 cm higher and the pivot of lever M about 9 cm higher than in the photos, so that rod D of the book can pass between the straps of M.</li><li>Other lengths, tooth numbers, spring sizes and the length of the push are proportions chosen for this model. Do not quote them as machine data. Put in measured values when you have them.</li><li>Outer shapes of castings, brackets, the brake anchor and the catch are drawn by us. The loom is shown narrower than a real one, and its side frames are left out so that the mechanism can be seen. Studs and brackets that seem to float are fixed to the frame.</li><li>The books do not agree with themselves on which rod carries Y and which Z. This model keeps Z on the moving side (the fork of the cam lever) and Y fixed on drag rod P.</li><li>Talukdar’s figure does not show the return spring. It is taken from the Draper patent. In this model the rear collar is set clear of lever O, so O stays still during the push. On the BUTEX loom both collars sit close to O and O moves a little in every pick. This part is still to be matched.</li></ul>
+<h3>Why the feeler is needed</h3><p>Warp tension over the life of one beam, worked out from this linkage. Full beam is 1.0.</p><svg id="chart" viewBox="0 0 316 152" role="img" aria-label="With the feeler joined tension stays near 1.0; without it tension rises as the beam empties"></svg>
+<h3>Setting (Talukdar §7.5.4)</h3><ol><li>Put the loom on top centre.</li><li>Y and Z must touch. If not, wind warp on to the beam by hand until they do.</li><li>Lever T should be square to the loom frame. Move Y or Z if it is not.</li><li>Lever O should be upright. Move its two collars on rod P if it is not.</li><li>Put rod D in the right hole E. The upper hole is usual; the lower hole raises the tension.</li><li>The inner position of the whip roller on lever C gives the most tension.</li><li>Keep the whip roller level over its full length.</li><li>Choose the hole of lever M for rod V. The middle hole suits most cloths. The hole nearest N is for few picks; the outer hole is for many picks.</li><li>Set the warp tension with the screw of spring J.</li></ol></div>
+</div></aside>
+<script>addEventListener('error',()=>{const l=document.getElementById('load');if(l)l.textContent='The 3D view could not start on this device.'})</script>
+<script src="../../lib/three-147/three.min.js"></script>
+<script src="../../lib/three-147/OrbitControls.js"></script>
+<script>
+/* Bartlett let-off: geometry and motion only (no drawing).
+   Side view: +x = front of loom (weaver), -x = rear (warp beam), y = up, +z = outside the loom side frame.
+   Unit: metre. Which part joins which is from the sources; lengths and tooth numbers are model proportions. */
+const TAU = Math.PI * 2;
+const D = {
+  /* places marked (lab) were measured from photos of the BUTEX lab loom, mirrored so that the beam is on the left */
+  crank: [0, 0.70], rc: 0.06, armL: 0.30,            // crank shaft (lab)
+  bottom: [0, 0.43],                                 // bottom shaft straight under it (lab)
+  rock: [0.335, 0.13], pinR: 0.51, letArm: 0.215,    // rocking shaft of the sley, sword pin, arm for the sley version
+  beam: [-1.15, 0.50], Rfull: 0.25, Rempty: 0.08,    // warp beam (lab)
+  F: [-0.8607, 0.2858], nBW: 100, nP: 20, mBW: 0.006, // let-off shaft: direction from the beam (lab), distance set by the teeth
+  nWW: 20, wwR: 0.065, wR: 0.026, starts: 1,         // worm wheel, worm
+  nS: 90, sTip: 0.062, sRoot: 0.0575,                // ratchet S
+  T: 0.085, Tin: 0.088, pawlLead: 0.62,              // lever T: arm to rod P, arm to pawl U
+  yP: 0.06, Pz: 0.13, guideX: 0.215,                 // drag rod P near the floor (lab), fixed guide bracket
+  B: [-0.88, 0.98], rA: 0.15, rRoll: 0.045,          // stud B at the level of the back rest (lab), roller A on lever C
+  Ev: [-0.231, -0.192],                              // arm of C down to rod D (lab)
+  H: [-0.64, 0.26], Ot: 0.12, Of: 0.20,              // stud H, lever O: upper arm, lower arm (lab)
+  N: [-0.710, 0.5535], Ms: 0.085, Mv: 0.124, MvY: -0.108,   // stud N, lever M: straps, arm to rod V (rod V top near the lab place)
+  G: [-0.63, 0.026], Lf: 0.64, shoe: 0.025, Kv: 0.12,       // feeler shaft, feeler length, arm K (lab)
+  J0: 0.150, Jfree: 0.215, S0: 0.150, Sfree: 0.215,  // springs J and S
+  camPiv: [-0.01, 0.25], roll0: [-0.074, 0.471], rollR: 0.017,   // fulcrum under the cam (lab), roller on its upper rear side (lab)
+  /* seven-wheel take-up: tooth numbers and roller size from Marks and Robinson Fig. 6.10; wheel places are ours */
+  tB: 24, tC: 36, tD: 86, tE: 24, tF: 89, tG: 15, tH: 90, m1: 0.003, m2: 0.0035, tRoll: 15.05 * 0.0254 / (Math.PI * 2),
+  roller: [0.741, 0.62], ratB: [0.495, 0.175], ratR: 0.06, studR: 0.102, pick: 0
+};
+D.pick = (1 / D.tB) * (D.tC / D.tD) * (D.tE / D.tF) * (D.tG / D.tH) * D.tRoll * TAU;   // cloth drawn in one pick
+D.Qx = D.F[0] - D.wwR - D.wR;                         // shaft Q stands behind the worm wheel (lab)
+D.Qz = D.Pz + D.T;                                    // ratchet lies outside the rod (lab)
+D.rE = Math.hypot(...D.Ev);
+D.tau = TAU / D.nS;
+D.ratio = (D.starts / D.nWW) * (D.nP / D.nBW);       // beam angle per radian of shaft Q
+const rotv = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function circ(c1, r1, c2, r2, left) {                 // meeting point of two circles, left or right of c1->c2
+  const dx = c2[0] - c1[0], dy = c2[1] - c1[1], d = Math.hypot(dx, dy), a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, r1 * r1 - a * a)) * (left ? 1 : -1);
+  return [c1[0] + (a * dx - h * dy) / d, c1[1] + (a * dy + h * dx) / d];
+}
+function bisect(f, lo, hi) { const s = f(lo) > 0; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if ((f(m) > 0) === s) lo = m; else hi = m; } return (lo + hi) / 2; }
+
+/* phi = crank position: 0 front centre, 90 bottom, 180 back centre, 270 top centre */
+function sley(phi) {
+  const cp = [D.crank[0] + D.rc * Math.cos(phi), D.crank[1] - D.rc * Math.sin(phi)];
+  const pin = circ(cp, D.armL, D.rock, D.pinR, true);
+  return { cp, pin, lean: Math.atan2(D.rock[0] - pin[0], pin[1] - D.rock[1]) };     // + = leaning to the rear
+}
+const letPin = lean => [D.rock[0] - D.letArm * Math.sin(lean), D.rock[1] + D.letArm * Math.cos(lean)];
+D.linkL = Math.hypot(0.345, 0.285); D.camLow = D.camPiv[1] - D.yP;
+const zSley = phi => { const p = letPin(sley(phi).lean), dy = p[1] - D.yP; return p[0] - Math.sqrt(D.linkL ** 2 - dy * dy); };
+D.zTop = zSley(1.5 * Math.PI);
+{ let hi = -9, lo = 9; for (let i = 0; i < 720; i++) { const z = zSley(i / 720 * TAU); hi = Math.max(hi, z); lo = Math.min(lo, z); } const mv = D.camPiv[0] - (hi + lo) / 2; D.linkOff = mv; D.zF = hi + mv; D.zB = lo + mv; D.zTop += mv; }   // both drives give the same travel
+
+/* cam drive: double cam on the bottom shaft, same start and end of travel as the sley drive */
+const zFromCam = chi => D.camPiv[0] + D.camLow * Math.tan(chi);                       // the fork rides on rod P; its slot takes up the small rise and fall
+const zCam = phi => (D.zF + D.zB) / 2 + (D.zF - D.zB) / 2 * Math.cos(phi);
+const camChi = phi => { const t = zCam(phi); return bisect(c => zFromCam(c) - t, -0.6, 0.6); };
+const camRel = [D.roll0[0] - D.camPiv[0], D.roll0[1] - D.camPiv[1]];
+const camRoller = phi => { const [x, y] = rotv(camRel[0], camRel[1], camChi(phi)); return [D.camPiv[0] + x, D.camPiv[1] + y]; };
+function camProfile(n = 240) {                        // exact cam edge that keeps touching the roller
+  const at = i => { const phi = i / n * 2 * TAU, r = camRoller(phi); return rotv(r[0] - D.bottom[0], r[1] - D.bottom[1], -phi / 2); };
+  const out = [];
+  for (let i = 0; i < n; i++) { const p = at(i), a = at(i - 0.5), b = at(i + 0.5); let nx = b[1] - a[1], ny = a[0] - b[0]; const l = Math.hypot(nx, ny); nx /= l; ny /= l; if (nx * p[0] + ny * p[1] > 0) { nx = -nx; ny = -ny; } out.push([p[0] + nx * D.rollR, p[1] + ny * D.rollR]); }
+  return out;
+}
+
+/* tension side: roller A down -> hole E forward -> rod D forward -> top of O forward -> foot of O to the rear */
+D.E0 = [D.B[0] + D.Ev[0], D.B[1] + D.Ev[1]];
+D.LD = Math.hypot(D.E0[0] - D.H[0], D.E0[1] - (D.H[1] + D.Ot));
+D.mBase = Math.atan2(D.H[1] + D.Ot - D.E0[1], D.H[0] - D.E0[0]);                      // straps of M stand square to rod D
+function tension(h) {                                 // h = drop of roller A from level
+  const al = Math.asin(clamp(h / D.rA, -0.5, 0.5));
+  const roll = [D.B[0] - D.rA * Math.cos(al), D.B[1] - D.rA * Math.sin(al)];
+  const ev = rotv(D.Ev[0], D.Ev[1], al), E = [D.B[0] + ev[0], D.B[1] + ev[1]], s = D.rE * al;
+  const top = circ(E, D.LD, D.H, D.Ot, true);
+  const om = Math.atan2(top[0] - D.H[0], top[1] - D.H[1]);                            // + = top forward
+  return { al, s, roll, E, top, om, foot: D.H[0] - (D.H[1] - D.yP) * Math.tan(om) };
+}
+/* beam side: beam smaller -> feeler R tip falls to the rear -> arm K up -> rod V up -> lower end of M forward */
+const feelAng = R => { const t = circ(D.G, D.Lf, D.beam, R + D.shoe, false); return Math.atan2(t[1] - D.G[1], t[0] - D.G[0]); };
+D.fA0 = feelAng(D.Rfull);
+function feeler(R) {
+  const a = feelAng(R), turn = a - D.fA0;
+  const k = rotv(D.Kv, 0, turn), kp = [D.G[0] + k[0], D.G[1] + k[1]];
+  const mu = bisect(m => { const v = rotv(D.Mv, D.MvY, m); return Math.hypot(D.N[0] + v[0] - kp[0], D.N[1] + v[1] - kp[1]) - D.LV; }, -0.5, 1);
+  const v = rotv(D.Mv, D.MvY, mu);
+  return { a, turn, kp, mu, vp: [D.N[0] + v[0], D.N[1] + v[1]] };
+}
+function springJ(t, mu) {                             // where M's slotted arm crosses rod D, measured from E
+  const dx = (t.top[0] - t.E[0]) / D.LD, dy = (t.top[1] - t.E[1]) / D.LD, m = rotv(0, -1, mu + D.m0);
+  const den = dx * m[1] - dy * m[0], wx = D.N[0] - t.E[0], wy = D.N[1] - t.E[1];
+  return (wx * m[1] - wy * m[0]) / den;
+}
+/* rest place of rod P: its front collar lies against the foot of O */
+const throwAng = foot => Math.asin(clamp((D.zF - D.cY) / D.T, -1, 1)) - Math.asin(clamp((foot - D.cP) / D.T, -1, 1));
+const teethNeeded = R => D.pick / (D.ratio * D.tau * R);
+const steadyH = R => { const want = (Math.ceil(teethNeeded(R) - 1e-9) + 0.0) * D.tau; return bisect(h => throwAng(tension(h).foot) - want, -0.05, 0.05); };
+(function setUp() {
+  D.m0 = 0; D.cP = D.H[0]; D.cY = D.zTop;             // setting: O upright, T square to the frame, Y meets Z at top centre
+  D.hF = steadyH(D.Rfull); D.hE = steadyH(D.Rempty);
+  { const v = [D.N[0] + D.Mv, D.N[1] + D.MvY]; D.LV = Math.hypot(v[0] - D.G[0] - D.Kv, v[1] - D.G[1]); }
+  D.m0 = D.mBase - 0.5 * feeler(D.Rempty).mu;
+  D.nutJ = springJ(tension(D.hF), feeler(D.Rfull).mu) - D.J0;                          // screwed collar on rod D
+  D.s0 = tension(D.hF).s; D.hLo = D.hF - 0.004; D.hHi = D.hE + 0.0022;
+})();
+const pull = (Jl, Sl) => ((D.Jfree - Jl) + (D.Sfree - Sl)) / ((D.Jfree - D.J0) + (D.Sfree - D.S0));   // warp tension, full beam = 1
+
+/* take-up: stud on the sley works a pawl that turns ratchet B one tooth in every pick, as the sley goes forward */
+D.cDE = [D.ratB[0] + (D.tC + D.tD) / 2 * D.m1 * Math.cos(0.70), D.ratB[1] + (D.tC + D.tD) / 2 * D.m1 * Math.sin(0.70)];
+D.cFG = circ(D.cDE, (D.tE + D.tF) / 2 * D.m1, D.roller, (D.tG + D.tH) / 2 * D.m2, true);
+const studAt = phi => { const l = sley(phi).lean; return [D.rock[0] - D.studR * Math.sin(l), D.rock[1] + D.studR * Math.cos(l)]; };
+D.stB = studAt(Math.PI)[0]; D.stF = studAt(0)[0]; D.stS = D.stF - D.stB; { const s = studAt(0); D.pawlLen = Math.hypot(D.ratB[0] + (D.ratR - 0.007) * Math.cos(1.95) - s[0], D.ratB[1] + (D.ratR - 0.007) * Math.sin(1.95) - s[1]); } D.stP = TAU * D.ratR / D.tB;
+function takeUp(phi) {
+  const c = ((phi % TAU) + TAU) % TAU, st = studAt(phi), u = st[0] - D.stB, n = Math.floor(phi / TAU + 1e-9), fr = c > Math.PI ? clamp((u - (D.stS - D.stP)) / D.stP, 0, 1) : 0, al = (n + fr) * TAU / D.tB;
+  const back = (D.stS - u) / D.ratR, lift = c > Math.PI && fr > 0 ? 0 : ((back / (TAU / D.tB)) % 1);      // pawl behind its last tooth, and how far it has climbed the next one
+  return { al, st, back, lift, B: -al, D: al * D.tC / D.tD, F: -al * D.tC / D.tD * D.tE / D.tF, H: al * D.tC / D.tD * D.tE / D.tF * D.tG / D.tH };
+}
+
+class Bartlett {
+  constructor() { this.phi = Math.PI; this.R = 0.20; this.cam = true; this.psi = 0; this.beamA = 0; this.fed = 0; this.teeth = 0; this.last = 0; this.pick = 0; this.idle = 0.5; this.hold = 1; this.setR(this.R); this.aP = null; this.solve(); this.aP = this.aT; const rel = this.tip() - this.psi; this.psi = rel - Math.ceil(rel / D.tau) * D.tau; }
+  setR(R) { this.R = R; this.h = steadyH(R) + 0.0002; }
+  tip() { return Math.PI + D.pawlLead + this.aT; }
+  solve() {
+    const p = this.phi, bounce = 0.0003 * Math.cos(p) ** 2;                            // small dip each pick as the shed opens and the reed beats
+    this.sl = sley(p); this.t = tension(this.h + bounce); this.f = feeler(this.R);
+    this.z = this.cam ? zCam(p) : zSley(p) + D.linkOff;
+    this.rest = this.t.foot - D.cP;                                                    // rod P against the foot of O
+    const push = this.z - D.cY; this.pushing = push > this.rest; this.P = Math.max(this.rest, push);
+    this.aT = Math.asin(clamp(this.P / D.T, -1, 1));
+    this.jm = springJ(this.t, this.f.mu); this.Jl = this.jm - D.nutJ;
+    this.Sl = D.S0 - (this.t.s - D.s0);
+    this.ten = pull(this.Jl, this.Sl);
+  }
+  step(d) {
+    while (d > 0) { const s = Math.min(d, 0.04); this.sub(s); d -= s; }
+  }
+  sub(d) {
+    const was = this.phi; this.phi += d; this.solve();
+    const rel0 = Math.PI + D.pawlLead + this.aP - this.psi, rel = this.tip() - this.psi;
+    let turn = 0;
+    if (this.aT > this.aP) { const face = Math.ceil(rel0 / D.tau - 1e-6) * D.tau; if (rel > face) { turn = rel - face; this.psi += turn; this.teeth += turn / D.tau; } }
+    this.aP = this.aT;
+    const out = turn * D.ratio * this.R; this.beamA -= turn * D.ratio; this.fed += out;
+    this.h += (D.pick * d / TAU - out) * this.hold;                                    // cloth draws warp in, beam gives warp out: the difference moves roller A
+    this.h = clamp(this.h, D.hLo, D.hHi);
+    if (Math.floor(was / TAU + 0.5) !== Math.floor(this.phi / TAU + 0.5)) {             // back centre: one pick counted
+      this.pick++; this.last = Math.round(this.teeth); this.teeth = 0;
+    }
+    this.idle = clamp((this.rest + D.cY - D.zB) / (D.zF - D.zB), 0, 1);
+  }
+  lift() { const rel = this.tip() - this.psi; return Math.ceil(rel / D.tau - 1e-6) - rel / D.tau; }   // 0 = in the tooth root, near 1 = on a tooth top
+}
+if (typeof module !== 'undefined') module.exports = { D, Bartlett, tension, feeler, sley, steadyH, teethNeeded, springJ, camProfile, camRoller, zSley, zCam, pull, throwAng, camChi, takeUp, TAU };
+
+</script>
+<script>
+/* Drawing kit: finishes and machined / cast shapes. */
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+
+/* ---------- finishes: colour, roughness and fine relief come from 3D noise on the part itself, so nothing looks printed on ---------- */
+const FIN = {
+  paint:   { c: 0x434e49, m: 0.0, r: 0.44, bump: 0.00011, f: 650, grime: 0.55, wear: 1, dust: 0.35 },
+  cast:    { c: 0x3d3e3f, m: 0.55, r: 0.60, bump: 0.00017, f: 760, grime: 0.45, wear: 0.8, dust: 0.22 },
+  castlt:  { c: 0x5b5c5c, m: 0.65, r: 0.52, bump: 0.00015, f: 760, grime: 0.40, wear: 0.8, dust: 0.18 },
+  steel:   { c: 0xb9bbbb, m: 1.0, r: 0.27, bump: 0.00003, f: 900, grime: 0.28, wear: 0, dust: 0.05 },
+  steeldk: { c: 0x77797a, m: 1.0, r: 0.36, bump: 0.00005, f: 800, grime: 0.40, wear: 0.4, dust: 0.08 },
+  black:   { c: 0x2c2d2f, m: 0.8, r: 0.42, bump: 0.00005, f: 700, grime: 0.30, wear: 0.9, dust: 0.10 },
+  bronze:  { c: 0xa9793f, m: 1.0, r: 0.34, bump: 0.00002, f: 700, grime: 0.50, wear: 0, dust: 0.06 },
+  wood:    { c: 0x9a6b3e, m: 0.0, r: 0.55, bump: 0.00010, f: 300, grime: 0.40, wear: 0, dust: 0.05, wood: 1 },
+  rubber:  { c: 0x3a3734, m: 0.0, r: 0.82, bump: 0.00035, f: 900, grime: 0.25, wear: 0, dust: 0.10 },
+  felt:    { c: 0x8f8a7c, m: 0.0, r: 0.95, bump: 0.00025, f: 1100, grime: 0.25, wear: 0, dust: 0 },
+  leather: { c: 0x4b3524, m: 0.0, r: 0.75, bump: 0.00020, f: 900, grime: 0.40, wear: 0, dust: 0.05 },
+  floor:   { c: 0x64635f, m: 0.0, r: 0.72, bump: 0.00040, f: 160, grime: 0.55, wear: 0, dust: 0 }
+};
+const NOISE = `
+float hh(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fade1(vec3 p){vec3 w=fwidth(p);return 1.-smoothstep(.35,1.1,max(w.x,max(w.y,w.z)));}
+`;
+let seedN = 1;
+function finish(kind, opt = {}) {
+  const k = FIN[kind], m = new THREE.MeshStandardMaterial({ color: opt.c !== undefined ? opt.c : k.c, metalness: k.m, roughness: opt.r || k.r, side: opt.side || THREE.FrontSide });
+  const u = { uK: { value: new THREE.Vector4(k.bump, k.f, k.grime, k.wear) }, uHot: { value: 0 }, uL: { value: new THREE.Vector4(k.dust, k.wood || 0, (seedN = (seedN * 7.31 + 1.7) % 50), 0) }, uAx: { value: opt.ax === 'x' ? V3(1, 0, 0) : opt.ax === 'y' ? V3(0, 1, 0) : opt.ax === 'z' ? V3(0, 0, 1) : V3(0, 0, 0) } };
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP;varying float vUp;')
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nvUp=normalize(mat3(modelMatrix)*objectNormal).y;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvOP=position;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOP;varying float vUp;uniform vec4 uK,uL;uniform float uHot;uniform vec3 uAx;' + NOISE)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 q=vOP+uL.z; float g1=vn(q*11.)*.6+vn(q*37.)*.4, g2=vn(q*140.); float gr=smoothstep(.42,.80,g1*.75+g2*.25);
+        float turned=dot(uAx,vec3(1.)); float lay=turned>.5?vn(vec3(dot(uAx,vOP)*1500.,3.,7.))*fade1(vec3(dot(uAx,vOP)*1500.)):.5;
+        if(uL.y>.5){float rg=vn(vec3(q.x*70.,q.y*70.,q.z*5.));diffuseColor.rgb*=mix(.72,1.12,rg);}
+        diffuseColor.rgb*=mix(1.,.55,gr*uK.z); diffuseColor.rgb*=.94+.12*lay;
+        float curv=length(fwidth(vNormal))/max(length(fwidth(vViewPosition)),1e-6);
+        float worn=uK.w*smoothstep(170.,420.,curv)*smoothstep(.35,.62,g2*.6+g1*.5);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.42,.41),worn*.75);
+        float du=uL.x*smoothstep(.55,1.,vUp)*(.5+.5*g1); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.48,.44),du*.6);`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor=clamp(roughnessFactor+(g2-.5)*.16+(lay-.5)*.09-gr*uK.z*.12+du*.4,.12,1.);`)
+      .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+        metalnessFactor=mix(metalnessFactor,1.,worn*.7)*(1.-du*.7);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        { vec3 bp=q*uK.y; float h=(vn(bp)+.5*vn(bp*2.1))*uK.x*fade1(bp); vec3 P=-vViewPosition,dX=dFdx(P),dY=dFdy(P),r1=cross(dY,normal),r2=cross(normal,dX); float dt=dot(dX,r1);
+          vec3 gg=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2); normal=normalize(abs(dt)*normal-gg+1e-20*normal); }`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        totalEmissiveRadiance+=vec3(1.,.16,.02)*uHot*(.10+1.1*pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.2));`);
+  };
+  m.userData.hot = u.uHot;
+  m.customProgramCacheKey = () => 'finish'; m.userData.kind = kind;
+  return m;
+}
+
+/* ---------- shading normals: large faces stay flat, small bevels turn smoothly ---------- */
+function crease(g, deg = 38) {
+  if (g.index) g = g.toNonIndexed();
+  g.deleteAttribute('uv');
+  const p = g.attributes.position, n = p.count, fn = [], N = new Float32Array(n * 3), map = new Map(), cs = Math.cos(deg * Math.PI / 180);
+  const a = V3(), b = V3(), c = V3();
+  for (let i = 0; i < n; i += 3) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2); const v = b.clone().sub(a).cross(c.clone().sub(a)); const L = v.length(); fn.push([v.x, v.y, v.z, L]); }
+  const key = i => Math.round(p.getX(i) * 2e4) + ',' + Math.round(p.getY(i) * 2e4) + ',' + Math.round(p.getZ(i) * 2e4);
+  const keys = []; for (let i = 0; i < n; i++) { const k = key(i); keys.push(k); const l = map.get(k); l ? l.push(i / 3 | 0) : map.set(k, [i / 3 | 0]); }
+  for (let i = 0; i < n; i++) { const f = fn[i / 3 | 0]; let x = 0, y = 0, z = 0; for (const j of map.get(keys[i])) { const o = fn[j]; if (o[3] > 0 && f[3] > 0 && (o[0] * f[0] + o[1] * f[1] + o[2] * f[2]) / (o[3] * f[3]) > cs) { x += o[0]; y += o[1]; z += o[2]; } } const L = Math.hypot(x, y, z) || 1; N[i * 3] = x / L; N[i * 3 + 1] = y / L; N[i * 3 + 2] = z / L; }
+  g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); return g;
+}
+function join(list) {
+  let n = 0; for (const g of list) n += g.attributes.position.count;
+  const P = new Float32Array(n * 3), N = new Float32Array(n * 3); let o = 0;
+  for (const g of list) { P.set(g.attributes.position.array, o); N.set(g.attributes.normal.array, o); o += g.attributes.position.array.length; }
+  const r = new THREE.BufferGeometry(); r.setAttribute('position', new THREE.BufferAttribute(P, 3)); r.setAttribute('normal', new THREE.BufferAttribute(N, 3)); return r;
+}
+const axis = (g, a) => a === 'x' ? g.rotateZ(-Math.PI / 2) : a === 'z' ? g.rotateX(Math.PI / 2) : g;
+/* turned part from a list of [radius, position along the axis] */
+function turn(prof, a = 'y', seg = 48) { return crease(axis(new THREE.LatheGeometry(prof.map(q => new THREE.Vector2(Math.max(q[0], 1e-5), q[1])), seg), a)); }
+function bar(r, len, a = 'y', ch = Math.min(0.0015, r * 0.3), seg = 36) { const h = len / 2; return turn([[0, -h], [r - ch, -h], [r, -h + ch], [r, h - ch], [r - ch, h], [0, h]], a, seg); }
+function ring(r, ri, len, a = 'y', ch = 0.0015, seg = 48) { const h = len / 2; return turn([[ri, -h], [r - ch, -h], [r, -h + ch], [r, h - ch], [r - ch, h], [ri, h], [ri, -h]], a, seg); }
+function slab(shape, t, b = 0.0025, seg = 14, bs = 3) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth: Math.max(t - 2 * b, 1e-4), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: bs, curveSegments: seg });
+  g.translate(0, 0, -Math.max(t - 2 * b, 1e-4) / 2); return crease(g);
+}
+function box(w, h, d, b = 0.002) { const s = new THREE.Shape(); s.moveTo(-w / 2, -h / 2); s.lineTo(w / 2, -h / 2); s.lineTo(w / 2, h / 2); s.lineTo(-w / 2, h / 2); s.closePath(); return slab(s, d, Math.min(b, w / 3, h / 3, d / 3), 4, 2); }
+const circle = (x, y, r) => { const p = new THREE.Path(); p.absarc(x, y, r, 0, TAU, true); return p; };
+/* outline around two circles */
+function hull(p1, r1, p2, r2, cls = THREE.Shape) {
+  const an = Math.atan2(p2[1] - p1[1], p2[0] - p1[0]), d = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), o = Math.acos(clamp((r1 - r2) / d, -1, 1)), s = new cls();
+  s.absarc(p2[0], p2[1], r2, an - o, an + o, false); s.absarc(p1[0], p1[1], r1, an + o, an - o + TAU, false); s.closePath(); return s;
+}
+/* cast lever: thin web, raised rim, turned bosses. pts = [x, y, boss radius, hole radius, boss length] */
+function castArm(pts, t) {
+  const out = [];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [x1, y1, r1] = pts[i], [x2, y2, r2] = pts[i + 1], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, a = r1 * 0.86, b = r2 * 0.86;
+    const s1 = r1 * 1.1, s2 = r2 * 1.1;
+    if (d - s1 - s2 > 0.03) {
+      const rim = hull([x1, y1], a, [x2, y2], b), q = f => a + (b - a) * f, f1 = (s1 + q(0.2) * 0.5) / d, f2 = 1 - (s2 + q(0.8) * 0.5) / d;
+      rim.holes.push(hull([x1 + ux * d * f1, y1 + uy * d * f1], Math.max(q(f1) * 0.55, 0.002), [x1 + ux * d * f2, y1 + uy * d * f2], Math.max(q(f2) * 0.55, 0.002), THREE.Path));
+      out.push(slab(rim, t, Math.min(0.002, t / 5)), slab(hull([x1, y1], a * 0.9, [x2, y2], b * 0.9), t * 0.45, 0.001));
+    } else out.push(slab(hull([x1, y1], a, [x2, y2], b), t, Math.min(0.002, t / 5)));
+  }
+  for (const [x, y, r, ho, l] of pts) if (r > 0.004) out.push(ring(r, ho || r * 0.45, l || t * 1.4, 'z', 0.0015, 40).translate(x, y, 0));
+  return join(out);
+}
+/* bar between two points */
+function between(p, q, r, seg = 20) { const a = V3(...p), b = V3(...q), d = b.clone().sub(a), g = bar(r, d.length(), 'y', Math.min(0.0012, r * 0.3), seg); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V3(0, 1, 0), d.normalize())); return g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); }
+
+/* ---------- toothed wheels ---------- */
+function toothOutline(n, m, clear = 1.2) {          // involute-like flank, tooth 0 centred on angle 0
+  const rp = n * m / 2, ra = rp + m, rf = rp - clear * m, rb = rp * Math.cos(0.349), inv = r => { const c = Math.min(1, rb / r), a = Math.acos(c); return Math.tan(a) - a; }, half = Math.PI / 2 / n * 0.985 + inv(rp), pts = [];
+  const flank = [rf, Math.max(rf, rb) + 1e-5, rf + (ra - rf) * 0.35, rf + (ra - rf) * 0.55, rp + m * 0.35, ra].filter((r, i, a) => i === 0 || r > a[i - 1]);
+  for (let i = 0; i < n; i++) { const c = i / n * TAU; for (const r of flank) { const w = half - (r > rb ? inv(r) : 0); pts.push([r, c - w]); } for (const r of flank.slice().reverse()) { const w = half - (r > rb ? inv(r) : 0); pts.push([r, c + w]); } }
+  return pts;
+}
+function toothShape(pts) { const s = new THREE.Shape(); pts.forEach(([r, a], i) => s[i ? 'lineTo' : 'moveTo'](r * Math.cos(a), r * Math.sin(a))); s.closePath(); return s; }
+function sector(r1, r2, a1, a2, gap) { const p = new THREE.Path(), g1 = gap / r1, g2 = gap / r2; p.absarc(0, 0, r2, a1 + g2, a2 - g2, false); p.absarc(0, 0, r1, a2 - g1, a1 + g1, true); p.closePath(); return p; }
+/* spur wheel; arms > 0 gives a cast wheel with openings */
+function spur(n, m, t, bore, arms = 0, hub = 0) {
+  const s = toothShape(toothOutline(n, m)), rf = (n / 2 - 1.2) * m, out = [];
+  if (arms) { const inn = rf - m * 2.2; s.holes.push(circle(0, 0, inn)); out.push(slab(s, t, m * 0.12, 64, 1));
+    const web = new THREE.Shape(); web.absarc(0, 0, inn + m, 0, TAU, false); web.holes.push(circle(0, 0, bore)); for (let i = 0; i < arms; i++) web.holes.push(sector(hub * 1.35, inn - m, i / arms * TAU, (i + 1) / arms * TAU, hub * 0.42));
+    out.push(slab(web, t * 0.5, 0.002, 40)); for (let i = 0; i < arms; i++) { const a = i / arms * TAU; out.push(box(inn - hub * 0.7, t * 0.16, t * 0.86, 0.0015).translate((inn + hub * 0.7) / 2, 0, 0).rotateZ(a)); }
+  } else { s.holes.push(circle(0, 0, bore)); out.push(slab(s, t, m * 0.12, 10, 1)); }
+  if (hub) out.push(ring(hub, bore, t * 1.7, 'z', 0.002));
+  return join(out);
+}
+/* bronze worm wheel: teeth skewed to the worm lead and hollowed to its curve */
+function wormWheel(n, m, t, lead, bore) {
+  const s = toothShape(toothOutline(n, m)); s.holes.push(circle(0, 0, bore));
+  const g = new THREE.ExtrudeGeometry(s, { depth: t, steps: 10, bevelEnabled: false, curveSegments: 24 }); g.translate(0, 0, -t / 2);
+  const p = g.attributes.position, rp = n * m / 2;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, y); if (r < rp * 0.6) continue; const a = Math.atan2(y, x) + lead * z / rp, sag = 0.0 + Math.min(m * 0.9, z * z / (2 * 0.026) * 0.9), r2 = r - (m * 0.9 - (m * 0.9 - sag)) * 0 + sag * 0.0 - (r > rp ? (m * 0.9 - sag) * 0.35 : 0); p.setXYZ(i, r2 * Math.cos(a), r2 * Math.sin(a), z); }
+  return crease(g, 30);
+}
+/* worm: thread height as a function of height and angle; hand = -1 left hand */
+function worm(rp, m, lead, len, hand) {
+  const nu = 200, nv = 56, P = [], I = [], ra = rp + m, rf = rp - 1.2 * m;
+  for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
+    const y = (i / nu - 0.5) * len, a = j / nv * TAU; let ph = y / lead - hand * a / TAU; ph -= Math.floor(ph); const d = Math.abs(ph - 0.5) * 2;       // 0 on the thread crest
+    const end = clamp((len / 2 - Math.abs(y)) / 0.006, 0, 1), r = rf + (ra - rf) * clamp((0.74 - d) / 0.36, 0, 1) * end;
+    P.push(r * Math.sin(a), y, r * Math.cos(a));
+  }
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; I.push(a, a + 1, b, a + 1, b + 1, b); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3 * 2), 2)); g.setIndex(I); return crease(g, 32);
+}
+/* saw-tooth ratchet lying flat; b = angle from +z toward +x; the pawl pushes each radial face toward +b */
+function ratchet(n, tip, root, t, bore) {
+  const s = new THREE.Shape(), T = TAU / n; let first = true;
+  const pt = (r, b) => { const x = r * Math.sin(b), y = r * Math.cos(b); first ? s.moveTo(x, y) : s.lineTo(x, y); first = false; };
+  for (let i = 0; i < n; i++) { const b = i * T; pt(root, b - T * 0.02); pt(tip, b + T * 0.02); pt(tip, b + T * 0.14); }
+  s.closePath(); s.holes.push(circle(0, 0, bore)); for (let i = 0; i < 6; i++) s.holes.push(circle(0.037 * Math.cos(i * TAU / 6), 0.037 * Math.sin(i * TAU / 6), 0.0085));
+  const g = slab(s, t, 0.0004, 16, 1);
+  return g.applyMatrix4(new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1));      // shape (x, y) -> (x, z)
+}
+/* bolts and small fittings, all along +axis from the seat */
+function hexBolt(r, a = 'z') { const s = new THREE.Shape(); for (let i = 0; i < 6; i++) { const q = i / 6 * TAU, x = r * 1.75 * Math.cos(q), y = r * 1.75 * Math.sin(q); i ? s.lineTo(x, y) : s.moveTo(x, y); } s.closePath(); const g = join([slab(s, r * 1.4, r * 0.12, 4, 1).translate(0, 0, r * 0.95), ring(r * 2.15, r * 0.6, r * 0.28, 'z', r * 0.06, 28).translate(0, 0, r * 0.14), bar(r * 0.98, r * 1.1, 'z', r * 0.2, 20).translate(0, 0, r * 1.8)]); return a === 'y' ? g.rotateX(-Math.PI / 2) : a === '-z' ? g.rotateX(Math.PI) : a === 'x' ? g.rotateY(Math.PI / 2) : g; }
+function setCollar(r, bore, len, a = 'x') { const g = join([ring(r, bore, len, 'x', 0.0016), bar(0.0032, 0.010, 'y', 0.0006, 16).translate(0, r + 0.002, 0), box(0.0072, 0.0072, 0.0072, 0.0008).translate(0, r + 0.0085, 0)]); return a === 'x' ? g : a === 'y' ? g.rotateZ(Math.PI / 2) : g.rotateY(Math.PI / 2); }
+function nutX(r, len) { const s = new THREE.Shape(); for (let i = 0; i < 6; i++) { const q = i / 6 * TAU; s[i ? 'lineTo' : 'moveTo'](r * Math.cos(q), r * Math.sin(q)); } s.closePath(); return slab(s, len, 0.0008, 4, 1).rotateY(Math.PI / 2); }
+function threadX(r, len, pitch) { const pr = [[0, -len / 2]]; for (let y = -len / 2; y < len / 2 - pitch / 2; y += pitch) pr.push([r * 0.86, y], [r, y + pitch / 2]); pr.push([r * 0.86, len / 2], [0, len / 2]); return turn(pr, 'x', 20); }
+
+/* ---------- coil spring that really changes pitch, closed and ground at both ends ---------- */
+class Coil {
+  constructor(R, w, turns, mat) {
+    this.R = R; this.w = w; this.n = turns; this.S = turns * 22; this.T = 9; const c = (this.S + 1) * (this.T + 1), I = [];
+    this.P = new Float32Array(c * 3); this.N = new Float32Array(c * 3); for (let i = 0; i < this.S; i++) for (let j = 0; j < this.T; j++) { const a = i * (this.T + 1) + j, b = a + this.T + 1; I.push(a, a + 1, b, a + 1, b + 1, b); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(this.N, 3)); g.setIndex(I); this.mesh = new THREE.Mesh(g, mat); this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false; this.L = 0;
+  }
+  set(L) {                                          // along +x from 0 to L
+    if (Math.abs(L - this.L) < 1e-5) return; this.L = L; const { R, w, n, S, T, P, N } = this, free = L - 2 * w, act = n - 2, pit = (free - 2 * 2 * w * 0.5) / act; let o = 0;
+    for (let i = 0; i <= S; i++) {
+      const t = i / S * n, a = t * TAU, x = w + (t < 1 ? t * w * 1.0 : t > n - 1 ? free - (n - t) * w * 1.0 : w + (t - 1) * (free - 2 * w) / act), sl = t < 1 || t > n - 1 ? w : pit, tl = Math.hypot(TAU * R, sl), ca = Math.cos(a), sa = Math.sin(a), bx = -TAU * R / tl, by = -sa * sl / tl, bz = ca * sl / tl;
+      for (let j = 0; j <= T; j++) { const q = j / T * TAU, c = Math.cos(q), s = Math.sin(q), nx = s * bx, ny = c * ca + s * by, nz = c * sa + s * bz; P[o] = x + w * nx; P[o + 1] = R * ca + w * ny; P[o + 2] = R * sa + w * nz; N[o] = nx; N[o + 1] = ny; N[o + 2] = nz; o += 3; }
+    }
+    this.mesh.geometry.attributes.position.needsUpdate = this.mesh.geometry.attributes.normal.needsUpdate = true;
+  }
+}
+/* yarn: a strip of real thread colour with gaps, and the wound surface of the beam */
+function yarnTex(n, gaps) {
+  const S = 512, c = document.createElement('canvas'), a = document.createElement('canvas'); c.width = a.width = 64; c.height = a.height = S; const x = c.getContext('2d'), y = a.getContext('2d'), st = S / n;
+  x.fillStyle = '#7d7566'; x.fillRect(0, 0, 64, S); y.fillStyle = '#000'; y.fillRect(0, 0, 64, S);
+  for (let i = 0; i < n; i++) { const w = st * (gaps ? 0.42 : 0.96), t = (i + 0.5) * st, l = 214 + (Math.sin(i * 12.9) * 43758.5 % 1) * 14; const g = x.createLinearGradient(0, t - w / 2, 0, t + w / 2); g.addColorStop(0, `rgb(${l * .62 | 0},${l * .59 | 0},${l * .52 | 0})`); g.addColorStop(0.4, `rgb(${l | 0},${l * .96 | 0},${l * .88 | 0})`); g.addColorStop(1, `rgb(${l * .55 | 0},${l * .52 | 0},${l * .46 | 0})`); x.fillStyle = g; x.fillRect(0, t - w / 2, 64, w); x.strokeStyle = 'rgba(90,80,65,.28)'; x.lineWidth = 1; for (let k = -1; k < 9; k++) { x.beginPath(); x.moveTo(k * 8, t + w / 2); x.lineTo(k * 8 + 6, t - w / 2); x.stroke(); } y.fillStyle = '#fff'; y.fillRect(0, t - w / 2, 64, w); }
+  const f = (e, srgb) => { const t = new THREE.CanvasTexture(e); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.encoding = THREE.sRGBEncoding; return t; };
+  return { map: f(c, true), alpha: f(a) };
+}
+
+</script>
+<script>
+/* What each part is, where its motion comes from, what it is joined to, and which source says so. */
+/* Robinson = Marks and Robinson, Principles of Weaving */
+const TK = 'Talukdar §7.5, Fig. 7.10', RB = 'Robinson §6.3.6, Fig. 6.22';
+const INFO = {
+  crank: { n: 'Crank shaft', from: 'Loom motor. One turn is one pick.', to: 'Connecting arms to the sley swords; gears 2:1 to the bottom shaft.', w: 'Turns the bottom shaft and swings the sley.', s: 'Standard loom drive; drawn for context.' },
+  bottom: { n: 'Bottom shaft', from: 'Crank shaft through a 1:2 gear pair, so it turns once in two picks.', to: 'Stands straight under the crank shaft. The double cam is fixed on its outer end.', w: 'The let-off gets its motion from here.', s: 'BUTEX lab Northrop loom, from lab photos; '+ TK + ' (cam on bottom shaft).' },
+  sley: { n: 'Sley and rocking shaft', from: 'Crank shaft through the connecting arms.', to: 'Swords are fixed on the rocking shaft.', w: 'Beats up the weft. It drives the let-off only in the sley version.', s: TK + '; ' + RB + '; US 2,170,762.' },
+  arm: { n: 'Let-off arm (sley version)', from: 'The sley. It rocks with the swords.', to: 'Pinned to the draw rod L.', w: 'Turns the swing of the sley into a push to the front and a pull to the rear.', s: 'US 2,170,762 (arm fast on the lay rock shaft).' },
+  cam: { n: 'Double cam', from: 'Bottom shaft.', to: 'Fixed on the outer end of the bottom shaft. Its edge touches the roller of the cam lever.', w: 'It has two high parts, one on each side. One turn takes two picks, so it gives one push in every pick.', s: 'BUTEX lab Northrop loom, from lab photos; '+ TK + ' (cam on bottom shaft).' },
+  camlever: { n: 'Cam lever', from: 'The high part of the cam pushes its roller to the rear.', to: 'Turns on a fulcrum fixed to the frame, under the cam. The black arm bends round the rear of the cam to the roller. The straight arm goes down to rod P.', w: 'Turns the push at the top into a forward movement of the fork at the bottom.', s: 'BUTEX lab Northrop loom, from lab photos. The book names the cam but does not describe this lever.' },
+  L: { n: 'Draw rod L (sley version)', from: 'The sley arm.', to: 'Its other end is pinned to sliding collar Z.', w: 'Carries the same stroke to Z on every pick.', s: TK + '; link 21 in US 2,170,762.' },
+  Z: { n: 'Fork of the cam lever = collar Z', from: 'The cam lever. In the sley version, draw rod L moves a sliding collar instead.', to: 'Holds the drag rod P from both sides but is not fixed to it.', w: 'Runs free until it meets Y, then pushes Y and the rod to the front.', s: 'BUTEX lab Northrop loom, from lab photos; collar Z in '+ TK + '; driver 20 in US 2,170,762.' },
+  Y: { n: 'Collar Y', from: 'The fork Z, for the last part of the stroke only.', to: 'Fixed on the drag rod P with a set screw.', w: 'The space between Z and Y decides how many ratchet teeth are taken.', s: TK + '; block 33 in US 2,170,762; collar 61 in US 2,273,474.' },
+  P: { n: 'Drag rod P', from: 'Collar Y pushes it forward. The return spring brings it back.', to: 'Rear end pinned to the let-off lever T. It passes through the slot of lever O.', w: 'Works lever T.', s: TK + '; rod F in ' + RB + '.' },
+  ret: { n: 'Return spring and guide', from: 'Squeezed by collar Y during the push.', to: 'Sits between collar Y and a fixed bracket on the frame.', w: 'Takes the rod back until the front collar rests against lever O.', s: 'US 2,273,474 (spring 23, bracket 60). Not drawn in Talukdar Fig. 7.10.' },
+  C1: { n: 'Rear collar on P', from: 'Moves with P.', to: 'Fixed on P behind lever O. It is set clear of O here.', w: 'Second of the two collars, one on each side of O.', s: TK + '.' },
+  C2: { n: 'Front collar on P', from: 'Moves with P.', to: 'Fixed on P in front of lever O.', w: 'Rests against O after each pick. This sets where the rod waits.', s: TK + '; collar 38 in US 2,273,474.' },
+  T: { n: 'Let-off lever T', from: 'Drag rod P.', to: 'Turns freely on shaft Q. One end holds P, the other end holds pawl U.', w: 'Swings the pawl over the ratchet.', s: TK + '.' },
+  U: { n: 'Pawl U, spring loaded', from: 'Lever T.', to: 'Pivots on the end of T. Its nose drops into the ratchet S.', w: 'Slides back over the teeth, then turns the ratchet on the push.', s: TK + '. Three pawls are preferred to one for finer steps (§7.5.5).' },
+  S: { n: 'Ratchet wheel S', from: 'Pawl U.', to: 'Fixed on the vertical shaft Q.', w: 'Turns Q by a whole number of teeth each pick.', s: TK + '; ratchet R in ' + RB + '.' },
+  Q: { n: 'Vertical shaft Q', from: 'Ratchet S.', to: 'Carries the ratchet, worm, brake drum X and hand wheel W.', w: 'Takes the ratchet movement up to the worm.', s: TK + '; ' + RB + '.' },
+  worm: { n: 'Worm', from: 'Shaft Q.', to: 'Meshes with the worm wheel.', w: 'Gives a very large speed reduction and stops the beam from driving back.', s: TK + '; worm J in ' + RB + '.' },
+  W: { n: 'Hand wheel W', from: 'The weaver’s hand.', to: 'Fixed on top of shaft Q.', w: 'Lets warp out or winds it back when the loom is stopped.', s: TK + '; US 2,435,437.' },
+  X: { n: 'Brake drum X and strap', from: 'Turns with Q; the strap stays still.', to: 'Drum fixed on Q just below the hand wheel.', w: 'Friction stops the ratchet from running on after the push.', s: TK + '.' },
+  ww: { n: 'Worm wheel on its sleeve', from: 'The worm.', to: 'Sits on a sleeve that is loose on the let-off shaft F.', w: 'Turns the release wheel, which is on the end of the same sleeve.', s: TK + '; worm wheel K in ' + RB + '.' },
+  rel: { n: 'Release wheel', from: 'The worm wheel sleeve.', to: 'Its teeth hold the catch G.', w: 'As it turns, it lets catch G and shaft F turn by the same amount.', s: TK + '.' },
+  G: { n: 'Catch G', from: 'Follows the release wheel, pulled round by warp tension.', to: 'Fixed on the let-off shaft F; its nose is in the release wheel.', w: 'Joins the sleeve to shaft F.', s: TK + '. The catch shape is drawn by us.' },
+  F: { n: 'Let-off shaft F', from: 'Catch G.', to: 'Runs through the frame to the let-off pinion.', w: 'Carries the movement inside the loom to the beam.', s: TK + '; US 2,435,437 (shaft 18).' },
+  pin: { n: 'Let-off pinion', from: 'Let-off shaft F.', to: 'Meshes with the beam wheel.', w: 'Second speed reduction.', s: TK + ' (let-off wheel); wheel L in ' + RB + '.' },
+  bw: { n: 'Beam wheel', from: 'Let-off pinion.', to: 'Bolted to the flange of the warp beam.', w: 'Turns the beam.', s: RB + ' (wheel M).' },
+  beam: { n: 'Warp beam', from: 'Beam wheel.', to: 'Turns in bearings in the two frames. Warp leaves it at the rear.', w: 'Gives out the warp.', s: TK + '; ' + RB + '.' },
+  A: { n: 'Whip roller A (back rest)', from: 'Warp tension presses it down. Springs J and Sp hold it up.', to: 'Carried by the two swing levers C.', w: 'Feels the tension of the warp.', s: TK + '; whip roll in US 783,183.' },
+  B: { n: 'Studs B', from: 'Fixed. They do not move.', to: 'One on each loom frame.', w: 'Pivots of the swing levers C.', s: TK + '.' },
+  C: { n: 'Swing levers C', from: 'Whip roller A.', to: 'Pivot on stud B. The roller is on the level arm; rod D is in a hole E of the lower arm.', w: 'Turn the up and down movement of the roller into a front and back movement of rod D.', s: TK + '; ' + RB + ' (arm nearly level).' },
+  D: { n: 'Rod D', from: 'Swing lever C.', to: 'From hole E to the top of lever O. It passes through the slot of lever M and carries spring J.', w: 'Tells lever O how tight the warp is.', s: TK + '.' },
+  J: { n: 'Spring J and its screwed collar', from: 'Squeezed between the collar on rod D and lever M.', to: 'Around rod D.', w: 'Balances the warp tension. Screwing the collar sets the tension.', s: TK + '; collar E in ' + RB + '.' },
+  O: { n: 'Lever O', from: 'Rod D moves its top end.', to: 'Swings on stud H. The slot at its lower end holds the drag rod P.', w: 'Its lower end is the stop that decides where rod P waits. So it sets the space between Y and Z.', s: TK + '; lever 35 in US 2,273,474.' },
+  H: { n: 'Stud H', from: 'Fixed. It does not move.', to: 'Loom frame.', w: 'Pivot of lever O.', s: TK + '.' },
+  M: { n: 'Lever M (level lever with two straps)', from: 'Rod V lifts its front end.', to: 'Turns on stud N, just above lever O. Rod D passes between its two straps, and spring J rests on them.', w: 'Its straps move to the front as the beam gets smaller, so spring J can get longer.', s: TK + '; elbow lever D in ' + RB + '. Its place close to lever O follows the BUTEX lab loom.' },
+  N: { n: 'Stud N', from: 'Fixed. It does not move.', to: 'Loom frame.', w: 'Pivot of lever M.', s: TK + '.' },
+  V: { n: 'Feeler rod V', from: 'Lever K lifts it as the beam gets smaller.', to: 'Lower end on lever K, just above the floor. Upper end in one of three holes of lever M. It stands close beside lever O.', w: 'Carries the movement of the feeler up to lever M. The hole nearest N gives M the most movement.', s: TK + '; rod C in ' + RB + ' (rises as the beam empties). Its place beside lever O follows the BUTEX lab loom.' },
+  K: { n: 'Lever K and feeler shaft', from: 'Feeler R.', to: 'The shaft turns in the bottom of the frame. Rod V is on the outer arm.', w: 'Turns the fall of the feeler into the rise of rod V.', s: TK + '; lever A on pivot B in ' + RB + '.' },
+  R: { n: 'Beam feeler R', from: 'The surface of the warp on the beam.', to: 'Fixed on the feeler shaft just above the floor. It leans on the beam.', w: 'Follows the beam as it gets smaller.', s: TK + '. Its place near the floor follows the BUTEX lab loom.' },
+  tP: { n: 'Take-up stud P', from: 'The sley.', to: 'Fixed on the sley sword.', w: 'Carries the take-up pawl L.', s: 'Talukdar §6.3.1, Fig. 6.2.' },
+  tL: { n: 'Take-up pawl L', from: 'Stud P on the sley.', to: 'Its nose rests on ratchet wheel B.', w: 'Turns the ratchet one tooth each time the sley goes forward.', s: 'Talukdar §6.3.1, Fig. 6.2.' },
+  tK: { n: 'Retaining catch K', from: 'It does not drive.', to: 'Turns on a fixed stud and rests on ratchet wheel B.', w: 'Stops the ratchet from turning back.', s: 'Talukdar §6.3.1, Fig. 6.2.' },
+  tB: { n: 'Take-up ratchet B, 24 teeth', from: 'Pawl L.', to: 'On the same stud as standard wheel C.', w: 'Moves one tooth per pick.', s: 'Talukdar Fig. 6.2; Marks and Robinson Fig. 6.10.' },
+  tC: { n: 'Standard wheel C, 36 teeth', from: 'Turns with ratchet B.', to: 'Meshes with change wheel D.', w: 'Drives the change wheel.', s: 'Talukdar Fig. 6.2; Marks and Robinson Fig. 6.10.' },
+  tD: { n: 'Change wheel D', from: 'Standard wheel C.', to: 'On the same stud as swing pinion E.', w: 'More teeth here means slower cloth and more picks per inch.', s: 'Talukdar §6.3.1; Marks and Robinson §6.2.4. 86 teeth in this model.' },
+  tE: { n: 'Swing pinion E, 24 teeth', from: 'Turns with the change wheel.', to: 'Meshes with carrier wheel F.', w: 'Drives the carrier wheel.', s: 'Talukdar Fig. 6.2; Marks and Robinson Fig. 6.10.' },
+  tF: { n: 'Carrier wheel F, 89 teeth', from: 'Swing pinion E.', to: 'On the same stud as compound pinion G.', w: 'Drives the compound pinion.', s: 'Talukdar Fig. 6.2; Marks and Robinson Fig. 6.10.' },
+  tG: { n: 'Compound pinion G, 15 teeth', from: 'Turns with the carrier wheel.', to: 'Meshes with take-up beam wheel H.', w: 'Drives the last wheel.', s: 'Talukdar Fig. 6.2; Marks and Robinson Fig. 6.10.' },
+  tH: { n: 'Take-up beam wheel H, 90 teeth', from: 'Compound pinion G.', to: 'Fixed on the shaft of the take-up roller.', w: 'Turns the take-up roller.', s: 'Talukdar Fig. 6.2; Marks and Robinson Fig. 6.10.' },
+  tA: { n: 'Take-up roller A', from: 'Beam wheel H.', to: 'The cloth passes round it.', w: 'Its rough cover grips the cloth and draws the same length on every pick.', s: 'Talukdar §6.1, Fig. 6.2; Marks and Robinson §6.2.3.' },
+  nip: { n: 'Nip roller', from: 'Friction with the cloth.', to: 'Pressed against the take-up roller.', w: 'Stops the cloth from slipping.', s: 'Marks and Robinson Fig. 6.9A (roller G).' },
+  croll: { n: 'Cloth roll', from: 'Friction with the cloth on the take-up roller.', to: 'Pressed against the take-up roller.', w: 'Winds the woven cloth.', s: 'Marks and Robinson Fig. 6.9A (roll D).' },
+  breast: { n: 'Breast beam', from: 'It does not move.', to: 'At the front of the loom.', w: 'Turns the cloth down to the take-up roller.', s: 'Marks and Robinson Fig. 6.9A (E).' },
+  Ss: { n: 'Far side spring Sp', from: 'The far swing lever C and its rod.', to: 'Between a collar on the rod and a fixed stop on the far frame.', w: 'Shares the warp tension with J. It gets shorter as the roller goes down; J is let out by the same amount.', s: RB + ' (spring S).' }
+};
+const GROUPS = [['Drive: from the bottom shaft to the rod', ['crank', 'bottom', 'cam', 'camlever', 'Z', 'Y', 'P', 'ret']], ['Drive: from the rod to the beam', ['T', 'U', 'S', 'Q', 'worm', 'X', 'W', 'ww', 'rel', 'G', 'F', 'pin', 'bw', 'beam']], ['Tension control', ['A', 'B', 'C', 'D', 'J', 'O', 'H', 'C1', 'C2', 'Ss']], ['Beam diameter control', ['R', 'K', 'V', 'M', 'N']], ['Take-up: seven wheels', ['tP', 'tL', 'tB', 'tK', 'tC', 'tD', 'tE', 'tF', 'tG', 'tH']], ['Cloth path', ['breast', 'tA', 'nip', 'croll']], ['Sley version of the drive', ['sley', 'arm', 'L']]];
+const STEPS = [
+  { t: 'What the loom has to do', v: 'all', p: ['The take-up at the front pulls the cloth forward. The let-off at the back must give the same length of warp from the beam.', 'The let-off has two jobs. It <b>turns the beam</b>, and it <b>keeps the warp tension steady</b> while the beam gets smaller.'], tags: ['beam', 'A', 'cam', 'W', 'O', 'V', 'tA'], chips: ['cam', 'beam', 'A', 'O', 'V', 'tA'], src: TK + '; ' + RB },
+  { t: 'The full drive chain', v: 'unit', seq: ['crank', 'bottom', 'cam', 'camlever', 'Z', 'Y', 'P', 'T', 'U', 'S', 'Q', 'worm', 'ww', 'rel', 'G', 'F', 'pin', 'bw', 'beam'], ghost: 1, rpm: 14, p: ['Each part lights up in the order in which it gets its motion, from the crank shaft to the warp beam.'], tags: ['crank', 'cam', 'camlever', 'Z', 'Y', 'P', 'T', 'S', 'worm', 'ww', 'bw'], chips: ['crank', 'bottom', 'cam', 'camlever', 'Z', 'Y', 'P', 'T', 'U', 'S', 'worm', 'ww', 'bw'], src: TK + '; ' + RB + '; US 2,170,762' },
+  { t: 'Bottom shaft and double cam', v: 'cam', hot: ['cam', 'bottom'], tags: ['crank', 'bottom', 'cam', 'camlever', 'Z', 'Y'], chips: ['crank', 'bottom', 'cam', 'camlever'], rpm: 16, R: 0.17, p: ['The motion comes from the <b>bottom shaft</b>, which stands under the crank shaft and turns once in two picks.', 'On its outer end is a <b>double cam</b> with two high parts, one on each side. So the cam gives one push in every pick.'], src: 'BUTEX lab loom; ' + TK + ' (cam on bottom shaft)' },
+  { t: 'The cam pushes the cam lever', v: 'camtop', hot: ['camlever'], tags: ['cam', 'camlever', 'Z', 'Y'], rpm: 12, R: 0.15, p: ['The high part of the cam pushes the roller of the cam lever to the <b>rear</b>. The black arm bends round the rear of the cam like a reversed C.', 'The lever turns on its fulcrum under the cam. So its straight lower arm, with the fork on rod P, moves to the <b>front</b>.'], src: 'BUTEX lab loom (photos and corrections)' },
+  { t: 'The space between fork Z and collar Y', v: 'collars', hot: ['Z', 'Y'], tags: ['camlever', 'Z', 'Y', 'P', 'ret', 'O'], rpm: 14, R: 0.24, p: ['The fork of the cam lever is collar Z of the book. It slides loose on the drag rod P. Collar Y is fixed on P. For the first part of the stroke Z runs free and nothing turns.', 'When Z meets Y, it pushes Y and the rod to the front. <b>Small space, long push, more teeth. Large space, short push, fewer teeth.</b> Watch the bar under the machine.'], src: TK + ' (throw of the pawl depends on the Y–Z distance)' },
+  { t: 'Rod, lever, pawl and ratchet', v: 'ratchet', hot: ['T', 'U'], tags: ['P', 'T', 'U', 'S'], rpm: 12, R: 0.13, p: ['Rod P swings the let-off lever T, which is free on shaft Q. The pawl U on its other end pushes the ratchet S.', 'On the way back the pawl slides over the teeth and the ratchet stays still. It takes a whole number of teeth, so the count can change by one from pick to pick.'], src: TK },
+  { t: 'Vertical shaft, worm and brake', v: 'worm', hot: ['worm', 'Q'], tags: ['W', 'X', 'worm', 'ww', 'S'], rpm: 40, R: 0.11, p: ['The ratchet turns shaft Q and its worm. The worm turns the worm wheel very slowly, and the warp cannot drive it back.', 'The strap on drum X stops overrunning. With hand wheel W the weaver can turn the beam by hand.'], src: TK + '; ' + RB },
+  { t: 'Release wheel and catch G', v: 'catch', hot: ['rel', 'G'], tags: ['ww', 'rel', 'G', 'F'], rpm: 60, R: 0.10, p: ['The worm wheel is on a sleeve that is loose on shaft F. The release wheel is on the end of that sleeve. Catch G is fixed on shaft F and rests in its teeth.', 'Warp tension tries to turn the beam. The release wheel lets it go only as far as the worm allows. For this reason Talukdar notes that the motion is sometimes called <b>semi-positive</b>.'], src: TK },
+  { t: 'Pinion and beam wheel', v: 'gears', ghost: 1, nowarp: 1, hot: ['pin', 'bw'], tags: ['F', 'pin', 'bw'], rpm: 90, R: 0.10, p: ['Shaft F passes through the loom frame. Its pinion turns the large beam wheel, and the beam gives out warp from its rear side.', 'This is seen from inside the loom. The beam really moves this slowly: only a fraction of a degree per pick.'], src: RB + ' (wheels L and M); US 2,435,437' },
+  { t: 'Whip roller feels the tension', v: 'tension', hot: ['A', 'C', 'D'], tags: ['A', 'B', 'C', 'D', 'J', 'M', 'O'], p: ['The warp goes over whip roller A. The roller is on swing levers C, which pivot on studs B.', 'If the beam gives too little warp, the warp gets tight and presses the roller <b>down</b>. The lower arm of C then moves to the front and pushes rod D. Spring J pushes back.'], src: TK + '; ' + RB + '; US 783,183' },
+  { t: 'Lever O changes the Y–Z space', v: 'lever', hot: ['O'], tags: ['D', 'O', 'H', 'P', 'C2', 'Z', 'Y'], rpm: 14, R: 0.15, p: ['Rod D pushes the top of lever O to the front. O turns on stud H, so its lower end moves to the <b>rear</b>.', 'After each pick the return spring brings rod P back until its front collar rests on O. So when O moves to the rear, Y waits closer to Z.'], src: TK + '; lever 35, collar 38, spring 23 in US 2,273,474' },
+  { t: 'Tight warp corrects itself', v: 'unit', hot: ['A', 'D', 'O', 'Y'], tags: ['A', 'D', 'O', 'Y', 'Z', 'S'], R: 0.15, kick: 0.003, rpm: 60, p: ['The warp has just been made too tight. Follow it:', 'Roller down → rod D to the front → lower end of O to the rear → Y closer to Z → longer push → more teeth → more warp. The tension comes back to normal in a few dozen picks.', 'Slack warp does the opposite.'], src: 'Result of the sources above, worked out by this model' },
+  { t: 'Feeler R follows the beam', v: 'feelin', hot: ['R', 'K'], tags: ['R', 'K', 'V', 'beam'], down: 1, rpm: 60, p: ['The feeler R is fixed on a shaft just above the floor. It leans on the warp of the beam.', 'When the beam gets smaller, the feeler moves in with it and turns the shaft. The arm K on the shaft then goes <b>up</b>.'], src: TK + '; place near the floor from the BUTEX lab loom' },
+  { t: 'Feeler rod V goes up beside lever O', v: 'feelrod', hot: ['V', 'M'], tags: ['K', 'V', 'M', 'N', 'O', 'J', 'D'], down: 1, rpm: 60, p: ['Arm K lifts the feeler rod V. The rod stands close beside lever O. Watch it go <b>up</b>.', 'V lifts the front of lever M. The two straps of M move to the front, so spring J gets longer. Now rod D can push the top of lever O to the front more easily, and the lower end of O goes to the <b>rear</b>.'], src: TK + ' (feeler R, lever K, rod V, lever M, spring J); rod C rises in ' + RB + '; place beside O from the BUTEX lab loom' },
+  { t: 'Why a smaller beam turns faster', v: 'why', num: { R: 1, V: 2, J: 3, O: 4, C2: 5, Y: 6, U: 7, beam: 8 }, tags: ['R', 'V', 'J', 'O', 'C2', 'Y', 'U', 'beam'], hot: ['Y', 'Z'], chips: ['R', 'V', 'M', 'J', 'O', 'P', 'Y', 'Z', 'T', 'U'], R: 0.24, rpm: 24, cmp: 1, p: ['Follow the numbers on the machine. This is the order given in the books.', `<ol class="why">
+<li><b>1</b><span><strong>Feeler R, on the beam.</strong> The warp is used up and the beam gets smaller. The feeler feels this.</span></li>
+<li><b>2</b><span><strong>Rod V, in front of lever O.</strong> Rod V and lever K carry this movement to lever M.<small>Rod V goes up: Marks and Robinson, and the BUTEX loom. Talukdar does not say which way it goes.</small></span></li>
+<li><b>3</b><span><strong>Spring J, on rod D.</strong> The lower end of lever M lets spring J get longer. The spring on the other side of the loom gets shorter by the same amount, so the total spring force stays the same.</span></li>
+<li><b>4</b><span><strong>Lever O, lower end.</strong> The lower end of lever O moves to the <u>rear</u> of the loom.</span></li>
+<li><b>5</b><span><strong>Collar beside lever O.</strong> Lever O touches this collar and takes rod P to the rear with it. So <u>lever O is the part that does it</u>.<small>In this model the return spring keeps the front collar against O, so rod P follows it.</small></span></li>
+<li><b>6</b><span><strong>Between Y and Z. The distance gets smaller here.</strong> Collar Y is fixed on rod P. When P goes to the rear, Y comes closer to Z.<small>The two collars beside lever O do not change their distance.</small></span></li>
+<li><b>7</b><span><strong>Lever T and pawl U.</strong> Z has the same stroke in every pick. Now it reaches Y sooner and moves rod P further. So lever T and the pawl have a bigger throw, and the ratchet turns more teeth.</span></li>
+<li><b>8</b><span><strong>Warp beam.</strong> The beam turns at “increasing speed to maintain an even rate of yarn let-off”.</span></li></ol>`, 'The beam turns faster, but the <b>length of warp</b> given in each pick stays the same. The book speaks of a bigger <b>throw</b>, not of a stronger force.'], src: 'Steps 1 to 5, 7 and 8: Talukdar §7.5.2 to 7.5.3. Steps 6 and 7: Marks and Robinson §6.3.6 (collar Y comes closer to H, which has a constant stroke). Our wording, in simple English. The bars are drawn from this model, not measured.' },
+  { t: 'The far side spring', v: 'far', hot: ['Ss'], tags: ['Ss', 'A', 'C'], down: 1, rpm: 60, p: ['The other swing lever has its own rod and spring. This spring works against a fixed stop, so it gets shorter as the roller goes down.', 'It has no feeler. Lever M on the near side corrects for both springs.'], src: RB + ' (spring S)' },
+  { t: 'Take-up: the pawl on the sley', v: 'takep', hot: ['tL', 'tB'], tags: ['tP', 'tL', 'tB', 'tK', 'tC'], rpm: 14, p: ['This is the front of the loom. Stud P on the sley carries pawl L. Each time the sley goes forward, the pawl turns ratchet B by <b>one tooth</b>.', 'Catch K stops the ratchet from turning back. The take-up always moves the same amount. Only the let-off changes its teeth.'], src: 'Talukdar §6.3.1, Fig. 6.2; Marks and Robinson Fig. 6.10' },
+  { t: 'Take-up: seven wheels', v: 'takeg', seq: ['tB', 'tC', 'tD', 'tE', 'tF', 'tG', 'tH', 'tA'], tags: ['tB', 'tC', 'tD', 'tE', 'tF', 'tG', 'tH'], chips: ['tB', 'tC', 'tD', 'tE', 'tF', 'tG', 'tH'], rpm: 60, p: ['Seven wheels carry the movement from ratchet B to the take-up roller. They make it very slow.', 'Change wheel D sets the picks per inch. More teeth on D means more picks.'], src: 'Talukdar §6.3.1; Marks and Robinson §6.2.4' },
+  { t: 'Take-up roller and cloth roll', v: 'take', hot: ['tA', 'croll'], tags: ['breast', 'tA', 'nip', 'croll', 'tH'], rpm: 60, p: ['The cloth goes over the breast beam and down round the take-up roller A. The roller has a rough cover, so the cloth does not slip.', 'The cloth roll is pressed against the take-up roller and turns by friction. It winds the cloth.'], src: 'Talukdar §6.1; Marks and Robinson §6.2.3, Fig. 6.9A' },
+  { t: 'The other version: drive from the sley', v: 'sley', sley: 1, hot: ['arm', 'L', 'Z'], tags: ['crank', 'sley', 'arm', 'L', 'Z', 'Y'], rpm: 16, R: 0.17, p: ['Some looms have no let-off cam. There an arm on the sley’s rocking shaft pulls draw rod L, and L moves a sliding collar Z.', 'From Z onwards everything is the same as in the cam version.'], src: TK + '; arm 22 and link 21 in US 2,170,762' }
+];
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const canvas = $('view'), stage = $('stage'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+THREE.ColorManagement.legacyMode = false;
+const ren = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+ren.outputEncoding = THREE.sRGBEncoding; ren.toneMapping = THREE.ACESFilmicToneMapping; ren.toneMappingExposure = 1.0;
+ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.shadowMap.autoUpdate = false;
+const scene = new THREE.Scene(), BG = 0xa9aeaa; scene.background = new THREE.Color(BG); scene.fog = new THREE.Fog(BG, 4.2, 9);
+const cam3 = new THREE.PerspectiveCamera(32, 1, 0.02, 30), orb = new THREE.OrbitControls(cam3, canvas);
+orb.enableDamping = true; orb.dampingFactor = 0.1; orb.minDistance = 0.12; orb.maxDistance = 5; orb.maxPolarAngle = 1.62;
+
+/* mill-hall light: roof windows in rows, a bright side wall and a dark floor give the metal something real to reflect */
+{
+  const e = new THREE.Scene(), pm = new THREE.PMREMGenerator(ren), em = (c, k) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide });
+  const add = (w, h, x, y, z, rx, ry, m) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); q.position.set(x, y, z); q.rotation.set(rx, ry, 0); e.add(q); };
+  e.add(new THREE.Mesh(new THREE.BoxGeometry(20, 9, 20), new THREE.MeshBasicMaterial({ color: 0x3c4040, side: THREE.BackSide })));
+  add(20, 20, 0, -4.4, 0, -Math.PI / 2, 0, em(0x55524c, 0.55));
+  for (let i = -2; i <= 2; i++) add(1.5, 16, i * 3.6, 4.3, 0, Math.PI / 2, 0, em(0xf4f8ff, i ? 5.5 : 7));
+  for (let i = -3; i <= 3; i++) add(1.5, 3.2, i * 2.7, 1.2, 9.8, 0, Math.PI, em(0xfff2dd, 2.6));
+  add(8, 3, -9.8, 1, 0, 0, Math.PI / 2, em(0xdfe9f5, 1.6)); add(5, 2.5, 9.8, 1.5, 2, 0, -Math.PI / 2, em(0xffe3bd, 1.8));
+  scene.environment = pm.fromScene(e, 0.015).texture;
+}
+const sun = new THREE.DirectionalLight(0xfff3e2, 2.1); sun.position.set(0.7, 2.9, 2.3); sun.target.position.set(-0.32, 0.4, -0.3); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -1.5, right: 1.5, top: 1.3, bottom: -1.2, near: 0.5, far: 6 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.004; sun.shadow.radius = 3;
+scene.add(sun, sun.target);
+
+/* ---------- parts: every mesh belongs to a lettered part so it can be named, tapped and lit ---------- */
+const parts = {}, meshes = [];
+const grp = (x = 0, y = 0, z = 0, p = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
+const mats = {};
+function add(id, geo, kind, parent = scene, opt = {}) {
+  const k = id + kind + (opt.ax || '') + (opt.c || ''), mt = mats[k] || (mats[k] = finish(kind, opt)), m = new THREE.Mesh(geo, mt);
+  m.castShadow = opt.sh !== false; m.receiveShadow = true; m.userData.id = id; parent.add(m); meshes.push(m);
+  const P = parts[id] || (parts[id] = { meshes: [], mats: new Set() }); P.meshes.push(m); P.mats.add(mt); return m;
+}
+const W = 1.13, zI = -0.14, zFar = -0.99;                    // loom width, sley planes
+
+/* the loom side frames are left out so that nothing hides the mechanism */
+{ const f = new THREE.Mesh(new THREE.PlaneGeometry(24, 24).rotateX(-Math.PI / 2), finish('floor')); f.receiveShadow = true; scene.add(f); }
+
+/* ---------- crank shaft, bottom shaft, sley ---------- */
+const crankG = grp(...D.crank, 0), botG = grp(...D.bottom, 0), sleyG = grp(...D.rock, 0), arms = [];
+{
+  const j = [], w = []; const at = [[0.015, zI + 0.03], [zI - 0.04, zFar + 0.04], [zFar - 0.03, -W - 0.02]];
+  at.forEach(([a, b]) => j.push(bar(0.018, a - b, 'z').translate(0, 0, (a + b) / 2)));
+  [zI, zFar].forEach(z => { j.push(bar(0.017, 0.05, 'z').translate(D.rc, 0, z)); [0.026, -0.026].forEach(d => w.push(slab(hull([0, 0], 0.032, [D.rc, 0], 0.028), 0.018, 0.003).translate(0, 0, z + d))); });
+  add('crank', join(j), 'steel', crankG, { ax: 'z' }); add('crank', join(w), 'castlt', crankG);
+  add('crank', spur(36, 0.005, 0.024, 0.018, 0, 0.034).translate(0, 0, -0.072), 'castlt', crankG);
+  add('bottom', bar(0.016, W + 0.14, 'z').translate(0, 0, -W / 2 + 0.055), 'steel', botG, { ax: 'z' });
+  add('bottom', spur(72, 0.005, 0.024, 0.016, 5, 0.038).translate(0, 0, -0.072), 'castlt', botG);
+  add('sley', bar(0.017, W + 0.24, 'z').translate(0, 0, -W / 2 + 0.105), 'steel', sleyG, { ax: 'z' });
+  [zI, zFar].forEach(z => { add('sley', castArm([[0, 0, 0.034, 0.017, 0.05], [0, D.pinR, 0.028, 0.012, 0.04], [0, 0.78, 0.026, 0.01, 0.03]], 0.026).translate(0, 0, z), 'cast', sleyG); add('sley', bar(0.012, 0.07, 'z').translate(0, D.pinR, z - 0.012), 'steel', sleyG);
+    const a = grp(0, 0, z - 0.034); arms.push(a); add('crank', castArm([[0, 0, 0.03, 0.017, 0.022], [D.armL, 0, 0.024, 0.012, 0.022]], 0.018), 'castlt', a); });
+  add('sley', box(0.085, 0.05, W - 0.13, 0.006).translate(0, 0.80, -W / 2), 'wood', sleyG);
+  const rh = 0.115, y0 = 0.828; add('sley', join([box(0.02, 0.016, W - 0.14, 0.003).translate(0.022, y0 + rh, -W / 2), box(0.016, 0.008, W - 0.14, 0.002).translate(0.022, y0, -W / 2)]), 'steeldk', sleyG);
+  const n = 230, one = new THREE.BoxGeometry(0.0035, rh, 0.0007), im = new THREE.InstancedMesh(one, new THREE.MeshStandardMaterial({ color: 0xc4c6c6, metalness: 1, roughness: 0.3 }), n), mx = new THREE.Matrix4(); for (let i = 0; i < n; i++) im.setMatrixAt(i, mx.makeTranslation(0.022, y0 + rh / 2, -0.12 - (W - 0.24) * i / (n - 1))); sleyG.add(im); im.userData.id = 'sley'; meshes.push(im);
+}
+/* drive A: arm on the rocking shaft + draw rod L */
+const zL = D.Pz - 0.034, armA = grp(0, 0, zL - 0.020, sleyG), linkL = grp(0, 0, zL);
+add('arm', castArm([[0, 0, 0.030, 0.017, 0.034], [0, D.letArm, 0.018, 0.007, 0.022]], 0.018), 'cast', armA);
+add('arm', join([bar(0.0068, 0.036, 'z').translate(0, D.letArm, 0.014), hexBolt(0.005).translate(0, D.letArm, 0.026)]), 'steel', armA);
+const drawRod = L => join([castArm([[0, 0, 0.014, 0.0068, 0.010], [L, 0, 0.014, 0.0068, 0.010]], 0.009)]);
+add('L', drawRod(D.linkL), 'steeldk', linkL, { ax: 'x' });
+/* main drive: double cam on the end of the bottom shaft + cam lever. The lever is a flat casting: a black arm bent round
+   the rear of the cam like a reversed C, a fulcrum under the cam, a straight lower arm, and a fork that rides on rod P. */
+const zC = D.Pz - 0.041, zV = D.Pz, camG = grp(0, 0, zC, botG), levG = grp(...D.camPiv, zV);
+{
+  const s = new THREE.Shape(); camProfile(200).forEach((p, i) => i ? s.lineTo(...p) : s.moveTo(...p)); s.closePath(); s.holes.push(circle(0, 0, 0.016));
+  add('cam', join([slab(s, 0.026, 0.002, 24, 3), ring(0.030, 0.016, 0.046, 'z').translate(0, 0, -0.006)]), 'steeldk', camG); add('cam', join([bar(0.0035, 0.012, 'y').translate(0, 0.032, -0.022), hexBolt(0.006).translate(0, 0, 0.022)]), 'steel', camG);
+  const R = camRel, d = Math.hypot(...R), pts = [V3(0, 0, 0)]; for (const k of [0.2, 0.4, 0.6, 0.8]) { const b = 0.034 * Math.sin(Math.PI * Math.pow(k, 0.85)); pts.push(V3(R[0] * k - R[1] / d * b, R[1] * k + R[0] / d * b, 0)); } pts.push(V3(R[0], R[1], 0));
+  const cv = new THREE.CatmullRomCurve3(pts, false, 'centripetal'), strip = (w0, w1, u0, u1, t, bv) => { const A = [], B = []; for (let i = 0; i <= 40; i++) { const u = u0 + (u1 - u0) * i / 40, p = cv.getPoint(u), q = cv.getTangent(u), w = (w0 + (w1 - w0) * u) / 2; A.push([p.x - q.y * w, p.y + q.x * w]); B.push([p.x + q.y * w, p.y - q.x * w]); } const h = new THREE.Shape(); [...A, ...B.reverse()].forEach((p, i) => i ? h.lineTo(...p) : h.moveTo(...p)); h.closePath(); return slab(h, t, bv, 4, 3); };
+  add('camlever', join([strip(0.050, 0.030, 0, 1, 0.012, 0.0025), strip(0.016, 0.010, 0.18, 0.86, 0.017, 0.003), ring(0.019, 0.007, 0.018, 'z').translate(R[0], R[1], 0), ring(0.029, 0.0112, 0.030, 'z', 0.002)]), 'cast', levG);
+  const L = D.camLow, low = hull([0, 0], 0.025, [0, -L + 0.045], 0.018), lh = hull([0, -0.050], 0.012, [0, -L + 0.062], 0.009, THREE.Path); low.holes.push(lh);
+  add('camlever', join([slab(low, 0.016, 0.0025), slab(hull([0, 0], 0.022, [0, -L + 0.045], 0.016), 0.007, 0.001)]), 'paint', levG, { c: 0x2e4560 });
+  add('camlever', join([bar(0.007, 0.050, 'z').translate(R[0], R[1], -0.022), ring(D.rollR, 0.007, 0.026, 'z').translate(R[0], R[1], zC - zV), hexBolt(0.0055).translate(R[0], R[1], 0.008), ring(0.0165, 0.011, 0.005, 'z').translate(0, 0, 0.0175)]), 'steel', levG);
+  add('camlever', join([bar(0.011, zV + 0.03, 'z').translate(D.camPiv[0], D.camPiv[1], zV / 2 - 0.003), hexBolt(0.0065).translate(D.camPiv[0], D.camPiv[1], zV + 0.02)]), 'steel');
+  /* the fork is collar Z of the book */
+  const f = D.Pz - zV, w = 0.022; add('Z', join([box(w, 0.052, 0.009, 0.0015).translate(0, -L, f + 0.0140), box(w, 0.052, 0.009, 0.0015).translate(0, -L, f - 0.0140), box(w, 0.014, 0.037, 0.002).translate(0, -L + 0.030, f)]), 'paint', levG, { c: 0x2e4560 });
+}
+
+/* ---------- warp beam, beam wheel, let-off shaft ---------- */
+const beamG = grp(...D.beam, 0), pack = grp(0, 0, 0, beamG), dF = Math.atan2(D.F[1] - D.beam[1], D.F[0] - D.beam[0]);
+{
+  add('beam', bar(0.022, W + 0.084, 'z').translate(0, 0, -W / 2), 'steel', beamG, { ax: 'z' }); add('beam', bar(0.073, 0.90, 'z').translate(0, 0, -0.56), 'wood', beamG);
+  const fl = z => { const s = new THREE.Shape(); s.absarc(0, 0, 0.278, 0, TAU, false); s.holes.push(circle(0, 0, 0.022)); const o = [slab(s, 0.007, 0.002, 40), ring(0.283, 0.268, 0.020, 'z', 0.003, 72), ring(0.05, 0.022, 0.04, 'z', 0.003)]; for (let i = 0; i < 8; i++) o.push(box(0.22, 0.008, 0.016, 0.002).translate(0.158, 0, 0).rotateZ(i * TAU / 8 + 0.2)); return join(o).translate(0, 0, z); };
+  add('beam', fl(-0.125), 'castlt', beamG); add('beam', fl(-0.995), 'castlt', beamG);
+  add('bw', spur(D.nBW, D.mBW, 0.028, 0.022, 6, 0.058).rotateZ(dF - Math.PI / D.nBW).translate(0, 0, -0.078), 'cast', beamG);
+  add('bw', join([0, 1, 2, 3].map(i => hexBolt(0.006).translate(0.085 * Math.cos(i * TAU / 4 + 0.52), 0.085 * Math.sin(i * TAU / 4 + 0.52), -0.068))), 'steeldk', beamG);
+  const y = yarnTex(64, false), t = new THREE.CylinderGeometry(1, 1, 0.862, 96, 1, true).rotateX(Math.PI / 2); y.map.repeat.set(60, 11); y.map.rotation = 0;
+  const m = new THREE.Mesh(t, new THREE.MeshStandardMaterial({ map: y.map, roughness: 0.92, bumpMap: y.map, bumpScale: 0.0012 })); m.position.z = -0.56; m.castShadow = m.receiveShadow = true; pack.add(m); m.userData.id = 'beam'; meshes.push(m); parts.beam.meshes.push(m); parts.beam.mats.add(m.material);
+}
+const FG = grp(...D.F, 0), wwG = grp(...D.F, 0), RT = 26, rwR = 0.047, dQ = D.Qz - 0.13;
+{
+  add('F', bar(0.0125, 0.32 + dQ, 'z').translate(0, 0, 0.049 + dQ / 2), 'steel', FG, { ax: 'z' });
+  add('pin', spur(D.nP, D.mBW, 0.032, 0.0125, 0, 0.03).rotateZ(dF + Math.PI).translate(0, 0, -0.078), 'steeldk', FG);
+  const lead = -Math.tan(Math.asin(Math.PI * D.wwR * 2 / D.nWW / (TAU * D.wR)));
+  add('ww', wormWheel(D.nWW, D.wwR * 2 / D.nWW, 0.030, lead, 0.034).translate(0, 0, D.Qz), 'bronze', wwG);
+  const hubS = new THREE.Shape(); hubS.absarc(0, 0, 0.0365, 0, TAU, false); hubS.holes.push(circle(0, 0, 0.0128));
+  add('ww', join([slab(hubS, 0.018, 0.0012, 30, 2).translate(0, 0, D.Qz), ring(0.023, 0.0128, 0.075, 'z').translate(0, 0, D.Qz + 0.004)]), 'castlt', wwG);
+  add('ww', join([0, 1, 2, 3].map(i => hexBolt(0.003).translate(0.029 * Math.cos(i * TAU / 4), 0.029 * Math.sin(i * TAU / 4), D.Qz + 0.008))), 'steel', wwG);
+  const s = new THREE.Shape(); for (let i = 0; i < RT; i++) { const a = i / RT * TAU, q = TAU / RT, p = (r, b) => [r * Math.cos(b), r * Math.sin(b)]; i ? s.lineTo(...p(rwR - 0.007, a)) : s.moveTo(...p(rwR - 0.007, a)); s.lineTo(...p(rwR, a + q * 0.02)); s.lineTo(...p(rwR, a + q * 0.25)); s.lineTo(...p(rwR - 0.007, a + q * 0.92)); } s.closePath(); s.holes.push(circle(0, 0, 0.0128));
+  add('rel', slab(s, 0.011, 0.0008, 24, 1).translate(0, 0, 0.176 + dQ), 'steeldk', wwG);
+  /* catch G: keyed to F, its nose sits behind a tooth of the release wheel */
+  const aN = 0.94; const nose = [(rwR - 0.0035) * Math.cos(aN), (rwR - 0.0035) * Math.sin(aN)], piv = [0.066 * Math.cos(aN + 0.62), 0.066 * Math.sin(aN + 0.62)];
+  const step = TAU / RT; FG.userData.tooth = aN;
+  add('G', castArm([[0, 0, 0.022, 0.0125, 0.020], [piv[0], piv[1], 0.011, 0.0045, 0.020]], 0.010).translate(0, 0, 0.198 + dQ), 'castlt', FG);
+  const cs = new THREE.Shape(); cs.moveTo(nose[0], nose[1]); const n2 = [0.060 * Math.cos(aN - 0.03), 0.060 * Math.sin(aN - 0.03)]; cs.lineTo(...n2); cs.lineTo(piv[0] + 0.010, piv[1] + 0.004); cs.lineTo(piv[0] - 0.006, piv[1] + 0.012); cs.lineTo(piv[0] - 0.034, piv[1] + 0.022); cs.lineTo(piv[0] - 0.037, piv[1] + 0.014); cs.lineTo(piv[0] - 0.008, piv[1] - 0.006); cs.lineTo(0.055 * Math.cos(aN + 0.12), 0.055 * Math.sin(aN + 0.12)); cs.closePath();
+  add('G', slab(cs, 0.011, 0.001, 6, 2).translate(0, 0, 0.176 + dQ), 'steel', FG);
+  add('G', join([bar(0.0045, 0.044, 'z').translate(piv[0], piv[1], 0.186 + dQ), hexBolt(0.004).translate(piv[0], piv[1], 0.206 + dQ), turn([[0, 0], [0.005, 0], [0.004, 0.012], [0.009, 0.02], [0.009, 0.028], [0.004, 0.033], [0, 0.033]], 'z', 24).translate(piv[0] - 0.032, piv[1] + 0.017, 0.18 + dQ)]), 'steel', FG);
+  add('F', join([hexBolt(0.007).translate(0, 0, 0.209 + dQ), box(0.004, 0.006, 0.02, 0.0006).translate(0, 0.0135, 0.2 + dQ)]), 'steel', FG);
+  wwG.userData.off = aN - Math.round(aN / step) * step;
+}
+
+/* ---------- vertical shaft Q: ratchet S, worm, brake drum X, hand wheel W ---------- */
+const QG = grp(D.Qx, 0, D.Qz), TG = grp(D.Qx, 0, D.Qz), RG = grp(D.Qx, 0, D.Qz), pawlG = grp(0, 0, -D.Tin, TG), yS = D.yP + 0.032, dY = D.F[1] - 0.37; TG.scale.z = RG.scale.z = -1;      // rod P is inside the ratchet, the pawl outside (lab)
+{
+  add('Q', bar(0.011, 0.53, 'y').translate(0, 0.27, 0), 'steel', QG, { ax: 'y' });
+  add('worm', worm(D.wR, D.wwR * 2 / D.nWW, Math.PI * D.wwR * 2 / D.nWW, 0.082, -1).rotateY(Math.PI / 2).translate(0, D.F[1], 0), 'steel', QG);
+  add('worm', join([ring(0.0165, 0.011, 0.016, 'y').translate(0, D.F[1] - 0.049, 0), ring(0.0165, 0.011, 0.014, 'y').translate(0, D.F[1] + 0.047, 0)]), 'steeldk', QG);
+  add('S', ratchet(D.nS, D.sTip, D.sRoot, 0.012, 0.011).translate(0, yS, 0), 'steeldk', RG); add('S', ring(0.021, 0.011, 0.024, 'y').translate(0, yS + 0.006, 0), 'steeldk', RG);
+  add('X', join([turn([[0.011, -0.016], [0.022, -0.016], [0.022, -0.004], [0.050, -0.004], [0.050, -0.018], [0.056, -0.018], [0.056, 0.018], [0.050, 0.018], [0.050, 0.006], [0.022, 0.006], [0.022, 0.016], [0.011, 0.016], [0.011, -0.016]], 'y', 64).translate(0, (0.492 + dY), 0)]), 'castlt', QG);
+  const hw = [new THREE.TorusGeometry(0.082, 0.0085, 18, 72).rotateX(Math.PI / 2)].map(g => { g = g.toNonIndexed(); g.deleteAttribute('uv'); return g; }); hw.push(ring(0.020, 0.011, 0.030, 'y').translate(0, -0.006, 0));
+  for (let i = 0; i < 5; i++) { const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(0.015, -0.006, 0), V3(0.04, 0.004, 0.007), V3(0.079, 0, 0)]), 14, 0.0055, 10).toNonIndexed(); g.deleteAttribute('uv'); hw.push(g.rotateY(i * TAU / 5)); }
+  add('W', join(hw).translate(0, (0.588 + dY), 0), 'black', QG); add('W', join([nutX(0.013, 0.010).rotateZ(Math.PI / 2).translate(0, (0.617 + dY), 0)]), 'steel', QG);
+  /* brackets that carry Q on the frame */
+  const br = y => [box(0.05, 0.020, D.Qz, 0.004).translate(D.Qx, y, D.Qz / 2), ring(0.024, 0.0112, 0.032, 'y', 0.002).translate(D.Qx, y, D.Qz), box(0.07, 0.075, 0.012, 0.003).translate(D.Qx + 0.004, y, 0.008), box(0.010, 0.05, 0.07, 0.002).translate(D.Qx, y - 0.022, 0.045)];
+  add('qb', join([...br(0.437 + dY)]), 'paint'); add('qb', join([0.437 + dY].flatMap(y => [-0.022, 0.03].map(d => hexBolt(0.005).translate(D.Qx + d, y + 0.024, 0.014)))), 'steeldk');
+  add('qb', join([box(0.075, 0.016, 0.075, 0.004).translate(D.Qx, 0.008, D.Qz), ring(0.022, 0.0112, 0.028, 'y', 0.002).translate(D.Qx, 0.022, D.Qz)]), 'paint');
+  /* brake strap */
+  const st = new THREE.Shape(); st.absarc(0, 0, 0.0605, -1.25, 4.4, false); st.absarc(0, 0, 0.0572, 4.4, -1.25, true); st.closePath();
+  add('X', slab(st, 0.026, 0.0005, 64, 1).rotateX(-Math.PI / 2).translate(D.Qx, (0.492 + dY), D.Qz), 'leather');
+  const st2 = new THREE.Shape(); st2.absarc(0, 0, 0.0622, -1.2, 4.35, false); st2.absarc(0, 0, 0.0607, 4.35, -1.2, true); st2.closePath(); add('X', slab(st2, 0.020, 0.0003, 64, 1).rotateX(-Math.PI / 2).translate(D.Qx, (0.492 + dY), D.Qz), 'steeldk');
+  const e1 = [D.Qx + 0.0195, D.Qz + 0.0585], e2 = [D.Qx - 0.0195, D.Qz + 0.0585];
+  add('X', join([box(0.004, 0.022, 0.024, 0.0008).translate(e1[0] - 0.002, (0.492 + dY), e1[1] + 0.008), box(0.004, 0.022, 0.024, 0.0008).translate(e2[0] + 0.002, (0.492 + dY), e2[1] + 0.008), bar(0.003, 0.07, 'x').translate(D.Qx, (0.492 + dY), D.Qz + 0.070), nutX(0.006, 0.005).translate(D.Qx + 0.026, (0.492 + dY), D.Qz + 0.070), nutX(0.006, 0.005).translate(D.Qx - 0.026, (0.492 + dY), D.Qz + 0.070)]), 'steel');
+  add('X', join([between([D.Qx + 0.017, (0.492 + dY), D.Qz + 0.076], [D.Qx + 0.095, (0.492 + dY), 0.03], 0.0035), between([D.Qx + 0.095, (0.492 + dY), 0.03], [D.Qx + 0.095, (0.445 + dY), 0.0], 0.005)]), 'steeldk');
+  /* let-off lever T, free on Q, and spring pawl U */
+  const flat = g => g.rotateX(Math.PI / 2);                                        // plate drawn in x-(-z), laid flat
+  add('T', flat(castArm([[0, D.T, 0.015, 0.006, 0.016], [0, 0, 0.024, 0.0112, 0.024], [0, -D.Tin, 0.012, 0.005, 0.014]], 0.012)).translate(0, D.yP + 0.004, 0), 'cast', TG);
+  add('T', join([bar(0.0058, 0.040, 'y').translate(0, D.yP + 0.002, D.T), hexBolt(0.0045, 'y').translate(0, D.yP + 0.012, D.T)]), 'steel', TG);
+  const L = D.pawlLead, pol = (r, b) => [-r * Math.sin(b), -(D.Tin - r * Math.cos(b))], ps = new THREE.Shape();      // nose in the tooth root, body clear of the tooth tops
+  [pol(D.sRoot + 0.0002, L), pol(0.0668, L + 0.012), pol(0.0760, L - 0.10), pol(0.0985, 0.03), pol(0.0955, -0.085), pol(0.0850, -0.10), pol(0.0790, 0.0), pol(0.0640, L - 0.055)].forEach((q, n) => n ? ps.lineTo(...q) : ps.moveTo(...q)); ps.closePath();
+  add('U', slab(ps, 0.010, 0.0004, 12, 1).rotateX(-Math.PI / 2).translate(0, yS, 0), 'steel', pawlG); add('U', bar(0.0098, 0.010, 'y').translate(0, yS, 0), 'steel', pawlG);
+  add('U', join([bar(0.0048, 0.052, 'y').translate(0, (yS + D.yP) / 2 + 0.002, 0), hexBolt(0.0036, 'y').translate(0, yS + 0.005, 0)]), 'steel', pawlG);
+  const c = new Coil(0.0062, 0.0008, 7, finish('steel')); c.set(0.014); c.mesh.rotation.z = Math.PI / 2; c.mesh.position.set(0, D.yP + 0.0125, 0); pawlG.add(c.mesh); parts.U.meshes.push(c.mesh); parts.U.mats.add(c.mesh.material); c.mesh.userData.id = 'U'; meshes.push(c.mesh);
+}
+
+/* ---------- drag rod P with its collars; collar Z rides loose on it ---------- */
+const PG = grp(), zG = grp(0, 0, 0, PG), x0 = D.Qx, fh = 0.009, zh = 0.011, retG = grp(0, 0, 0, PG);
+const fX = D.H[0] + fh, rX = D.H[0] - fh - 0.060, yX = D.cY + zh, spr = {};
+{
+  const px = x => x - x0;                                                            // place on P, from its joint with T
+  add('P', bar(0.008, D.guideX - D.Qx + 0.05, 'x').translate(0.01 + (D.guideX - D.Qx + 0.05) / 2, 0, 0), 'steel', PG, { ax: 'x' });
+  const ey = [box(0.030, 0.006, 0.020, 0.001).translate(0.012, 0.016, 0), box(0.030, 0.006, 0.020, 0.001).translate(0.012, -0.012, 0), box(0.012, 0.036, 0.020, 0.002).translate(0.026, 0.002, 0)]; add('P', join(ey), 'steeldk', PG);
+  add('C2', setCollar(0.0175, 0.008, 0.016).translate(px(fX) + 0.008, 0, 0), 'steeldk', PG);
+  add('C1', setCollar(0.0175, 0.008, 0.016).translate(px(rX) - 0.008, 0, 0), 'steeldk', PG);
+  add('Y', setCollar(0.021, 0.008, 0.020).translate(px(yX) + 0.010, 0, 0), 'steel', PG, { ax: 'x' });
+  add('Z', join([ring(0.0175, 0.0082, zh * 2, 'x', 0.0015), bar(0.0066, 0.034, 'z').translate(0, 0, -0.028), box(0.018, 0.024, 0.012, 0.002).translate(0, 0, -0.016)]), 'bronze', zG);
+  spr.ret = new Coil(0.0135, 0.0017, 15, finish('steeldk')); retG.position.x = px(yX) + 0.020; retG.add(spr.ret.mesh);
+  parts.ret = { meshes: [spr.ret.mesh], mats: new Set([spr.ret.mesh.material]) }; spr.ret.mesh.userData.id = 'ret'; meshes.push(spr.ret.mesh);
+  add('ret', join([box(0.022, 0.026, D.Pz - 0.01, 0.003).translate(D.guideX + 0.011, D.yP - 0.03, D.Pz / 2 - 0.005), ring(0.020, 0.0088, 0.022, 'x', 0.002).translate(D.guideX + 0.011, D.yP, D.Pz), box(0.018, 0.03, 0.026, 0.002).translate(D.guideX + 0.011, D.yP - 0.02, D.Pz - 0.004)]), 'paint');
+}
+
+/* ---------- whip roller A, swing levers C, rod D, spring J ---------- */
+const CG = grp(D.B[0], D.B[1], 0), DG = grp(0, 0, 0.05), JG = grp(0, 0, 0, DG), farD = grp(0, 0, -W - 0.05), SG = grp(0, 0, 0, farD), rollG = grp(-D.rA, 0, 0, CG);
+{
+  const c = castArm([[-D.rA, 0, 0.024, 0.012, 0.024], [0, 0, 0.026, 0.0112, 0.030]], 0.016), ev = k => [D.Ev[0] * k, D.Ev[1] * k], lo = hull([0, 0], 0.024, ev(1.10), 0.013); lo.holes.push(circle(...ev(1.10), 0.0055)); const c2 = slab(lo, 0.014, 0.002);
+  [0.05, -W - 0.05].forEach(z => { add('C', join([c.clone(), c2.clone()]).translate(0, 0, z), 'cast', CG); });
+  add('B', join([bar(0.011, 0.10, 'z').translate(D.B[0], D.B[1], 0.022), hexBolt(0.0065).translate(D.B[0], D.B[1], 0.069), bar(0.011, 0.10, 'z').translate(D.B[0], D.B[1], -W - 0.022)]), 'steel');
+  add('A', bar(D.rRoll, W - 0.10, 'z', 0.004, 56).translate(0, 0, -W / 2), 'steel', rollG, { ax: 'z' }); add('A', bar(0.012, W + 0.14, 'z').translate(0, 0, -W / 2), 'steeldk', rollG);
+  const rod = g => { add('D', bar(0.0072, D.LD + 0.01, 'x').translate(D.LD / 2, 0, 0), 'steel', g, { ax: 'x' }); };
+  rod(DG); add('D', join([ring(0.012, 0.005, 0.014, 'z').translate(0, 0, 0.0), ring(0.012, 0.005, 0.014, 'z').translate(D.LD, 0, 0)]), 'steeldk', DG); add('D', join([bar(0.005, 0.040, 'z').translate(0, 0, 0), bar(0.005, 0.040, 'z').translate(D.LD, 0, 0)]), 'steel', DG);
+  add('D', join([threadX(0.0082, 0.11, 0.0022).translate(D.nutJ - 0.035, 0, 0), nutX(0.0165, 0.012).translate(D.nutJ - 0.013, 0, 0), nutX(0.0165, 0.009).translate(D.nutJ - 0.026, 0, 0), ring(0.0205, 0.008, 0.005, 'x', 0.001).translate(D.nutJ - 0.003, 0, 0)]), 'steeldk', DG);
+  spr.J = new Coil(0.0155, 0.0027, 11, finish('black')); JG.position.x = D.nutJ; JG.add(spr.J.mesh); parts.J = { meshes: [spr.J.mesh], mats: new Set([spr.J.mesh.material]) }; spr.J.mesh.userData.id = 'J'; meshes.push(spr.J.mesh);
+}
+const washer = grp(0, 0, 0, DG); add('J', ring(0.0205, 0.0078, 0.004, 'x', 0.001).translate(-0.002, 0, 0), 'steel', washer);
+const stopS = [0, 1].map(k => D.E0[k] + (k ? D.H[1] + D.Ot - D.E0[1] : D.H[0] - D.E0[0]) * 0.82), S0d = Math.hypot(stopS[0] - tension(D.hF).E[0], stopS[1] - tension(D.hF).E[1]), nutS = S0d - D.S0;
+{
+  add('Ss', bar(0.0072, S0d + 0.09, 'x').translate((S0d + 0.09) / 2, 0, 0), 'steel', farD, { ax: 'x' }); add('Ss', join([nutX(0.0165, 0.014).translate(nutS - 0.010, 0, 0), ring(0.0205, 0.008, 0.005, 'x').translate(nutS - 0.0025, 0, 0), ring(0.012, 0.005, 0.014, 'z')]), 'steeldk', farD);
+  spr.S = new Coil(0.0155, 0.0027, 11, finish('black')); SG.position.x = nutS; SG.add(spr.S.mesh); parts.Ss.meshes.push(spr.S.mesh); parts.Ss.mats.add(spr.S.mesh.material); spr.S.mesh.userData.id = 'Ss'; meshes.push(spr.S.mesh);
+  add('Ss', join([box(0.020, 0.07, 0.034, 0.003).translate(stopS[0] + 0.012, stopS[1] + 0.004, -W - 0.05), box(0.020, 0.022, 0.06, 0.003).translate(stopS[0] + 0.012, stopS[1] + 0.045, -W - 0.03)]), 'paint');
+}
+
+/* ---------- lever O on stud H ---------- */
+const OG = grp(D.H[0], D.H[1], 0);
+const fork = (id, y, z, w, open, parent, rot = 0) => { const g = [box(w, open + 0.030, 0.009, 0.0015).translate(0, 0, 0.0145), box(w, open + 0.030, 0.009, 0.0015).translate(0, 0, -0.0145), box(w, 0.013, 0.038, 0.002).translate(0, open / 2 + 0.0085, 0), box(w, 0.012, 0.038, 0.002).translate(0, -open / 2 - 0.008, 0)]; add(id, join(g).translate(0, y, z).rotateZ(rot), 'cast', parent); };
+{
+  add('O', castArm([[0, 0, 0.024, 0.0112, 0.03], [0, D.Ot, 0.013, 0.005, 0.008]], 0.013).translate(0, 0, 0.066), 'cast', OG);
+  add('O', castArm([[0, 0, 0.024, 0.0112, 0.03], [0, -D.Of + 0.034, 0.013, 0.002, 0.014]], 0.014).translate(0, 0, D.Pz), 'cast', OG);
+  add('O', ring(0.019, 0.0112, D.Pz - 0.05, 'z', 0.002).translate(0, 0, D.Pz / 2 + 0.030), 'cast', OG); fork('O', -D.Of, D.Pz, 0.018, 0.026, OG);
+  add('H', join([bar(0.011, D.Pz + 0.06, 'z').translate(D.H[0], D.H[1], D.Pz / 2), ring(0.0165, 0.011, 0.010, 'z').translate(D.H[0], D.H[1], D.Pz + 0.021), hexBolt(0.0065).translate(D.H[0], D.H[1], D.Pz + 0.029)]), 'steel');
+}
+/* ---------- lever M on stud N, rod V, feeler shaft K, feeler R ---------- */
+const zR = 0.092;                                                               // rod V works in the plane beside the lower arm of O
+const MG = grp(D.N[0], D.N[1], 0.05), VG = grp(0, 0, zR), KG = grp(...D.G, 0);
+{
+  const mv = (x, k = D.MvY / D.Mv) => [x, k * x], pl = hull(mv(0), 0.019, mv(D.Mv + 0.017), 0.011); [-0.019, 0, 0.015].forEach(o => pl.holes.push(circle(...mv(D.Mv + o), 0.0045)));
+  add('M', join([slab(pl, 0.012, 0.002).translate(0, 0, zR - 0.066), ring(0.022, 0.0095, 0.030, 'z', 0.002).translate(0, 0, zR - 0.066), ring(0.0165, 0.0095, 0.05, 'z', 0.002).translate(0, 0, 0.004)]), 'cast', MG);
+  [0.0165, -0.0165].forEach(z => { const st = hull([0, 0], 0.0165, [0, -D.Ms - 0.006], 0.0115); st.holes.push(circle(0, 0, 0.0095)); add('M', slab(st, 0.006, 0.0012).translate(0, 0, z).rotateZ(D.m0), 'cast', MG); });      // the two straps: rod D passes between them, spring J bears on them
+  add('N', join([bar(0.0092, zR + 0.012, 'z').translate(D.N[0], D.N[1], zR / 2 - 0.004), hexBolt(0.0055).translate(D.N[0], D.N[1], zR)]), 'steel');
+  add('V', bar(0.0058, D.LV - 0.02, 'x').translate(D.LV / 2, 0, 0), 'steel', VG, { ax: 'x' }); add('V', join([0, D.LV].map(x => ring(0.0115, 0.0045, 0.010, 'z').translate(x, 0, 0))), 'steeldk', VG); add('V', join([0, D.LV].map(x => hexBolt(0.0038).translate(x, 0, 0.004)).concat([0, D.LV].map(x => bar(0.0043, 0.026, 'z').translate(x, 0, -0.008)))), 'steel', VG);
+  add('K', castArm([[0, 0, 0.0205, 0.0125, 0.026], [D.Kv, 0, 0.0125, 0.0045, 0.014]], 0.012).translate(0, 0, zR - 0.016), 'cast', KG); add('K', bar(0.0125, 0.62 + zR - 0.066, 'z').translate(0, 0, -0.245 + (zR - 0.066) / 2), 'steel', KG, { ax: 'z' }); add('K', hexBolt(0.0055).translate(0, 0, zR - 0.003), 'steel', KG);
+  const t0 = [Math.cos(D.fA0) * D.Lf, Math.sin(D.fA0) * D.Lf];
+  add('R', castArm([[0, 0, 0.026, 0.0125, 0.044], [t0[0], t0[1], 0.013, 0.004, 0.02]], 0.016).translate(0, 0, -0.42), 'cast', KG); add('R', bar(D.shoe, 0.13, 'z', 0.004).translate(t0[0], t0[1], -0.42), 'steel', KG);
+  add('K', join([box(0.055, 0.022, 0.03, 0.004).translate(D.G[0], 0.011, -0.53), ring(0.0205, 0.0127, 0.03, 'z').translate(D.G[0], D.G[1], -0.53)]), 'cast');
+}
+
+/* ---------- warp, healds, cloth ---------- */
+const TB = 1.95;                                                                 // where the pawl meets ratchet B
+const warpG = grp(), yS1 = yarnTex(40, true), fell = [0.38, 1.0], BB = 0.635;
+class Sheet {
+  constructor(z1, z2, id, cloth) { this.n = 26; const n = this.n; this.g = new THREE.BufferGeometry(); this.p = new Float32Array(n * 6); this.u = new Float32Array(n * 4); const I = []; for (let i = 0; i < n - 1; i++) { const a = i * 2; I.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } this.z = [z1, z2]; this.g.setAttribute('position', new THREE.BufferAttribute(this.p, 3)); this.g.setAttribute('uv', new THREE.BufferAttribute(this.u, 2)); this.g.setIndex(I);
+    const t = yS1; this.m = new THREE.Mesh(this.g, cloth ? new THREE.MeshStandardMaterial({ color: 0xd9d2c2, roughness: 0.9, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ map: t.map, alphaMap: t.alpha, transparent: true, roughness: 0.85, side: THREE.DoubleSide, depthWrite: false })); this.m.receiveShadow = true; this.m.frustumCulled = false; warpG.add(this.m); }
+  set(pts, off) { let L = 0; for (let i = 0; i < this.n; i++) { const p = pts[Math.min(i, pts.length - 1)], q = pts[Math.min(Math.max(i - 1, 0), pts.length - 1)]; L += Math.hypot(p[0] - q[0], p[1] - q[1]); for (let k = 0; k < 2; k++) { const o = i * 6 + k * 3; this.p[o] = p[0]; this.p[o + 1] = p[1]; this.p[o + 2] = this.z[k]; this.u[i * 4 + k * 2] = (L - off) / 0.02; this.u[i * 4 + k * 2 + 1] = k * 8; } } this.g.attributes.position.needsUpdate = this.g.attributes.uv.needsUpdate = true; this.g.computeVertexNormals(); }
+}
+const sh1 = new Sheet(-0.135, -0.985), sh2 = new Sheet(-0.138, -0.988), cloth = new Sheet(-0.135, -0.985, 0, true), healds = [];
+{
+  add('breast', bar(0.045, W - 0.02, 'z', 0.004).translate(BB, 0.955, -W / 2), 'steel', scene, { ax: 'z' });
+  [0.06, 0.11].forEach(x => { const g = grp(x, 1.0, 0, warpG); healds.push(g); add('ctx', join([0.15, -0.15].map(y => box(0.012, 0.030, 0.94, 0.002).translate(0, y, -0.56)).concat([-0.095, -1.025].map(z => box(0.012, 0.33, 0.012, 0.002).translate(0, 0, z)))), 'steeldk', g);
+    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.0006, 0.28, 0.0018), new THREE.MeshStandardMaterial({ color: 0xb8babb, metalness: 1, roughness: 0.35 }), 90), mx = new THREE.Matrix4(); for (let i = 0; i < 90; i++) im.setMatrixAt(i, mx.makeTranslation(0, 0, -0.14 - i * 0.0094)); g.add(im); });
+}
+
+/* ---------- seven-wheel take-up and cloth winding ---------- */
+const RL = D.roller, rT = D.tRoll, rC = 0.062, zT = { gh: 0.020, ef: 0.046, cd: 0.072, b: 0.098 };
+const tB = grp(...D.ratB, 0), tD = grp(...D.cDE, 0), tF = grp(...D.cFG, 0), tH = grp(...RL, 0), tL = grp(), nip = [RL[0] + (rT + 0.024) * Math.cos(3.75), RL[1] + (rT + 0.024) * Math.sin(3.75)], aC = -0.87, cr = [RL[0] + (rT + rC + 0.001) * Math.cos(aC), RL[1] + (rT + rC + 0.001) * Math.sin(aC)], rollC = grp(...cr, 0), nipG = grp(...nip, 0);
+{
+  const dir = (p, q) => Math.atan2(q[1] - p[1], q[0] - p[0]);
+  /* ratchet B: the pawl strikes each radial face clockwise */
+  const n = D.tB, s = new THREE.Shape(), q = TAU / n, r = D.ratR; for (let i = 0; i < n; i++) { const f = -i * q, P = (R, x) => [R * Math.cos(x), R * Math.sin(x)]; i ? s.lineTo(...P(r - 0.008, f + 0.004)) : s.moveTo(...P(r - 0.008, f + 0.004)); s.lineTo(...P(r, f)); s.lineTo(...P(r, f - q * 0.14)); } s.closePath(); s.holes.push(circle(0, 0, 0.0105)); for (let i = 0; i < 5; i++) s.holes.push(circle(0.031 * Math.cos(i * TAU / 5), 0.031 * Math.sin(i * TAU / 5), 0.0085));
+  add('tB', slab(s, 0.013, 0.0008, 20, 1).rotateZ(TB).translate(0, 0, zT.b), 'steeldk', tB); add('tB', ring(0.019, 0.0105, 0.046, 'z').translate(0, 0, 0.086), 'steeldk', tB);
+  const m1 = D.m1, m2 = D.m2, h = 1 / 2;
+  const d1 = dir(D.ratB, D.cDE), d2 = dir(D.cDE, D.cFG), d3 = dir(D.cFG, RL);
+  add('tC', spur(D.tC, m1, 0.020, 0.0105, 0, 0.024).rotateZ(d1).translate(0, 0, zT.cd), 'castlt', tB);
+  add('tD', spur(D.tD, m1, 0.020, 0.0115, 5, 0.028).rotateZ(d1 + Math.PI + Math.PI / D.tD).translate(0, 0, zT.cd), 'bronze', tD);
+  add('tE', spur(D.tE, m1, 0.022, 0.0115, 0, 0.022).rotateZ(d2).translate(0, 0, zT.ef), 'steeldk', tD);
+  add('tF', spur(D.tF, m1, 0.020, 0.0115, 5, 0.028).rotateZ(d2 + Math.PI + Math.PI / D.tF).translate(0, 0, zT.ef), 'cast', tF);
+  add('tG', spur(D.tG, m2, 0.022, 0.0115, 0, 0.018).rotateZ(d3).translate(0, 0, zT.gh), 'steeldk', tF);
+  add('tH', spur(D.tH, m2, 0.022, 0.016, 6, 0.036).rotateZ(d3 + Math.PI + Math.PI / D.tH).translate(0, 0, zT.gh), 'cast', tH);
+  const stud = (p, z1, z2, g) => add('tS', join([bar(0.0102, z2 - z1, 'z').translate(p[0], p[1], (z1 + z2) / 2), hexBolt(0.006).translate(p[0], p[1], z2 - 0.001)]), 'steel'); stud(D.ratB, -0.03, 0.112); stud(D.cDE, -0.03, 0.092); stud(D.cFG, -0.03, 0.066);
+  add('tA', bar(0.0155, W + 0.10, 'z').translate(0, 0, -W / 2), 'steel', tH, { ax: 'z' }); add('tA', bar(rT, 0.94, 'z', 0.003, 64).translate(0, 0, -0.56), 'rubber', tH); for (const z of [-0.088, -1.032]) add('tA', ring(rT + 0.004, 0.0155, 0.008, 'z').translate(0, 0, z), 'castlt', tH);
+  /* pawl L on stud P of the sley; retaining catch K on a fixed stud */
+  add('tP', join([bar(0.0085, 0.26, 'z').translate(0, D.studR, -0.018), hexBolt(0.0048).translate(0, D.studR, 0.110)]), 'steel', sleyG);
+  const w = D.pawlLen; const ps = new THREE.Shape(); ps.absarc(0, 0, 0.0135, 0.5, TAU - 0.5, false); ps.lineTo(w - 0.03, -0.0025); ps.lineTo(w, -0.0030); ps.lineTo(w, 0.0045); ps.lineTo(w - 0.02, 0.0085); ps.closePath(); ps.holes.push(circle(0, 0, 0.0086)); add('tL', slab(ps, 0.010, 0.0012, 14, 2), 'steel', tL);
+  const ka = TB - 9 * q, kt = [D.ratB[0] + (r - 0.007) * Math.cos(ka), D.ratB[1] + (r - 0.007) * Math.sin(ka)], kp = [kt[0] + 0.052 * Math.cos(ka - 1.15), kt[1] + 0.052 * Math.sin(ka - 1.15)], kl = Math.hypot(kp[0] - kt[0], kp[1] - kt[1]), ks = new THREE.Shape(); ks.absarc(0, 0, 0.0115, 0.6, TAU - 0.6, false); ks.lineTo(kl, -0.002); ks.lineTo(kl - 0.001, 0.0035); ks.closePath(); ks.holes.push(circle(0, 0, 0.0062));
+  add('tK', slab(ks, 0.010, 0.001, 12, 2).rotateZ(Math.atan2(kt[1] - kp[1], kt[0] - kp[0])).translate(kp[0], kp[1], zT.b), 'steel'); add('tK', join([bar(0.006, 0.13, 'z').translate(kp[0], kp[1], 0.045), hexBolt(0.004).translate(kp[0], kp[1], zT.b + 0.006)]), 'steel');
+  /* nip roller and cloth roll */
+  add('nip', bar(0.023, 0.94, 'z', 0.003).translate(0, 0, -0.56), 'felt', nipG); add('nip', bar(0.009, W - 0.06, 'z').translate(0, 0, -W / 2), 'steel', nipG);
+  add('croll', bar(0.018, W - 0.04, 'z').translate(0, 0, -W / 2), 'steel', rollC, { ax: 'z' }); const cm = new THREE.MeshStandardMaterial({ color: 0xd9d2c2, roughness: 0.9 }), cg = new THREE.Mesh(new THREE.CylinderGeometry(rC, rC, 0.86, 64).rotateX(Math.PI / 2), cm); cg.position.z = -0.56; cg.castShadow = cg.receiveShadow = true; cg.userData.id = 'croll'; rollC.add(cg); meshes.push(cg); parts.croll.meshes.push(cg); parts.croll.mats.add(cm);
+}
+
+/* ---------- pose everything from the solved mechanism ---------- */
+const S = new Bartlett();
+const seg = (g, p, q, z) => { g.position.set(p[0], p[1], z); g.rotation.z = Math.atan2(q[1] - p[1], q[0] - p[0]); };
+const UP = V3(1, 0, 0), vA = V3(), vB = V3();
+function pose() {
+  const s = S, t = s.t, f = s.f, l = s.sl;
+  crankG.rotation.z = -s.phi; botG.rotation.z = s.phi / 2 + Math.PI / 80 * 0; sleyG.rotation.z = l.lean; arms.forEach((a, i) => seg(a, l.cp, l.pin, [zI, zFar][i] - 0.034 + 0.034));
+  const ap = letPin(l.lean), zc = [s.z, D.yP]; linkL.visible = armA.visible = zG.visible = !s.cam; levG.visible = camG.visible = s.cam;
+  zc[0] -= s.cam ? 0 : 0; seg(linkL, ap, zc, zL); if (s.cam) levG.rotation.z = camChi(s.phi);
+  /* rod P swings a hair as the end of T moves on its arc */
+  const e = [D.Qx + D.T * Math.sin(s.aT), D.yP, D.Qz - D.T * Math.cos(s.aT)]; PG.position.set(...e); vA.set(D.guideX - e[0], 0, D.Pz - e[2]).normalize(); PG.quaternion.setFromUnitVectors(UP, vA);
+  zG.position.x = s.z - e[0]; spr.ret.set(D.guideX - (e[0] + retG.position.x));
+  TG.rotation.y = -s.aT; const li = s.lift(); pawlG.rotation.y = -li * (D.sTip - D.sRoot) / 0.055;
+  QG.rotation.y = RG.rotation.y = -s.psi; wwG.rotation.z = s.psi / D.nWW + wwG.userData.off; FG.rotation.z = s.psi / D.nWW; beamG.rotation.z = -s.psi * D.ratio; pack.children[0].scale.set(s.R, s.R, 1);
+  CG.rotation.z = t.al; seg(DG, t.E, t.top, 0.05); OG.rotation.z = -t.om; MG.rotation.z = f.mu; seg(VG, f.kp, f.vp, zR); KG.rotation.z = f.turn;
+  spr.J.set(s.Jl - 0.011); washer.position.x = s.jm - 0.007; seg(farD, t.E, stopS, -W - 0.05); spr.S.set(Math.hypot(stopS[0] - t.E[0], stopS[1] - t.E[1]) - nutS);
+  /* warp: leaves the rear of the beam, over the whip roller, through the healds to the fell */
+  const w = t.roll, dx = w[0] - D.beam[0], dy = w[1] - D.beam[1], d = Math.hypot(dx, dy), th = Math.atan2(dy, dx) + Math.acos((s.R - D.rRoll) / d), pts = [[D.beam[0] + s.R * Math.cos(th), D.beam[1] + s.R * Math.sin(th)]];
+  for (let i = 0; i <= 14; i++) { const a = th + (Math.PI / 2 - th) * i / 14; pts.push([w[0] + D.rRoll * Math.cos(a), w[1] + D.rRoll * Math.sin(a)]); }
+  const lift = 0.036 * Math.cos(s.phi / 2 + Math.PI / 4) * 1.15, li2 = clamp(lift, -0.036, 0.036), off = s.fed; pts.push([-0.46, 1.005]);
+  healds.forEach((h, i) => h.position.y = 1.0 + (i ? -li2 : li2)); sh1.set([...pts, [0.06, 1.0 + li2], fell], off); sh2.set([...pts, [0.11, 1.0 - li2], fell], off);
+  const cp = [fell]; for (let i = 0; i <= 6; i++) { const q = Math.PI / 2 * (1 - i / 6); cp.push([BB + 0.046 * Math.cos(q), 0.955 + 0.046 * Math.sin(q)]); } for (let i = 0; i <= 14; i++) { const q = Math.PI + (TAU + aC - Math.PI) * i / 14; cp.push([RL[0] + (rT + 0.001) * Math.cos(q), RL[1] + (rT + 0.001) * Math.sin(q)]); } cloth.set(cp, 0);
+  const u = takeUp(s.phi); tB.rotation.z = u.B; tD.rotation.z = u.D; tF.rotation.z = u.F; tH.rotation.z = u.H; nipG.rotation.z = -u.H * rT / 0.023; rollC.rotation.z = -u.H * rT / rC;
+  { const q = TB + u.back, rr = D.ratR - 0.007 + 0.008 * u.lift, tx = D.ratB[0] + rr * Math.cos(q), ty = D.ratB[1] + rr * Math.sin(q), dx = tx - u.st[0], dy = ty - u.st[1]; tL.position.set(tx - D.pawlLen * dx / Math.hypot(dx, dy), ty - D.pawlLen * dy / Math.hypot(dx, dy), zT.b); tL.rotation.z = Math.atan2(dy, dx); }
+}
+
+/* ---------- lettered tags ---------- */
+const TAG = { tA: ['tA', () => [RL[0], RL[1] + rT, -0.16]], tB: ['tB', () => [D.ratB[0] + 0.03, D.ratB[1] - 0.02, 0.106]], tC: ['tC', () => [D.ratB[0] + 0.02, D.ratB[1] + 0.045, 0.084]], tD: ['tD', () => [D.cDE[0] + 0.05, D.cDE[1] - 0.08, 0.084]], tE: ['tE', () => [D.cDE[0] - 0.01, D.cDE[1] + 0.02, 0.09]], tF: ['tF', () => [D.cFG[0] - 0.10, D.cFG[1] + 0.05, 0.058]], tG: ['tG', () => [D.cFG[0], D.cFG[1], 0.07]], tH: ['tH', () => [RL[0] + 0.09, RL[1] + 0.09, 0.034]], tL: ['tL', () => { const u = takeUp(S.phi).st; return [u[0] + 0.05, u[1] + 0.008, 0.106]; }], tP: ['tP', () => { const u = takeUp(S.phi).st; return [u[0], u[1], 0.118]; }], tK: ['tK', () => [D.ratB[0] + 0.045, D.ratB[1] - 0.075, 0.106]], croll: ['Cr', () => [cr[0], cr[1] - 0.02, -0.12]], nip: ['Np', () => [nip[0], nip[1], -0.085]], breast: ['Bb', () => [BB, 0.955, -0.005]], crank: ['Ck', () => [D.crank[0], D.crank[1], 0.02]], sley: ['Sl', () => { const p = letPin(S.sl.lean); return [D.rock[0], D.rock[1], zL]; }], arm: ['Ar', () => { const p = letPin(S.sl.lean); return [p[0], p[1], zL + 0.009]; }], cam: ['Cm', () => [D.bottom[0], D.bottom[1] + 0.045, zC + 0.015]], camlever: ['Cl', () => [D.camPiv[0] - 0.012, D.camPiv[1] + 0.012, zV + 0.019]], bottom: ['Bs', () => [D.bottom[0], D.bottom[1], zC + 0.03]], L: ['L', () => (p => [p[0] * 0.55 + S.z * 0.45, p[1] * 0.55 + D.yP * 0.45, zL + 0.006])(letPin(S.sl.lean))], Z: ['Z', () => [S.z, D.yP + 0.018, D.Pz]], Y: ['Y', () => [D.cY + zh + S.P + 0.012, D.yP + 0.022, D.Pz]], P: ['P', () => [-0.33 + S.P, D.yP, D.Pz + 0.008]], ret: ['Rs', () => [0.12, D.yP + 0.015, D.Pz]], T: ['T', () => [D.Qx - 0.076 * Math.sin(S.aT), D.yP + 0.004, D.Qz + 0.076 * Math.cos(S.aT)]], U: ['U', () => { const b = Math.PI + S.aT + 0.3; return [D.Qx + 0.074 * Math.sin(b), yS + 0.007, D.Qz - 0.074 * Math.cos(b)]; }], S: ['S', () => [D.Qx + 0.045, yS + 0.007, D.Qz + 0.030]], Q: ['Q', () => [D.Qx, 0.17, D.Qz + 0.011]], worm: ['Wm', () => [D.Qx, D.F[1] + 0.01, D.Qz + 0.032]], W: ['W', () => [D.Qx + 0.082, 0.594 + dY, D.Qz]], X: ['X', () => [D.Qx + 0.045, 0.492 + dY, D.Qz + 0.045]], ww: ['Ww', () => [D.F[0] - 0.056, D.F[1] + 0.02, D.Qz + 0.016]], rel: ['Rw', () => [D.F[0] - 0.01, D.F[1] - 0.041, 0.183 + dQ]], G: ['G', () => { const a = 1.56 + S.psi / D.nWW; return [D.F[0] + 0.066 * Math.cos(a), D.F[1] + 0.066 * Math.sin(a), 0.21 + dQ]; }], F: ['F', () => [D.F[0], D.F[1], 0.222 + dQ]], pin: ['Pn', () => [D.F[0], D.F[1], -0.098]], bw: ['Bw', () => [D.beam[0] + 0.21, D.beam[1] + 0.21, -0.062]], beam: ['Wb', () => [D.beam[0] + S.R * 0.55, D.beam[1] + S.R * 0.84, -0.42]], A: ['A', () => [S.t.roll[0], S.t.roll[1], 0.072]], B: ['B', () => [D.B[0], D.B[1], 0.078]], C: ['C', () => [D.B[0] - 0.075, S.t.roll[1] / 2 + D.B[1] / 2, 0.06]], D: ['D', () => [S.t.E[0] * 0.82 + S.t.top[0] * 0.18, S.t.E[1] * 0.82 + S.t.top[1] * 0.18, 0.058]], J: ['J', () => { const k = (D.nutJ + S.Jl * 0.5) / D.LD; return [S.t.E[0] + (S.t.top[0] - S.t.E[0]) * k, S.t.E[1] + (S.t.top[1] - S.t.E[1]) * k, 0.068]; }], O: ['O', () => [D.H[0], D.H[1] - 0.07, D.Pz + 0.008]], H: ['H', () => [D.H[0], D.H[1], D.Pz + 0.045]], M: ['M', () => [D.N[0] + 0.05, D.N[1] - 0.044, zR - 0.008]], N: ['N', () => [D.N[0], D.N[1], zR + 0.01]], V: ['V', () => [S.f.kp[0] * 0.55 + S.f.vp[0] * 0.45, S.f.kp[1] * 0.55 + S.f.vp[1] * 0.45, zR + 0.007]], K: ['K', () => [S.f.kp[0] * 0.5 + D.G[0] * 0.5, D.G[1], zR - 0.008]], R: ['R', () => { const a = S.f.a; return [D.G[0] + 0.3 * Math.cos(a), D.G[1] + 0.3 * Math.sin(a), -0.41]; }], Ss: ['Sp', () => [stopS[0] - 0.05, stopS[1] + 0.05, -W - 0.068]], C1: ['c1', () => [rX - 0.008 + S.P, D.yP + 0.018, D.Pz]], C2: ['c2', () => [fX + 0.008 + S.P, D.yP + 0.018, D.Pz]] };
+const tags = {}, ray = new THREE.Raycaster(); let showTags = true, liveTags = [], turnI = 0;
+for (const k in TAG) { const b = document.createElement('button'); b.className = 'tag'; b.textContent = TAG[k][0]; b.setAttribute('aria-label', (INFO[k] || {}).n || k); b.onclick = () => pick(k); $('tags').append(b); tags[k] = { b, vis: true }; b.style.display = 'none'; }
+function placeTags() {
+  const w = stage.clientWidth, h = stage.clientHeight, used = [];
+  if (liveTags.length) { const k = liveTags[turnI++ % liveTags.length]; vA.set(...TAG[k][1]()); vB.copy(vA).sub(cam3.position); const dist = vB.length(); ray.set(cam3.position, vB.normalize()); ray.near = 0.02; ray.far = dist - 0.012; const own = new Set(parts[k] ? parts[k].meshes : []); tags[k].vis = !ray.intersectObjects(meshes.filter(m => shown(m) && !own.has(m) && !(m.material.opacity < 0.9)), false).length; }
+  for (const k in tags) { const t = tags[k], on = showTags && liveTags.includes(k) && t.vis; if (!on) { t.b.style.display = 'none'; continue; } vA.set(...TAG[k][1]()).project(cam3); const x = (vA.x + 1) / 2 * w, y = (1 - vA.y) / 2 * h; if (vA.z > 1 || x < 8 || y < 8 || x > w - 8 || y > h - 8) { t.b.style.display = 'none'; continue; }
+    let X = x, Y = y - 24; for (const u of used) if (Math.abs(u[0] - X) < 27 && Math.abs(u[1] - Y) < 25) Y = u[1] - 26; if (y - Y > 80) { t.b.style.display = 'none'; continue; } used.push([X, Y]); t.b.style.display = ''; t.b.style.transform = `translate(${X}px,${Y}px) translate(-50%,-50%)`; t.b.style.setProperty('--h', Math.max(0, y - Y - 11) + 'px'); }
+}
+const shown = m => { for (let o = m; o; o = o.parent) if (!o.visible) return false; return true; };
+
+/* ---------- lighting up parts ---------- */
+const HOT = new THREE.Color(0xe04a12); let hot = new Set(), seq = null, sel = null;
+function glow(now) {
+  const on = seq ? seq[Math.floor(now / 900) % seq.length] : null; if (seq && glow.k !== on) { glow.k = on; $('now').textContent = INFO[on] ? INFO[on].n : ''; }
+  for (const k in parts) { const h = sel ? k === sel : seq ? k === on : hot.has(k), v = h ? 0.75 + 0.35 * Math.sin(now / 260) : 0; if (parts[k].v === 0 && v === 0) continue; parts[k].v = v; parts[k].mats.forEach(m => { if (m.userData.hot) m.userData.hot.value = v; else { m.emissive.copy(HOT); m.emissiveIntensity = v * 0.09; } }); }
+}
+/* ---------- camera ---------- */
+const VIEW = {
+  why: [-0.02, 0.66, 1.95, -0.50, 0.30, 0.05],
+  all: [0.55, 1.15, 3.15, -0.30, 0.49, -0.2], unit: [0.02, 1.12, 2.20, -0.52, 0.42, 0.05], sley: [0.95, 0.85, 1.55, 0.14, 0.34, 0.0], collars: [0.16, 0.36, 0.92, -0.05, 0.13, 0.10], ratchet: [-0.70, 0.36, 0.66, -0.945, 0.085, 0.20], worm: [-0.70, 0.52, 0.86, -0.915, 0.29, 0.19],
+  catch: [-0.76, 0.45, 0.78, -0.865, 0.29, 0.25], gears: [-0.32, 0.55, -0.62, -1.0, 0.42, -0.08], tension: [-0.42, 1.12, 1.65, -0.88, 0.70, 0.0], lever: [-0.30, 0.42, 0.98, -0.63, 0.21, 0.07], feeler: [-0.14, 0.62, 1.5, -0.72, 0.36, 0.0], feelrod: [-0.18, 0.44, 1.18, -0.62, 0.275, 0.05], feelin: [-0.10, 0.50, 1.12, -0.76, 0.29, -0.15], take: [1.385, 0.72, 0.95, 0.635, 0.42, 0.0], takeg: [0.815, 0.34, 0.95, 0.595, 0.36, 0.06], takep: [0.455, 0.34, 0.60, 0.445, 0.20, 0.09], far: [-0.05, 1.15, -2.35, -0.86, 0.66, -1.15], cam: [0.20, 0.50, 1.0, -0.02, 0.29, 0.08], camtop: [-0.12, 0.54, 0.74, -0.03, 0.35, 0.08], side: [-0.32, 0.95, 3.3, -0.32, 0.48, 0]
+};
+let fly = null;
+function go(v, quick) { const a = VIEW[v], tgt = V3(a[3], a[4], a[5]), pos = V3(a[0], a[1], a[2]), k = Math.max(1, Math.pow(1.35 / (stage.clientWidth / stage.clientHeight), 0.8)); pos.sub(tgt).multiplyScalar(k).add(tgt); if (quick || still) { cam3.position.copy(pos); orb.target.copy(tgt); orb.update(); fly = null; } else fly = { p0: cam3.position.clone(), t0: orb.target.clone(), pos, tgt, t: 0 }; }
+orb.addEventListener('start', () => fly = null);
+
+/* ---------- tour, panel, controls ---------- */
+let run = !still, rpm = 26, stepI = 0, down = false, mode = 'tour';
+function chips(ids) { return ids.map(k => `<button class="chip" data-k="${k}"><b>${TAG[k] ? TAG[k][0] : ''}</b>${INFO[k].n}</button>`).join(''); }
+function show(i, quick) {
+  stepI = clamp(i, 0, STEPS.length - 1); const s = STEPS[stepI]; sel = null; seq = s.seq || null; hot = new Set(s.hot || []); liveTags = s.tags || s.hot || []; liveTags.forEach(k => tags[k].vis = true); glow.k = 0; $('now').textContent = '';
+  $('count').textContent = `Step ${stepI + 1} of ${STEPS.length}`; $('ttl').textContent = s.t; $('txt').innerHTML = s.p.map(p => p[0] === '<' ? p : `<p>${p}</p>`).join(''); $('chips').innerHTML = chips(s.chips || s.hot || []); for (const k in tags) tags[k].b.textContent = (s.num && s.num[k]) || TAG[k][0]; stage.classList.toggle('nums', !!s.num); $('srcl').textContent = s.src; $('cmp').hidden = !s.cmp; $('prev').disabled = !stepI; $('next').textContent = stepI === STEPS.length - 1 ? 'Start again' : 'Next';
+  setCam(!s.sley); setR(s.R || 0.2); if (s.kick) S.h += s.kick; down = !!s.down; if (s.down) setR(D.Rfull); warpG.visible = !s.nowarp; $('tWarp').setAttribute('aria-pressed', !s.nowarp); setRpm(s.rpm || 26); go(s.v, quick); $('panel').scrollTop = 0; dirty = true;
+}
+function pick(k) { if (!INFO[k]) return; tab('parts'); sel = k; if (!liveTags.includes(k) && TAG[k]) { liveTags = [k]; tags[k].vis = true; } const e = document.querySelector(`#plist [data-p="${k}"]`); if (e) { e.open = true; e.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }); } }
+const pct = R => Math.round((R - D.Rempty) / (D.Rfull - D.Rempty) * 100);
+function setR(R) { S.setR(R); $('rBeam').value = pct(R); $('oBeam').textContent = pct(R) + '% full'; dirty = true; }
+function setCam(c) { if (S.cam !== c) { S.cam = c; S.solve(); S.aP = S.aT; } $('dSley').setAttribute('aria-pressed', !c); $('dCam').setAttribute('aria-pressed', c); dirty = true; }
+function setRpm(v) { rpm = v; $('rRpm').value = v; $('oRpm').textContent = v + ' picks/min'; }
+function setRun(r) { run = r; $('play').textContent = r ? 'Pause' : 'Play'; }
+function tab(n) { mode = n; document.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === n)); document.querySelectorAll('[role=tabpanel]').forEach(p => p.hidden = p.id !== 'p-' + n); if (n === 'try') { sel = null; seq = null; hot = new Set(); liveTags = Object.keys(TAG).filter(k => ['A', 'C', 'D', 'J', 'M', 'R', 'tA', 'tB', 'tD', 'tH', 'croll', 'V', 'K', 'O', 'P', 'Z', 'Y', 'cam', 'camlever', 'S', 'W', 'X', 'worm', 'ww', 'bw'].includes(k)); $('now').textContent = ''; } if (n === 'tour') show(stepI); else { for (const k in tags) tags[k].b.textContent = TAG[k][0]; stage.classList.remove('nums'); } if (n !== 'parts') sel = null; $('panel').scrollTop = 0; }
+document.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => tab(b.dataset.t));
+$('prev').onclick = () => show(stepI - 1); $('next').onclick = () => show(stepI === STEPS.length - 1 ? 0 : stepI + 1); $('play').onclick = () => setRun(!run);
+$('rBeam').oninput = e => { down = false; setR(D.Rempty + (D.Rfull - D.Rempty) * e.target.value / 100); }; $('rRpm').oninput = e => setRpm(+e.target.value);
+$('tight').onclick = () => { S.h = Math.min(S.h + 0.003, D.hHi); dirty = true; }; $('slack').onclick = () => { S.h = Math.max(S.h - 0.003, D.hLo); dirty = true; }; $('weave').onclick = () => { setR(D.Rfull); down = true; setRun(true); };
+$('dSley').onclick = () => setCam(false); $('dCam').onclick = () => setCam(true); $('tWarp').onclick = () => { warpG.visible = !warpG.visible; $('tWarp').setAttribute('aria-pressed', warpG.visible); dirty = true; }; $('tTags').onclick = () => { showTags = !showTags; $('tTags').setAttribute('aria-pressed', showTags); dirty = true; };
+$('views').innerHTML = [['all', 'Whole loom'], ['side', 'Side view'], ['cam', 'Double cam'], ['collars', 'Fork Z, collar Y'], ['ratchet', 'Ratchet'], ['worm', 'Worm'], ['catch', 'Catch G'], ['gears', 'Beam wheel'], ['tension', 'Whip roller'], ['feeler', 'Feeler'], ['feelrod', 'Feeler rod V'], ['take', 'Take-up'], ['takep', 'Take-up pawl'], ['far', 'Far side']].map(v => `<button data-v="${v[0]}">${v[1]}</button>`).join(''); $('views').onclick = e => { const v = e.target.dataset.v; if (v) go(v); };
+$('chips').onclick = e => { const b = e.target.closest('.chip'); if (b) pick(b.dataset.k); };
+$('plist').innerHTML = GROUPS.map(g => `<h3>${g[0]}</h3>` + g[1].map(k => { const i = INFO[k]; return `<details data-p="${k}"><summary><b>${TAG[k] ? TAG[k][0] : ''}</b>${i.n}</summary><dl><dt>Gets its motion from</dt><dd>${i.from}</dd><dt>Joined to</dt><dd>${i.to}</dd><dt>What it does</dt><dd>${i.w}</dd><dt>Source</dt><dd>${i.s}</dd></dl></details>`; }).join('')).join('');
+$('plist').addEventListener('toggle', e => { if (e.target.open) { sel = e.target.dataset.p; document.querySelectorAll('#plist details[open]').forEach(d => d !== e.target && (d.open = false)); if (TAG[sel]) { liveTags = [sel]; tags[sel].vis = true; } } else if (sel === e.target.dataset.p) sel = null; }, true);
+/* tap a part on the machine */
+let dn = null; canvas.addEventListener('pointerdown', e => dn = [e.clientX, e.clientY]); canvas.addEventListener('pointerup', e => { if (!dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 6) return; const r = canvas.getBoundingClientRect(); ray.near = 0; ray.far = 20; ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam3); const h = ray.intersectObjects(meshes.filter(m => shown(m) && !(m.material.opacity < 0.9)), false)[0]; if (h && INFO[h.object.userData.id]) pick(h.object.userData.id); });
+addEventListener('keydown', e => { if (e.target.matches('input,summary,button')) return; if (e.key === ' ') { e.preventDefault(); setRun(!run); } if (mode === 'tour' && e.key === 'ArrowRight') $('next').click(); if (mode === 'tour' && e.key === 'ArrowLeft') show(stepI - 1); });
+
+/* same fork stroke, two beam sizes: where Y waits and how many teeth are left */
+{
+  const row = (R, name) => { const h = steadyH(R), idle = clamp((tension(h).foot - D.cP + D.cY - D.zB) / (D.zF - D.zB), 0, 1) * 100, n = Math.ceil(teethNeeded(R) - 1e-9); return `<div class="cr"><b>${name}</b><div class="ct"><i style="width:${idle}%">Z runs free</i><u></u><em style="width:${100 - idle}%">${n > 3 ? 'long push' : 'push'}</em></div><div class="cn">${Array.from({ length: n }, () => '<s></s>').join('')}<span>up to ${n} teeth</span></div></div>`; };
+  $('crows').innerHTML = row(0.25, 'Full beam') + row(0.09, 'Small beam');
+  $('cFull').onclick = () => { down = false; setR(0.25); }; $('cSmall').onclick = () => { down = false; setR(0.09); };
+}
+/* tension over the life of the beam, worked out by the same linkage */
+{
+  const pts = [], n = 60; for (let i = 0; i <= n; i++) { const R = D.Rfull + (D.Rempty - D.Rfull) * i / n, need = teethNeeded(R) * D.tau, h = bisect(q => throwAng(tension(q).foot) - need, -0.05, 0.05), t = tension(h), Sl = D.S0 - (t.s - D.s0); pts.push([i / n, pull(springJ(t, feeler(R).mu) - D.nutJ, Sl), pull(springJ(t, 0) - D.nutJ, Sl)]); }
+  const k0 = pts[0][1], k1 = pts[0][2], X = v => 34 + v * 268, Y = v => 128 - (v - 0.8) / 0.6 * 112, line = j => pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[j] / (j === 1 ? k0 : k1)).toFixed(1)).join('');
+  $('chart').innerHTML = `<path class="ax" d="M34 16V128H302"/><path class="gl" d="M34 ${Y(1)}H302"/><path class="l2" d="${line(2)}"/><path class="l1" d="${line(1)}"/><text x="30" y="${Y(1) + 4}" text-anchor="end">1.0</text><text x="30" y="${Y(1.3) + 4}" text-anchor="end">1.3</text><text x="34" y="146">Full beam</text><text x="302" y="146" text-anchor="end">Empty beam</text><text class="t2" x="230" y="${Y(1.31)}" text-anchor="end">Feeler not joined</text><text class="t1" x="302" y="${Y(0.85)}" text-anchor="end">Feeler joined</text>`;
+}
+
+/* ---------- run ---------- */
+let dirty = true, last = 0, slow = 0, ratio = Math.min(devicePixelRatio || 1, 2);
+function size() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; ren.setPixelRatio(ratio); ren.setSize(w, h, false); cam3.aspect = w / h; cam3.updateProjectionMatrix(); dirty = true; }
+const roStage = new ResizeObserver(size); roStage.observe(stage);
+function readout() { $('mTeeth').textContent = S.last; $('mTen').textContent = Math.round(S.ten * 100) + '%'; $('mBeam').textContent = pct(S.R) + '%'; const x = v => clamp((v - D.zB) / (D.zF - D.zB), 0, 1) * 100; $('bIdle').style.width = S.idle * 100 + '%'; $('bWork').style.width = (1 - S.idle) * 100 + '%'; $('bDot').style.left = x(S.z) + '%'; $('bState').textContent = S.pushing ? 'Z is pushing Y' : 'Z runs free'; }
+function draw(now, dt) {
+  if (run) { const d = rpm / 60 * TAU * dt; if (down) { const R = S.R - dt * 0.0085; if (R <= D.Rempty) { down = false; setR(D.Rempty); } else { const was = steadyH(S.R); S.R = R; S.h += steadyH(R) - was; $('rBeam').value = pct(R); $('oBeam').textContent = pct(R) + '% full'; } } S.step(d); }
+  if (fly) { fly.t = Math.min(1, fly.t + dt / 1.3); const k = fly.t < 0.5 ? 4 * fly.t ** 3 : 1 - (-2 * fly.t + 2) ** 3 / 2; cam3.position.lerpVectors(fly.p0, fly.pos, k); orb.target.lerpVectors(fly.t0, fly.tgt, k); if (fly.t === 1) fly = null; }
+  orb.update(); S.solve(); pose(); glow(now); ren.shadowMap.needsUpdate = run || dirty; ren.render(scene, cam3); placeTags(); readout(); dirty = false;
+}
+function loop(now) { requestAnimationFrame(loop); if (document.hidden || window.__hold) return; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; draw(now, dt); if (dt > 0.036) { if (++slow > 40 && ratio > 1) { ratio = Math.max(1, ratio - 0.35); slow = 0; size(); } } else slow = Math.max(0, slow - 1); }
+size(); setRun(run); setR(0.2); S.step(TAU * 3); show(0, true); $('load').remove(); window.__b = { S, D, show, draw, go, VIEW, tab, cam3, ren, scene, parts, orb, setCam, setR, pose, size };
+requestAnimationFrame(loop);
+}
+
+</script>
+</body></html>
